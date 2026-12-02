@@ -1,0 +1,42 @@
+{
+  "argv": [
+    "strike-a-pose-eval",
+    "sample",
+    "--config",
+    "configs/smpl_proc_v3/sample_l128_vae_beta0.1_pose_l0.03_headz_e10.yaml",
+    "--checkpoint",
+    "runs/ae-l128-vae-beta0.1-pose-l0.03-headz-e10-smpl_proc_v3-20261202T213208Z/best.pt"
+  ],
+  "checkpoint": {
+    "path": "runs/ae-l128-vae-beta0.1-pose-l0.03-headz-e10-smpl_proc_v3-20261202T213208Z/best.pt",
+    "sha256": "d6fdc3d7a619dc3f8d16723bc033d86f8d9dadc2c59232d109b20d59e5cf6d87"
+  },
+  "cwd": "/home/user/strike-a-pose",
+  "dataset": {
+    "checksums_sha256": "df56a6425851fae85ce593d54fd053521dcf746d884fcd30037d6eabd8e2d59e",
+    "dir": "data/generated/smpl_proc_v3",
+    "manifest_sha256": "07abf0f1c8cd450d16439afbf3c37026c76a29033d31191f6971989697197c5a",
+    "name": "smpl_proc_v3",
+    "split_file_sha256": "1b3cae2652881d4d0cc89c9774058569e2f316b7674b4f8b6b35d20662344a80"
+  },
+  "env": {
+    "cpu_count": 4,
+    "cpu_model": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "numpy": "2.5.4",
+    "pillow": "13.0.0",
+    "platform": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39",
+    "python": "3.13.18 (main, Oct 26 2026, 14:08:19) [Clang 23.1.3 ]",
+    "torch": "2.14.1+cu130",
+    "torch_threads": 4
+  },
+  "finished_utc": "2026-12-02T22:30:59.102619+00:00",
+  "git": {
+    "commit": "c5d962c56b4cd3b60755ebf6ef6936be88a74632",
+    "dirty": false
+  },
+  "peak_rss_mb": 5336.5,
+  "reference_checkpoint": null,
+  "seed": 0,
+  "started_utc": "2026-12-02T22:29:02.914868+00:00",
+  "wall_s": 116.2
+}

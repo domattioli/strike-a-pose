@@ -108,7 +108,7 @@ Files: `src/strike_a_pose/train/config.py`, `src/strike_a_pose/train/objective.p
 Files: `src/strike_a_pose/eval/generative.py`, `scripts/generative.py`,
 `tests/test_generative.py` (append; do not change existing tests). Independent of B1.
 
-- [ ] T020 Tests (red first), appended to `tests/test_generative.py` (import `EXHAUSTED`,
+- [x] T020 Tests (red first), appended to `tests/test_generative.py` (import `EXHAUSTED`,
   `GENERATIVE_VERSION`, `OPERATOR_STEP`, `STEPS` in the existing import block):
   - `test_version_and_steps()`: `GENERATIVE_VERSION == 2`; `STEPS == ("head on z",
     "beta 0.03", "capacity or beta (operator)")`; `OPERATOR_STEP == "capacity or beta
@@ -160,7 +160,7 @@ Files: `src/strike_a_pose/eval/generative.py`, `scripts/generative.py`,
     nope) → returncode 2, `"nope" in stderr`, `stdout == ""`; `--extra V1 t1 s r` without
     `--names` (collides with the default V1) → returncode 2, `"duplicate" in stderr`;
     `--tried bogus` → returncode 2 (argparse).
-- [ ] T021 Implement per data-model.md (constants, `goal_verdict(checks, tried=())`, script
+- [x] T021 Implement per data-model.md (constants, `goal_verdict(checks, tried=())`, script
   flags, line formats, conditional JSON version and keys). Update the module docstrings and
   the script usage block (`[--names A B] [--versus NAME ...] [--tried STEP ...]`). Existing
   tests unchanged and green, including `test_cli_report` (`generative_version == 1`).

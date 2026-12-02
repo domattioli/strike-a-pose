@@ -1,4 +1,5 @@
-"""Goal verdict for the generative pose VAE (spec 021 FR-004).
+"""Goal verdict for the generative pose VAE (spec 021 FR-004; spec 022 FR-007: next steps that
+skip the ``tried`` ones).
 
 Fixed thresholds (spec 021 Q8) over three artifact kinds: a train run's ``metrics.json``, a
 sample run's ``samples.json`` (prior valid fraction) and a round-trip run's ``samples.json``
@@ -10,7 +11,7 @@ import math
 from dataclasses import dataclass
 from pathlib import Path
 
-GENERATIVE_VERSION = 1
+GENERATIVE_VERSION = 2  # 2 (spec 022): --names / --versus / --tried; a report without them writes 1
 HEAD_MAX_MM = 80.0
 MSE_COST_REL = 0.05
 PRIOR_VALID_MIN = 0.56
@@ -18,15 +19,18 @@ MARGIN_MIN_PTS = 13.0
 COMPARE_SD = 2.0
 EPS = 1e-12
 AXES = ("pose", "pixel", "valid", "margin")
-NEXT_STEP = {
-    "pose": "beta 0.03",
-    "pixel": "beta 0.03",
-    "valid": "head on z",
-    "margin": "head on z",
+OPERATOR_STEP = "capacity or beta (operator)"
+EXHAUSTED = "operator decision"  # every candidate of a failing axis was tried
+NEXT_CANDIDATES = {  # spec 022 Q8: per failing axis, in order; the first untried is recommended
+    "pose": ("beta 0.03",),
+    "pixel": ("beta 0.03",),
+    "valid": ("head on z", OPERATOR_STEP),
+    "margin": ("head on z", OPERATOR_STEP),
 }
-# Operator ruling 2026-11-03: when pose / pixel and generation both fail, "head on z" is
-# recommended first, before "beta 0.03" (spec 021 Clarifications).
-STEP_ORDER = ("head on z", "beta 0.03")
+NEXT_STEP = {a: c[0] for a, c in NEXT_CANDIDATES.items()}  # 021 name kept (same values)
+STEPS = ("head on z", "beta 0.03", OPERATOR_STEP)  # valid --tried values
+# Operator ruling 2026-11-03: generation steps before "beta 0.03"; spec 022 keeps it.
+STEP_ORDER = ("head on z", OPERATOR_STEP, "beta 0.03", EXHAUSTED)
 
 
 @dataclass(frozen=True)
@@ -95,17 +99,24 @@ def axis_checks(
     return {"pose": pose, "pixel": pixel, "valid": valid, "margin": margin}
 
 
-def goal_verdict(checks: dict[str, bool | None]) -> tuple[str, list[str], str]:
+def goal_verdict(
+    checks: dict[str, bool | None], tried: tuple[str, ...] = ()
+) -> tuple[str, list[str], str]:
     """``(verdict, failing axes, next step)``: INCOMPLETE if an axis is None (then the list
     names those axes), GOAL-MET if all pass, else PARTIAL with the failing axes in
-    :data:`AXES` order and the unique next steps, ``head on z`` first (operator ruling)."""
+    :data:`AXES` order and the unique next steps in :data:`STEP_ORDER`: per failing axis the
+    first of :data:`NEXT_CANDIDATES` not in ``tried`` (spec 022 Q8), else :data:`EXHAUSTED`.
+    ``tried`` is ignored for INCOMPLETE / GOAL-MET; an unknown step raises ``ValueError``."""
+    bad = [t for t in tried if t not in STEPS]
+    if bad:
+        raise ValueError(f"unknown step {bad[0]!r}")
     unknown = [a for a in AXES if checks[a] is None]
     if unknown:
         return "INCOMPLETE", unknown, ""
     failing = [a for a in AXES if not checks[a]]
     if not failing:
         return "GOAL-MET", [], ""
-    steps = {NEXT_STEP[a] for a in failing}
+    steps = {next((c for c in NEXT_CANDIDATES[a] if c not in tried), EXHAUSTED) for a in failing}
     return "PARTIAL", failing, "; ".join(s for s in STEP_ORDER if s in steps)
 
 

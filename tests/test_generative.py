@@ -10,10 +10,14 @@ import pytest
 
 from strike_a_pose.eval.generative import (
     COMPARE_SD,
+    EXHAUSTED,
+    GENERATIVE_VERSION,
     HEAD_MAX_MM,
     MARGIN_MIN_PTS,
     MSE_COST_REL,
+    OPERATOR_STEP,
     PRIOR_VALID_MIN,
+    STEPS,
     GenEntry,
     axis_checks,
     compare_prior,
@@ -198,3 +202,131 @@ def test_cli_report(tmp_path):
     assert set(j["entries"]) == {"V1", "V2"}
     p = _cli(*map(str, args[:2] + [t1, s, tmp_path / "gone"] + args[5:]))
     assert p.returncode == 2 and "gone" in p.stderr
+
+
+def test_version_and_steps():
+    assert GENERATIVE_VERSION == 2
+    assert STEPS == ("head on z", "beta 0.03", "capacity or beta (operator)")
+    assert OPERATOR_STEP == "capacity or beta (operator)"
+    assert EXHAUSTED == "operator decision"
+
+
+def test_tried_valid():
+    c = axis_checks(_e(valid=0.416016), L2, S)
+    assert goal_verdict(c) == ("PARTIAL", ["valid"], "head on z")
+    assert goal_verdict(c, ("head on z",)) == ("PARTIAL", ["valid"], "capacity or beta (operator)")
+    got = goal_verdict(c, ("head on z", "capacity or beta (operator)"))
+    assert got == ("PARTIAL", ["valid"], "operator decision")
+
+
+def test_tried_pose():
+    c = axis_checks(_e(head=(81.0, 81.0)), L2, S)
+    assert goal_verdict(c, ("head on z",)) == ("PARTIAL", ["pose"], "beta 0.03")
+    assert goal_verdict(c, ("beta 0.03",)) == ("PARTIAL", ["pose"], "operator decision")
+
+
+def test_tried_all_fail_order():
+    e = _e(head=(90.0, 90.0), mse=(0.0019, 0.0019), valid=0.3, plaus=0.4, ctrl=0.4)
+    c = axis_checks(e, L2, S)
+    failing = ["pose", "pixel", "valid", "margin"]
+    got = goal_verdict(c, ("head on z",))
+    assert got == ("PARTIAL", failing, "capacity or beta (operator); beta 0.03")
+    got = goal_verdict(c, ("head on z", "beta 0.03"))
+    assert got == ("PARTIAL", failing, "capacity or beta (operator); operator decision")
+    got = goal_verdict(c, STEPS)
+    assert got == ("PARTIAL", failing, "operator decision")
+
+
+def test_tried_ignored_when_met_or_incomplete():
+    assert goal_verdict(axis_checks(_e(), L2, S), ("head on z",)) == ("GOAL-MET", [], "")
+    got = goal_verdict(axis_checks(_e(valid=None), L2, S), ("head on z",))
+    assert got == ("INCOMPLETE", ["valid"], "")
+
+
+def test_tried_unknown():
+    with pytest.raises(ValueError, match="unknown step"):
+        goal_verdict(axis_checks(_e(), L2, S), ("bogus",))
+
+
+def test_cli_report_reproduces_021(tmp_path):
+    r = "docs/results/021-generative-pose-vae/"
+    lat = "docs/results/019-latent-capacity/"
+    c = "docs/results/smpl-campaign-015/"
+    args = [
+        "report",
+        "--v1", r + "ae-l128-vae-beta0.1-pose-l0.03-smpl_proc_v3-20261103T023050Z",
+        r + "sample-l128-vae-beta0.1-pose-l0.03-smpl_proc_v3-20261103T150937Z",
+        r + "roundtrip-l128-vae-beta0.1-pose-l0.03-smpl_proc_v3-20261103T151454Z",
+        "--v2", r + "ae-l128-vae-beta0.1-smpl_proc_v3-20261103T094030Z",
+        r + "sample-l128-vae-beta0.1-smpl_proc_v3-20261103T151220Z",
+        r + "roundtrip-l128-vae-beta0.1-smpl_proc_v3-20261103T152053Z",
+        "--l2", lat + "ae-l128-pose-l0.03-smpl_proc_v3-20261028T101221Z",
+        "--l2", lat + "ae-l128-pose-l0.03-seed1-smpl_proc_v3-20261029T055258Z",
+        "--r0", c + "ae-smpl_proc_v3-20261023T004930Z",
+        "--r0", c + "ae-seed1-smpl_proc_v3-20261023T065844Z",
+        "--r0", c + "ae-seed2-smpl_proc_v3-20261024T041446Z",
+        "--extra", "R2b-v3", c + "ae-vae-beta0.1-smpl_proc_v3-20261024T065708Z",
+        c + "sample-vae-beta0.1-smpl_proc_v3-20261024T143458Z",
+        r + "roundtrip-vae-beta0.1-smpl_proc_v3-20261103T152627Z",
+        "--split", "both", "--json", str(tmp_path / "v.json"),
+    ]  # fmt: skip
+    p = _cli(*args)
+    assert p.returncode == 0, p.stderr
+    assert p.stdout == (ROOT / r / "generative.md").read_text()
+    assert (tmp_path / "v.json").read_bytes() == (ROOT / r / "verdict.json").read_bytes()
+
+
+def _names_args(tmp_path, *extra):
+    t1, t2, s, r = _files(tmp_path)
+    low = _write(tmp_path / "low", {"sets": {"vae_prior": {"valid_fraction": 0.416016, "n": 1024}}})
+    return [
+        "report", "--v1", t1, low, r, "--v2", t1, s, r, "--names", "V3", "V2",
+        "--l2", t1, "--l2", t2, "--r0", t2, "--extra", "V1", t1, low, r,
+        *extra,
+    ], (t1, t2, s, r)  # fmt: skip
+
+
+def test_cli_names_versus_tried(tmp_path):
+    out = tmp_path / "v.json"
+    args, _ = _names_args(
+        tmp_path, "--versus", "V1", "--tried", "head on z", "--split", "both", "--json", out
+    )
+    p = _cli(*map(str, args))
+    assert p.returncode == 0, p.stderr
+    assert "| V3 | 67.0 |" in p.stdout
+    lines = p.stdout.strip().splitlines()
+    assert lines[-3:-1] == [
+        "V2 vs V3 prior: HURTS (diff -0.174, sd 0.022)",
+        "V3 vs V1 prior: NO-DIFFERENCE (diff +0.000, sd 0.022)",
+    ]
+    assert lines[-1] == "VERDICT PARTIAL failing=valid next=capacity or beta (operator)"
+    j = json.loads(out.read_text())
+    assert j["generative_version"] == 2
+    assert j["names"] == ["V3", "V2"]
+    assert j["tried"] == ["head on z"]
+    assert j["versus"]["V1"]["label"] == "NO-DIFFERENCE"
+    assert j["versus"]["V1"]["diff"] == 0.0
+    assert j["versus"]["V1"]["sd"] == pytest.approx(0.0217831414, abs=1e-9)
+    assert j["compare"]["label"] == "HURTS"
+    assert j["compare"]["diff"] == pytest.approx(-0.173828, abs=1e-12)
+    assert j["compare"]["sd"] == pytest.approx(0.0217602962, abs=1e-9)
+    assert list(j) == [
+        "generative_version", "verdict", "failing", "next", "checks", "goal_line_pixel",
+        "compare", "names", "versus", "tried", "entries",
+    ]  # fmt: skip
+    assert set(j["entries"]) == {"V3", "V2", "V1"}
+    args, _ = _names_args(tmp_path, "--versus", "V1", "--split", "both")
+    p = _cli(*map(str, args))
+    assert p.returncode == 0, p.stderr
+    assert p.stdout.strip().splitlines()[-1] == "VERDICT PARTIAL failing=valid next=head on z"
+
+
+def test_cli_new_flag_errors(tmp_path):
+    t1, t2, s, r = _files(tmp_path)
+    base = ["report", "--v1", t1, s, r, "--v2", t1, s, r, "--l2", t1, "--r0", t2]
+    p = _cli(*map(str, [*base, "--versus", "nope"]))
+    assert p.returncode == 2 and "nope" in p.stderr and p.stdout == ""
+    p = _cli(*map(str, [*base, "--extra", "V1", t1, s, r]))
+    assert p.returncode == 2 and "duplicate" in p.stderr and p.stdout == ""
+    p = _cli(*map(str, [*base, "--tried", "bogus"]))
+    assert p.returncode == 2

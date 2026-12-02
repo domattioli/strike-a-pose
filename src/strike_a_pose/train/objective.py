@@ -24,6 +24,7 @@ class Objective:
     dropout: float = 0.0
     pose_weight: float = 0.0  # spec 018 FR-001
     gradient_weight: float = 0.0  # spec 020 FR-001
+    pose_input: str = "mu"  # spec 022 FR-001
 
     @classmethod
     def from_config(cls, cfg: Any) -> "Objective":
@@ -34,6 +35,7 @@ class Objective:
             dropout=cfg.dropout,
             pose_weight=cfg.pose_weight,
             gradient_weight=cfg.gradient_weight,
+            pose_input=cfg.pose_input,
         )
 
 

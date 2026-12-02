@@ -24,7 +24,7 @@ Files: `src/strike_a_pose/train/config.py`, `src/strike_a_pose/train/objective.p
 `src/strike_a_pose/train/trainer.py`, `tests/test_train_head_on_z.py` (new),
 `tests/test_train_variants.py`, `tests/test_train_config.py`.
 
-- [ ] T010 Tests (red first), new `tests/test_train_head_on_z.py`, module docstring
+- [x] T010 Tests (red first), new `tests/test_train_head_on_z.py`, module docstring
   `"""Pose head on the sampled z (spec 022 FR-001..FR-004)."""`. Copy verbatim from
   `tests/test_train_vae_pose.py`: the imports (add `import yaml`), `ROOT`, `CFG`, `FIXTURE`,
   `SPLIT`, `SMALL`, `VAE`, `_cwd`, `train_images`, `_cfg`, `varied`, `_rows`, `_metrics`,
@@ -93,11 +93,11 @@ Files: `src/strike_a_pose/train/config.py`, `src/strike_a_pose/train/objective.p
   - `test_pre_022_run_dir_resumes(tmp_path)`: body of
     `tests/test_train_pose.py::test_pre_018_run_dir_resumes` with `pose_input` in place of
     `pose_weight` (delete it from `config.yaml` and from `ck["config"]`; no history change).
-- [ ] T011 `tests/test_train_variants.py::test_regularized_run_repeats_and_records`: add
+- [x] T011 `tests/test_train_variants.py::test_regularized_run_repeats_and_records`: add
   `"pose_input": "mu",` to the expected objective dict (after `"gradient_weight": 0.0,`) and
   the comment `# 018, 020, 022`. `tests/test_train_config.py::test_shipped_configs_load`: add
   `"smpl_proc_v3/ae_l128_vae_beta0.1_pose_l0.03_headz.yaml"` after the V1 entry.
-- [ ] T012 Implement per data-model.md: config (`POSE_INPUTS`, field, legacy value, `_STRS`,
+- [x] T012 Implement per data-model.md: config (`POSE_INPUTS`, field, legacy value, `_STRS`,
   three checks), `Objective.pose_input` + `from_config`, the two-line pose block and docstring
   of `train_epoch`, `"pose_input": cfg.pose_input` in the `pose_head` record. No other change
   (no history column, no `METRICS_VERSION` / `TRAIN_VERSION` bump). `tests/

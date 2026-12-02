@@ -146,7 +146,8 @@ def train_epoch(
     """One shuffled pass (last batch may be smaller) under ``objective`` (spec 011; None:
     the plain AE, today's computation). Loss (spec 021 FR-002), each term only when on, in
     this order: ``recon + gradient_weight``·grad (spec 020) ``+ beta``·KL/(H·W) (spec 011,
-    variational) ``+ pose_weight``·pose (spec 018; the head reads mu, never z). Returns the
+    variational) ``+ pose_weight``·pose (spec 018; the head reads mu,
+    or with ``pose_input`` "z" the decoder's z, spec 022 FR-002). Returns the
     epoch means of the loss (``train_loss``), of its reconstruction term (``train_recon``),
     of the KL term (``train_kl``, None unless variational), of the pose term (``train_pose``,
     None unless ``pose`` is given), of the gradient term (``train_grad``, None unless
@@ -181,8 +182,9 @@ def train_epoch(
             kl = gaussian_kl(mu, logvar)
             loss = loss + obj.beta * kl / (x.shape[2] * x.shape[3])
             kl_total = (kl_total or 0.0) + float(kl.detach()) * len(idx)
-        if pose is not None:  # spec 018 / 021 FR-002: the head reads mu (deterministic), never z
-            pl = pose_loss(pose.head(mu), pose.targets[idx], pose.active)
+        if pose is not None:  # spec 018 / 021: head on mu; spec 022 FR-002: or on the decoder's z
+            h_in = z if obj.pose_input == "z" else mu
+            pl = pose_loss(pose.head(h_in), pose.targets[idx], pose.active)
             loss = loss + obj.pose_weight * pl
             pose_total += float(pl.detach()) * len(idx)
         loss.backward()
@@ -850,6 +852,7 @@ def _train_and_evaluate(
             "parameters": head.parameter_count(),
             "active_coordinates": int(stats.active.sum()),
             "pose_weight": cfg.pose_weight,
+            "pose_input": cfg.pose_input,
         }
     write_json_exact(run_dir / "metrics.json", metrics)
     info |= {

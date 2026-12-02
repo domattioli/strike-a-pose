@@ -13,6 +13,7 @@ from strike_a_pose.models import DEFAULT_CHANNELS
 from strike_a_pose.runlog import RUN_NAME_RE
 
 LR_SCHEDULES = ("constant", "cosine")
+POSE_INPUTS = ("mu", "z")  # spec 022 FR-001: what the pose head reads in training
 WEIGHT_SELECTIONS = ("best_val", "final")  # spec 008: which weights a run scores
 # Config keys added after runs existed, with the value a run directory whose config lacks
 # the key was started under. Read on --resume only (new runs get the dataclass default),
@@ -34,6 +35,8 @@ LEGACY_VALUES: dict[str, Any] = {
     "pose_weight": 0.0,
     # spec 020 gradient loss: runs before it had none
     "gradient_weight": 0.0,
+    # spec 022 pose head input: runs before it read mu
+    "pose_input": "mu",
 }
 MAX_SHIFT_PX = 32  # spec 011: "small" pixel shifts
 DIVERGENCE_RATIO = 10.0  # spec 012 default; another value needs abort_on_divergence: true
@@ -85,6 +88,8 @@ class TrainConfig:
     pose_weight: float = 0.0
     # spec 020 squared image-gradient loss weight (0 = off, bit for bit the plain trainer)
     gradient_weight: float = 0.0
+    # spec 022 head input ("mu": spec 018 / 021, bit for bit; "z": the decoder's sampled z)
+    pose_input: str = "mu"
 
     def to_dict(self) -> dict[str, Any]:
         d = asdict(self)
@@ -107,6 +112,7 @@ _STRS = (
     "lr_schedule",
     "figure_split",
     "select_weights",
+    "pose_input",
 )
 _POS_INTS = ("latent_dim", "epochs", "batch_size", "figure_samples")
 
@@ -231,6 +237,12 @@ def _check(cfg: TrainConfig) -> None:
         raise ConfigError("beta: must be > 0 with variational: true")
     if not cfg.variational and cfg.beta != 0:
         raise ConfigError("beta: needs variational: true")
+    if cfg.pose_input not in POSE_INPUTS:
+        raise ConfigError(f"pose_input: one of {list(POSE_INPUTS)}, got {cfg.pose_input!r}")
+    if cfg.pose_input == "z" and not cfg.variational:
+        raise ConfigError("pose_input: 'z' needs variational: true")
+    if cfg.pose_input == "z" and cfg.pose_weight == 0:
+        raise ConfigError("pose_input: 'z' needs pose_weight > 0")
     if not 0 <= cfg.shift_px <= MAX_SHIFT_PX:
         raise ConfigError(f"shift_px: must be in [0, {MAX_SHIFT_PX}]")
     if not 0.0 <= cfg.dropout < 1.0:

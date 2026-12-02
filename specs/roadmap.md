@@ -514,3 +514,14 @@ Deferred to the operator (surrogate rulings 2026-10-20 #6; not acted on):
 - 2026-11-03: slice 021 campaign done: **PARTIAL**. V1 head 66.8 / 64.8 mm, MSE ×1.02 of L2, round-trip
   margin 15.1 points, prior valid 41.6 % (< 56 %). V2 control 46.0 % (head hurts, −4.4 pts, 2.0 sd);
   64-d R2b-v3 59.0 %. Next: head on z, then β 0.03. Results: `docs/results/021-generative-pose-vae/`.
+- 2026-12-02: slice 022 `head-on-z` designed (operator instruction 2026-12-02: "do the next
+  phase" = 021's pre-fixed next step). New train key `pose_input: mu | z` (default mu, bitwise
+  unchanged): with z the VAE's pose head reads the decoder's sampled z; evaluation stays on μ.
+  One run V3 = V1 + `pose_input: z` on the regenerated smpl_proc_v3 (fresh machine; references
+  from `docs/results/` copies; content-hash pin + baseline anchor before the queue), probe,
+  samples (n 1024, no reference AE), round trip (≈ 7.1 h,
+  `docs/campaign-scripts/headz022_queue.sh`). Verdict fixed before the run: the 021 bars on V3;
+  V3 vs V1 prior valid at 2 sd (HELPS iff ≥ 471 / 1024, HURTS iff ≤ 381 / 1024). Expectation:
+  GOAL-MET unlikely (removing the head's whole 4.4-point cost gives ≈ 46 %). Report gains
+  `--names / --versus / --tried` (021 output byte-identical). Tasks B1–B3 for a Sonnet
+  implementer; C001 anchor for a helper.

@@ -170,7 +170,7 @@ Files: `src/strike_a_pose/eval/generative.py`, `scripts/generative.py`,
 Files: `tests/test_headz022_files.py` (new). Independent of B2; needs B1 (the `pose_input`
 field).
 
-- [ ] T030 `tests/test_headz022_files.py` (`ROOT`, `V3 = "configs/smpl_proc_v3/"`, autouse
+- [x] T030 `tests/test_headz022_files.py` (`ROOT`, `V3 = "configs/smpl_proc_v3/"`, autouse
   `_cwd` chdir to ROOT; loaders `strike_a_pose.train.config.load_config`,
   `strike_a_pose.eval.sample_config.load_config`,
   `strike_a_pose.eval.roundtrip_config.load_config`, `strike_a_pose.eval.probe_config.

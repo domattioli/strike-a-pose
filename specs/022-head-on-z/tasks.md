@@ -202,7 +202,7 @@ field).
 
 ## Stage 4 — campaign and results (lead / helper, after B1–B3 merged green)
 
-- [ ] C001 Environment anchor (helper; FR-009; spec Q10). Only after the background
+- [x] C001 Environment anchor (helper; FR-009; spec Q10). Only after the background
   regeneration printed its end and `data/generated/smpl_proc_v3/manifest.json` has
   `"complete": true`, and no queue holds `data/smpl_queue.lock`:
   1. `uv run --locked strike-a-pose-eval baseline --config configs/smpl_proc_v3/baselines.yaml`
@@ -218,9 +218,16 @@ field).
      the differing leaves to the lead (expected values are the committed ones, recorded to 6
      significant digits; e.g. val `mean_image.image_mse` 0.0140585, val
      `pose.pca_k16.mpjpe_mm` 35.0497, test `pose.mean_pose.mpjpe_mm` 252.856).
-- [ ] C002 Run the queue as plan.md "Campaign" (≈ 7.1 h). Terminal lines: `QUEUE_DONE`,
+  Done 2026-12-02: all 98 recorded values reproduced (new `boundary_f1` key absent from the
+  2026-10-23 record, ruled a pass), checksums equal; `data/headz022_anchor.ok` written.
+- [x] C002 ~~Run the queue as plan.md "Campaign" (≈ 7.1 h).~~ **ABANDONED** 2026-12-02 at
+  epoch 4 of 60 (the container reboots when the session idles; run
+  `ae-l128-vae-beta0.1-pose-l0.03-headz-smpl_proc_v3-20261202T110203Z` kept on disk, not
+  reported). Superseded by amendment-short.md: `headz022s_queue.sh` ran to `QUEUE_DONE`
+  2026-12-02 23:26 UTC (V3-short, V1-short, both sampled). Terminal lines: `QUEUE_DONE`,
   `QUEUE_INCOMPLETE …`, `MEMORY_STOP …`.
-- [ ] C003 After `QUEUE_DONE`: copy the V3 records to `docs/results/022-head-on-z/` (file list
+- [x] C003 (done in short form per amendment-short.md: short-run records, no probe / round
+  trip / generative report; README verdict HURTS) After `QUEUE_DONE`: copy the V3 records to `docs/results/022-head-on-z/` (file list
   in plan.md), run the plan.md report command from the copies (`| tee generative.md`), write
   `docs/results/022-head-on-z/README.md` (verdict line and table, V3 vs V1 and V3 vs V2 with
   their labels, research R6 diagnostic: last-row `train_kl` / `train_pose` of V3 vs V1 237.52 /

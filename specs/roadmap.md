@@ -525,3 +525,18 @@ Deferred to the operator (surrogate rulings 2026-10-20 #6; not acted on):
   GOAL-MET unlikely (removing the head's whole 4.4-point cost gives ≈ 46 %). Report gains
   `--names / --versus / --tried` (021 output byte-identical). Tasks B1–B3 for a Sonnet
   implementer; C001 anchor for a helper.
+- 2026-12-02: slice 022 campaign (short paired run, `specs/022-head-on-z/amendment-short.md`):
+  **HURTS**. The 60-epoch V3 was abandoned at epoch 4 (container reboots when the session
+  idles); replaced by a paired 10-epoch schedule. V3-short (head on z) 109/1024 = 10.6 % prior
+  valid vs V1-short (head on μ) 211/1024 = 20.6 % (−10.0 pts, −6.3 sd); test head 79.1 vs
+  79.4 mm, test MSE 0.00205 vs 0.00209. No probe / round trip. Next: capacity or β (operator).
+  Results: `docs/results/022-head-on-z/`.
+- 2026-12-09: slice 023 `beta-up` designed (operator scope 2026-12-09: "raise β", paired short
+  runs). Arm A β 0.3, arm B β 0.2, otherwise V1-short (128-d VAE, λ 0.03 on μ, 10 epochs, seed
+  0); control = recorded V1-short (β 0.1, 211/1024), reused because `src/`, `uv.lock`,
+  `pyproject.toml` are unchanged since its commit c5d962c (else the control is rerun in place of
+  B). Pre-registered: A vs control prior valid at 2 sd (HELPS iff ≥ 249/1024, HURTS iff
+  ≤ 175/1024); B secondary; dose-response note; rails test head ≤ 84.4 mm, test MSE ≤ +5 %.
+  HELPS with rails → one 60-epoch β 0.3 run (operator); else close the generative-prior goal
+  with 021 PARTIAL final. Expectation A ≈ 30–40 %. One ≤ 2 h tracked task
+  (`docs/campaign-scripts/beta023_queue.sh`). Tasks B1–B2 for a Sonnet implementer.

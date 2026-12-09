@@ -29,7 +29,7 @@ Abbreviations: `V3 = configs/smpl_proc_v3/`; control train file
 
 Files: `tests/test_beta023_files.py` (new), six new configs (below).
 
-- [ ] T010 Tests first (red: the configs do not exist yet), new `tests/test_beta023_files.py`,
+- [x] T010 Tests first (red: the configs do not exist yet), new `tests/test_beta023_files.py`,
   module docstring `"""Files of slice 023: beta arms, control rerun, queue (spec 023 FR-001..FR-005)."""`.
   Imports and fixture as `tests/test_headz022_files.py` (`dataclasses`, `json`, `re`,
   `subprocess`, `Path`, `pytest`; `from strike_a_pose.eval.sample_config import load_config as
@@ -81,7 +81,7 @@ Files: `tests/test_beta023_files.py` (new), six new configs (below).
     (train and sample); order: `text.index("train $c/ae_l128_vae_beta0.3") <
     text.index("sample $c/sample_l128_vae_beta0.3") < text.index('train "$T2"')`;
     `json.load(open("splits/smpl_proc_v3.json"))["manifest_content_sha256"] == SHA`.
-- [ ] T011 Configs (make T010's config tests green). Each is a **copy of its control file with
+- [x] T011 Configs (make T010's config tests green). Each is a **copy of its control file with
   only the lines below changed** (keep every other line, value and inline comment byte for byte;
   replace the leading `#` comment block with the one given):
   - `V3/ae_l128_vae_beta0.3_pose_l0.03_e10.yaml`: header
@@ -113,7 +113,7 @@ Files: `tests/test_beta023_files.py` (new), six new configs (below).
 
 Files: `docs/campaign-scripts/beta023_queue.sh` (new). After B1.
 
-- [ ] T020 Write the queue as a copy of `docs/campaign-scripts/headz022s_queue.sh` with exactly
+- [x] T020 Write the queue as a copy of `docs/campaign-scripts/headz022s_queue.sh` with exactly
   these changes (the remaining helper functions `latest log memstop selected peak train sample`
   stay byte for byte, except the sample log path):
   1. Header comment block replaced by:

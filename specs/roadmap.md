@@ -540,3 +540,4 @@ Deferred to the operator (surrogate rulings 2026-10-20 #6; not acted on):
   HELPS with rails → one 60-epoch β 0.3 run (operator); else close the generative-prior goal
   with 021 PARTIAL final. Expectation A ≈ 30–40 %. One ≤ 2 h tracked task
   (`docs/campaign-scripts/beta023_queue.sh`). Tasks B1–B2 for a Sonnet implementer.
+- 023 beta up (short paired runs): **HELPS** on prior valid (β 0.3: 36.6 %, β 0.2: 35.4 % vs 20.6 % at β 0.1, 10 epochs) but the MSE guard rail broke in both arms (+12.7 % / +7.4 %) → Q8.3: recommend 021 PARTIAL final, close the generative-prior goal (operator decides). `docs/results/023-beta-up/`.

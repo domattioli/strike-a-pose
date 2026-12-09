@@ -172,17 +172,17 @@ Files: `docs/campaign-scripts/beta023_queue.sh` (new). After B1.
 
 ## Stage 4 — campaign and results (lead / helper, after B1–B2 merged green)
 
-- [ ] C001 Pre-run checks (lead): `git status` clean; `git diff --stat
+- [x] C001 Pre-run checks (lead): `git status` clean; `git diff --stat
   c5d962c56b4cd3b60755ebf6ef6936be88a74632 HEAD -- src/ uv.lock pyproject.toml` (expect empty;
   record the output); `grep ANCHOR_OK data/headz022_anchor.ok`; the content-hash check (the
   queue's preflight line, run by hand: expect exit 0 against d3cc3594…); no process holds
   `data/smpl_queue.lock`; `ls runs | grep beta0.[23]` empty (fresh arms).
-- [ ] C002 Run the queue per plan.md "Campaign": ONE tracked background command, timeout
+- [x] C002 Run the queue per plan.md "Campaign": ONE tracked background command, timeout
   7,200,000 ms (≈ 113 min expected). Keep the session active. Terminal lines: `QUEUE_DONE`,
   `QUEUE_INCOMPLETE …`, `MEMORY_STOP …`. If the task ends during B: report B INCOMPLETE; with
   operator approval run the identical command once more as a second tracked task (plan.md "If arm
   B cannot finish").
-- [ ] C003 Copy records to `docs/results/023-beta-up/` (file lists in plan.md "Results"; never
+- [x] C003 Copy records to `docs/results/023-beta-up/` (file lists in plan.md "Results"; never
   checkpoints, never `assets/smpl/`), run the plan.md comparison snippet, write
   `docs/results/023-beta-up/README.md` (primary verdict line with counts, diff, sd; table C / B /
   A; secondary; dose-response; guard rails PASS / FAIL vs 84.4009 mm and 0.002189775; train KL

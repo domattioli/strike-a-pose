@@ -1,11 +1,12 @@
-# Results ledger — the numbers that matter (as of 2026-12-10)
+# Results ledger — the numbers that matter (as of 2026-12-10, after 024)
 
 Dataset `smpl_proc_v3`: 8,000 poses × 8 views = 64,000 silhouettes; split 51,200 / 6,400 / 6,400;
 content hash `d3cc3594…b88f7`. All runs: training seed 0 unless named `seed1` / `seed2`.
 "Prior valid" = share of 1,024 decoded N(0, I) samples (sampling seed 0) that pass the validity
 criteria (non-empty, foreground area inside the real images' 1st–99th percentile band, one
 connected component). Two-proportion sd at these rates ≈ 2 pts, so differences under ≈ 4 pts
-are noise — and that covers sampling noise only, not training-seed variation.
+are noise — and that covers sampling noise only; training-seed range at the 10-epoch control is
+3.9 pts (slice 024).
 
 ## Validity ceilings (60-epoch models)
 
@@ -40,6 +41,13 @@ round-trip margin ≥ 13 pts PASS → **PARTIAL (final)**. The 0.56 bar = R2b-v3
 | V3-short | 0.1 | z | 109/1024 = 10.6 % | 701 / 214 | 79.0 % | 79.1 mm | 0.00205 | ≈ 318 | `022-head-on-z/` |
 | B | 0.2 | μ | 362/1024 = 35.4 % | 457 / 205 | 73.4 % | 78.92 mm | 0.002239 (+7.4 %) | 178.4 | `023-beta-up/` |
 | A | 0.3 | μ | 375/1024 = 36.6 % | 338 / 311 | 71.0 % | 79.77 mm | 0.002350 (+12.7 %) | 140.8 | `023-beta-up/` |
+| V1-short seed 1 | 0.1 | μ | 251/1024 = 24.5 % | 485 / 288 | 76.3 % | 81.05 mm | 0.002115 | 258.6 | `024-seed-spread/` |
+| V1-short seed 2 | 0.1 | μ | 221/1024 = 21.6 % | 335 / 468 | 72.9 % | 81.49 mm | 0.002198 | 261.2 | `024-seed-spread/` |
+
+Training-seed spread of the control (024, seeds 0 / 1 / 2): prior valid mean 22.2 %, range
+40 counts = 3.9 pts; test head range 2.1 mm; test MSE range 5.4 % of seed 0; KL range 5.6. Rule
+R1 (range ≥ 8 pts would re-label): not met, so the 022 / 023 verdicts stand; each of their
+effects exceeds the range. Measured at β 0.1, head on μ, 10 epochs only.
 
 Verdicts: 022 head on z **HURTS** (−10.0 pts, −6.3 sd). 023: A **HELPS** (+16.0 pts, +8.1 sd),
 B **HELPS** (+14.7 pts, +7.5 sd); MSE rail (≤ control × 1.05 = 0.002190) broken by both; head
@@ -57,6 +65,10 @@ rail (≤ 84.40 mm) held.
   between short and full runs has been demonstrated.
 - Older headline numbers (slices 003–020: AE test MSE / IoU, probes, PCA baselines) are in
   `README.md` "Results" and `docs/HANDOFF.md`.
+
+- Training seed (024, 10-epoch control): prior valid moves ≈ 4 pts, the failure mix much more
+  (fragmented 599 / 485 / 335), test MSE ≈ 5 %. A "≤ one control × 1.05" MSE rail is inside
+  seed noise; set future rails against a seed range.
 
 ## Timings (4-core CPU container)
 

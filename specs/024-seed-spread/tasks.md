@@ -51,10 +51,10 @@ Files: `tests/test_seed024_files.py`, six configs, `docs/campaign-scripts/seed02
 
 ## Campaign (orchestrator, one owner)
 
-- [ ] C001 Memory and lock check; copy the queue to `data/`; ONE tracked background task;
+- [x] C001 Memory and lock check; copy the queue to `data/`; ONE tracked background task;
   second task only if the first ends `QUEUE_INCOMPLETE` from the time cap.
-- [ ] C002 Copy records to `docs/results/024-seed-spread/` (no `.pt`); compute per plan.md
+- [x] C002 Copy records to `docs/results/024-seed-spread/` (no `.pt`); compute per plan.md
   "Results"; check seeds in each `config.yaml` and `run_info.json` git state.
-- [ ] C003 README (P1 table, R1, R2, checks, limits, expectation vs outcome, **ELI5**); roadmap
+- [x] C003 README (P1 table, R1, R2, checks, limits, expectation vs outcome, **ELI5**); roadmap
   bullet; results ledger; handoff "after 024" note. `git status` must not list `assets/`,
   `runs/` or `data/`.

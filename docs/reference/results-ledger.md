@@ -1,0 +1,66 @@
+# Results ledger — the numbers that matter (as of 2026-12-10)
+
+Dataset `smpl_proc_v3`: 8,000 poses × 8 views = 64,000 silhouettes; split 51,200 / 6,400 / 6,400;
+content hash `d3cc3594…b88f7`. All runs: training seed 0 unless named `seed1` / `seed2`.
+"Prior valid" = share of 1,024 decoded N(0, I) samples (sampling seed 0) that pass the validity
+criteria (non-empty, foreground area inside the real images' 1st–99th percentile band, one
+connected component). Two-proportion sd at these rates ≈ 2 pts, so differences under ≈ 4 pts
+are noise — and that covers sampling noise only, not training-seed variation.
+
+## Validity ceilings (60-epoch models)
+
+| Set | Valid | Source |
+|---|---|---|
+| Real test images | 98.4 % | `docs/results/021-generative-pose-vae/roundtrip-vae-beta0.1-smpl_proc_v3-20261103T152627Z/samples.json` (`real_test`) |
+| Reconstructions of val, V1 / V2 / R2b-v3 | 89.6 % / 92.9 % / 92.2 % | `vae_recon_val` in the sample records of 021 / 015 |
+| Plain-AE decoder on N(0, I) | 0 % | `docs/results/smpl-campaign-015/README.md` |
+
+Reconstructions fail on area only (0 component failures); prior samples fail mostly on
+components (fragmented bodies).
+
+## 60-epoch models
+
+| Model | Latent | β | Head λ | Prior valid | Head val / test | MSE val / test | RT margin | Final train KL | Record |
+|---|---|---|---|---|---|---|---|---|---|
+| R2-v3 | 64 | 0.01 | – | 32.4 % | – | – | – | 262 | `smpl-campaign-015/` |
+| R2b-v3 | 64 | 0.1 | – | **59.0 %** | – | 0.001605 / 0.001580 | 24.9 pts | 171 | `smpl-campaign-015/`, round trip in `021-…/` |
+| V2 | 128 | 0.1 | – | 46.0 % | – | 0.001168 / 0.001157 | 26.5 pts | 228 | `021-generative-pose-vae/` |
+| **V1** | 128 | 0.1 | 0.03 (μ) | **41.6 %** | 66.8 / 64.8 mm | 0.001712 / 0.001692 | 15.1 pts | 237.5 | `021-generative-pose-vae/` |
+| L2 (plain AE, two seeds) | 128 | – | 0.03 | n/a | – | MSE bar reference (V1 = ×1.022 / ×1.023 of the mean) | – | – | `019-latent-capacity/` |
+
+021 bars: head ≤ 80 mm PASS · MSE ≤ L2 mean × 1.05 PASS · prior valid ≥ 0.56 **FAIL** ·
+round-trip margin ≥ 13 pts PASS → **PARTIAL (final)**. The 0.56 bar = R2b-v3's single run
+(0.590) − 2 binomial sd. V2 vs V1 prior valid: +4.4 pts (2 sd ≈ 4.4).
+
+## 10-epoch models (128-d, head λ 0.03; NOT comparable with the table above)
+
+| Arm | β | Head reads | Prior valid | Fail comp. / area | Recon valid | Test head | Test MSE | Train KL | Record |
+|---|---|---|---|---|---|---|---|---|---|
+| V1-short (control) | 0.1 | μ | 211/1024 = 20.6 % | 599 / 214 | 77.4 % | 79.40 mm | 0.002086 | 264.2 | `022-head-on-z/` |
+| V3-short | 0.1 | z | 109/1024 = 10.6 % | 701 / 214 | 79.0 % | 79.1 mm | 0.00205 | ≈ 318 | `022-head-on-z/` |
+| B | 0.2 | μ | 362/1024 = 35.4 % | 457 / 205 | 73.4 % | 78.92 mm | 0.002239 (+7.4 %) | 178.4 | `023-beta-up/` |
+| A | 0.3 | μ | 375/1024 = 36.6 % | 338 / 311 | 71.0 % | 79.77 mm | 0.002350 (+12.7 %) | 140.8 | `023-beta-up/` |
+
+Verdicts: 022 head on z **HURTS** (−10.0 pts, −6.3 sd). 023: A **HELPS** (+16.0 pts, +8.1 sd),
+B **HELPS** (+14.7 pts, +7.5 sd); MSE rail (≤ control × 1.05 = 0.002190) broken by both; head
+rail (≤ 84.40 mm) held.
+
+## Regularities worth remembering
+
+- Prior valid falls monotonically as final train KL rises, across every recorded VAE (60-epoch:
+  171 → 59.0 %, 228 → 46.0 %, 237.5 → 41.6 %, 262 → 32.4 %; slope ≈ −0.29 pts / nat).
+- Latent size dominates: 64-d → 128-d costs ≈ 13 pts; the pose head ≈ 4.4 pts.
+- β buys validity with sharpness: β 0.1 → 0.2 gives most of the gain; 0.2 → 0.3 adds ≈ 1 pt
+  (noise) and costs 5 more points of MSE.
+- 10 epochs ≈ half the 60-epoch prior validity (V1: 20.6 % vs 41.6 %); KL has not settled
+  (264 vs 237.5). Short runs are good for direction, poor for absolute values; no rank agreement
+  between short and full runs has been demonstrated.
+- Older headline numbers (slices 003–020: AE test MSE / IoU, probes, PCA baselines) are in
+  `README.md` "Results" and `docs/HANDOFF.md`.
+
+## Timings (4-core CPU container)
+
+Epoch ≈ 5.3 min (fp32, batch as configured; 0.348 s/step); 10-epoch arm incl. eval ≈ 54–57 min;
+60 epochs ≈ 5.5–6.4 h; prior sampling ≈ 2–3 min; round trip ≈ 6 min; probe ≈ 35 min; baseline
+anchor ≈ 16 min; dataset generation ≈ 30 min; dataset load per start ≈ 80–120 s; peak RSS
+≈ 6.0 GB (limit 12 GB).

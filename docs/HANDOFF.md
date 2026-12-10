@@ -1,5 +1,9 @@
 # Handoff — strike-a-pose (as of 2026-10-21, after slice 014)
 
+> **Newer handoff: `docs/HANDOFF-2026-12-10.md`** (state after slices 021–023, standing rules,
+> next steps) with `docs/reference/{cloud-runbook,results-ledger,next-directions}.md`. Read that
+> first; this file remains the deep reference for slices 001–021.
+
 Branch: `claude/charming-wozniak-5ouldf` (all work here; `main` untouched; no PRs —
 operator: "one-shot, no PRs"). CI green on `ubuntu-24.04`, Python 3.11 + 3.13.
 
@@ -763,3 +767,11 @@ failing axis valid samples (V1 41.6 % vs bar 56 %); pose (66.8 / 64.8 mm), pixel
 round-trip margin (15.1 pts) pass. V2 (no head) 46.0 %, R2b-v3 (64-d) 59.0 %: the 128-d latent is the
 main cost, the head adds −4.4 pts. Next (pre-fixed): head on z, then β 0.03. Results and tables:
 `docs/results/021-generative-pose-vae/`.
+
+## 022–023 and closure (2026-12-02 … 12-10)
+
+022 head on z: HURTS (short paired run; the 60-epoch run was abandoned, container reboots when
+idle). 023 beta up: HELPS on prior valid, MSE guard rail broken. Operator closed the
+generative-prior goal 2026-12-10; 021 is PARTIAL final. "Next (pre-fixed): head on z, then
+β 0.03" above is superseded. Full account, rules, runbook, ledger and next directions:
+`docs/HANDOFF-2026-12-10.md` and `docs/reference/`.

@@ -26,3 +26,8 @@ Full tables: `generative.md`, `promotion.md`, `pose_track.md`, `verdict.json`. F
 ## ELI5
 
 V1 is one model that both draws a body and says where its joints are. It reads poses as well as our best model (≈6.5 cm per joint) and its redrawings are only 2 % blurrier. But when we ask it to invent a brand-new body from random numbers, only 4 in 10 come out as a proper body (we needed 5.6 in 10). Making the latent bigger (64→128) is the main reason; adding the pose head makes it a bit worse.
+
+## Final status (2026-12-10)
+**PARTIAL final** — the operator closed the generative-prior goal after slices 022 (head on z:
+HURTS) and 023 (β up: HELPS on prior valid, breaks the MSE guard rail). See
+`docs/results/022-head-on-z/` and `docs/results/023-beta-up/`.

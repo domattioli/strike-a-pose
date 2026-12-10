@@ -1,0 +1,60 @@
+{
+  "argv": [
+    "strike-a-pose-train",
+    "--config",
+    "configs/smpl_proc_v3/ae_l128_vae_beta0.1_pose_l0.03_e10_seed1.yaml"
+  ],
+  "best_checkpoint": "best.pt",
+  "best_val_epoch": 10,
+  "checkpoint": "checkpoint.pt",
+  "cwd": "/home/user/strike-a-pose",
+  "dataset": {
+    "checksums_sha256": "df56a6425851fae85ce593d54fd053521dcf746d884fcd30037d6eabd8e2d59e",
+    "dir": "data/generated/smpl_proc_v3",
+    "manifest_content_sha256": "d3cc3594061d300552d9050f250bbd1c3bdbe5fc113033160d42d0c4a27b88f7",
+    "manifest_sha256": "07abf0f1c8cd450d16439afbf3c37026c76a29033d31191f6971989697197c5a"
+  },
+  "env": {
+    "cpu_count": 4,
+    "cpu_model": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "numpy": "2.5.4",
+    "pillow": "13.0.0",
+    "platform": "Linux-6.18.44-fc-v1478-x86_64-with-glibc2.39",
+    "python": "3.13.18 (main, Oct 26 2026, 14:08:19) [Clang 23.1.3 ]",
+    "torch": "2.14.1+cu130",
+    "torch_threads": 4
+  },
+  "figure": "recon_val.png",
+  "finished_utc": "2026-12-10T01:41:58.810015+00:00",
+  "git": {
+    "commit": "53a656b88816cb55e4655b8326206bf337cb20b7",
+    "dirty": false
+  },
+  "history": "history.csv",
+  "model_parameters": 3913521,
+  "peak_rss_mb": 6012.8,
+  "pose_head_parameters": 117320,
+  "seed": 1,
+  "sessions": [
+    {
+      "argv": [
+        "strike-a-pose-train",
+        "--config",
+        "configs/smpl_proc_v3/ae_l128_vae_beta0.1_pose_l0.03_e10_seed1.yaml"
+      ],
+      "git": {
+        "commit": "53a656b88816cb55e4655b8326206bf337cb20b7",
+        "dirty": false
+      },
+      "start_epoch": 1,
+      "started_utc": "2026-12-10T00:43:20.096022+00:00"
+    }
+  ],
+  "split_file": {
+    "path": "splits/smpl_proc_v3.json",
+    "sha256": "1b3cae2652881d4d0cc89c9774058569e2f316b7674b4f8b6b35d20662344a80"
+  },
+  "started_utc": "2026-12-10T00:43:20.096022+00:00",
+  "train_wall_s": 3261.2,
+  "wall_s": 3518.7
+}

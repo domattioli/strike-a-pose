@@ -1,0 +1,48 @@
+{
+  "checkpoint": {
+    "path": "runs/ae-l128-vae-beta0.1-pose-l0.03-e10-seed1-smpl_proc_v3-20261210T004320Z/best.pt",
+    "sha256": "dec4bfcb51cec89447386f7abfc0fffca8f87307c55e65a957e2a82ac3807066"
+  },
+  "criteria": {
+    "area_bounds_px": [
+      2642.0,
+      4662.0
+    ],
+    "area_percentiles": [
+      1.0,
+      99.0
+    ],
+    "iou_threshold": 0.075,
+    "largest_fraction": 0.95,
+    "train_images": 51200
+  },
+  "dataset": {
+    "manifest_sha256": "07abf0f1c8cd450d16439afbf3c37026c76a29033d31191f6971989697197c5a",
+    "name": "smpl_proc_v3",
+    "split_file_sha256": "1b3cae2652881d4d0cc89c9774058569e2f316b7674b4f8b6b35d20662344a80"
+  },
+  "metrics_version": 1,
+  "reference_checkpoint": null,
+  "sets": {
+    "vae_prior": {
+      "fail_area": 288,
+      "fail_components": 485,
+      "fail_empty": 0,
+      "foreground_px_mean": 3219.83,
+      "n": 1024,
+      "nn_mse_mean": 0.00980856,
+      "nn_mse_median": 0.00954244,
+      "valid_fraction": 0.245117
+    },
+    "vae_recon_val": {
+      "fail_area": 243,
+      "fail_components": 0,
+      "fail_empty": 0,
+      "foreground_px_mean": 4265.63,
+      "n": 1024,
+      "nn_mse_mean": 0.00752692,
+      "nn_mse_median": 0.00758571,
+      "valid_fraction": 0.762695
+    }
+  }
+}

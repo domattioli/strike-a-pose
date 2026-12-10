@@ -89,6 +89,9 @@ none of the things it needs fixed. On resume, every RNG state is restored from t
   estimate; a 10-epoch spread may differ from a 60-epoch spread (the 021 bar and the V1-vs-V2
   reading are 60-epoch); nothing here reopens the closed 021 goal (PARTIAL final) — R1 changes
   labels only, no decision.
+  The spread is measured at β 0.1 with the head on μ only: applying it to the head-on-z and
+  β 0.2 / 0.3 arms assumes their seed spread is similar, which is unmeasured (added by the lead's
+  adversarial read, 2026-12-10, before any result).
 - **Expectation** (orchestrator, before the run, not a rule): range of prior valid ≈ 3–6 pts
   (R1 does not fire), head within ≈ ±2 mm, MSE within ≈ ±3 %. Stated so the outcome can be
   compared, nothing depends on it.

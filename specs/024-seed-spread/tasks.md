@@ -27,7 +27,7 @@ Abbreviations: `V3 = configs/smpl_proc_v3/`; control train file
 
 Files: `tests/test_seed024_files.py`, six configs, `docs/campaign-scripts/seed024_queue.sh` (all new).
 
-- [ ] T010 Tests first, `tests/test_seed024_files.py`, modelled on `tests/test_beta023_files.py`
+- [x] T010 Tests first, `tests/test_seed024_files.py`, modelled on `tests/test_beta023_files.py`
   (same imports, `ROOT`, `V3`, autouse `_cwd`). `ARMS` = (train file, sample file, seed, train
   run_name, sample run_name) for `_seed1` (1), `_seed2` (2), `_c024` (0). Tests:
   - `test_arm_train_config` (parametrized): `load_config(V3 + train) ==
@@ -45,9 +45,9 @@ Files: `tests/test_seed024_files.py`, six configs, `docs/campaign-scripts/seed02
     pyproject.toml`, `SEED0_RERUN`, SMPL path); banned (`--reference-checkpoint`, probe, round
     trip); every `$c/*.yaml` named exists and the set equals the six files; order train seed1 <
     sample seed1 < train seed2 < sample seed2 < train c024.
-- [ ] T011 Six configs per plan.md "Files" (copy the control files; change only `seed` /
+- [x] T011 Six configs per plan.md "Files" (copy the control files; change only `seed` /
   `run_name` / checkpoint placeholder and the top comment).
-- [ ] T012 Queue per plan.md "Queue".
+- [x] T012 Queue per plan.md "Queue".
 
 ## Campaign (orchestrator, one owner)
 

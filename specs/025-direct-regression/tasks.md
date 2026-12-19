@@ -34,7 +34,7 @@ Files (all new): `tests/test_direct025_files.py`,
 `V3/ae_l128_direct_e10_seed2.yaml`, `V3/ae_l128_pose_l0.03_e10.yaml`,
 `docs/campaign-scripts/direct025_queue.sh`.
 
-- [ ] T010 Tests first: `tests/test_direct025_files.py`, modelled on
+- [x] T010 Tests first: `tests/test_direct025_files.py`, modelled on
   `tests/test_seed024_files.py` (same imports minus `load_sample`; same `ROOT`, `V3`, `CTRL`,
   `SHA`, autouse `_cwd`). Module docstring:
   `"""Files of slice 025: direct-regression and plain-AE configs, queue (spec 025 FR-001..FR-004)."""`
@@ -90,13 +90,13 @@ Files (all new): `tests/test_direct025_files.py`,
     (first occurrence after the line containing `pass=0`).
   Run: `uv run --locked pytest -q tests/test_direct025_files.py` → fails (files missing). Note
   the count of failures in the hand-back.
-- [ ] T011 The four configs per plan.md "Files" (copy `CTRL`, change only the named lines, the top
+- [x] T011 The four configs per plan.md "Files" (copy `CTRL`, change only the named lines, the top
   comment and the inline comments of the changed lines). Values written exactly as
   `seed: 1`, `variational: false`, `beta: 0.0`, `pose_weight: 10000.0`, `select_weights: final`.
   The P file changes only `run_name`, `variational`, `beta` (and the top comment).
-- [ ] T012 Queue `docs/campaign-scripts/direct025_queue.sh` per plan.md "Queue" (POSIX `sh`, as
+- [x] T012 Queue `docs/campaign-scripts/direct025_queue.sh` per plan.md "Queue" (POSIX `sh`, as
   024's). Check by hand: `sh -n docs/campaign-scripts/direct025_queue.sh`. Do not run it.
-- [ ] T013 Green: the three commands above. Hand back: files written, red count from T010, final
+- [x] T013 Green: the three commands above. Hand back: files written, red count from T010, final
   pass count, and any line of plan.md you could not follow exactly.
 
 ## Block C: campaign and write-up (lead's run agent, one owner)

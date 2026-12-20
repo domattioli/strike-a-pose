@@ -12,6 +12,8 @@ from pathlib import Path
 import torch
 
 from strike_a_pose.data import DatasetError, PoseImageDataset, parse_sample_id
+from strike_a_pose.data.split import load_split as read_split_file
+from strike_a_pose.data.superset import manifests_compatible
 from strike_a_pose.datagen.assets import sha256_file
 from strike_a_pose.datagen.skeleton import SMPL24_JOINT_NAMES
 from strike_a_pose.models import PoseHead, PoseTargetStats, load_checkpoint
@@ -245,10 +247,16 @@ def load_scored_run(run_dir: Path) -> tuple:
 def run_pose_errors(
     run_dir: str | Path, splits: Iterable[str] = ("test", "train"), run_root: str | Path = "runs",
     run_name: str = "pose-errors", argv: list[str] | None = None,
-    log: Callable[[str], None] | None = None,
+    log: Callable[[str], None] | None = None, dataset_dir: str | Path | None = None,
+    split_file: str | Path | None = None,
 ) -> Path:  # fmt: skip
     """Spec 028 analysis of ``run_dir``; returns the new run dir. Raises ``ConfigError`` /
-    ``DatasetError`` before creating anything."""
+    ``DatasetError`` before creating anything.
+
+    With ``dataset_dir`` and ``split_file`` (spec 029 FR-003) the run is scored on that
+    dataset's split instead of its own; the dataset must render as the run's
+    (``data.superset.manifests_compatible``); a split's ``recorded_mm`` applies only when its
+    pose list is identical in both split files."""
     t0 = time.monotonic()
 
     def say(msg: str) -> None:
@@ -263,14 +271,35 @@ def run_pose_errors(
             raise ConfigError(f"splits: unknown split {s!r} (expected one of {SPLITS_OK})")
     if len(set(splits)) != len(splits):
         raise ConfigError(f"splits: repeated split in {list(splits)}")
+    if (dataset_dir is None) != (split_file is None):
+        raise ConfigError("dataset_dir and split_file go together (spec 029)")
+    cross = dataset_dir is not None
     run_dir = Path(run_dir)
     cfg, metrics, model, head, stats, ckpt = load_scored_run(run_dir)
-    datasets = {
-        s: PoseImageDataset(cfg.dataset_dir, split=s, split_file=cfg.split_file) for s in splits
-    }
-    ds0 = datasets[splits[0]]
-    if ds0.manifest_sha256 != metrics["dataset"]["manifest_sha256"]:
-        raise DatasetError("dataset manifest differs from the run's (regenerated since the run?)")
+    if not cross:
+        datasets = {
+            s: PoseImageDataset(cfg.dataset_dir, split=s, split_file=cfg.split_file) for s in splits
+        }
+        ds0 = datasets[splits[0]]
+        if ds0.manifest_sha256 != metrics["dataset"]["manifest_sha256"]:
+            raise DatasetError(
+                "dataset manifest differs from the run's (regenerated since the run?)"
+            )
+    else:
+        run_ds = PoseImageDataset(cfg.dataset_dir)
+        if run_ds.manifest_sha256 != metrics["dataset"]["manifest_sha256"]:
+            raise DatasetError(
+                "dataset manifest differs from the run's (regenerated since the run?)"
+            )
+        datasets = {
+            s: PoseImageDataset(dataset_dir, split=s, split_file=split_file) for s in splits
+        }
+        ds0 = datasets[splits[0]]
+        problems = manifests_compatible(run_ds.manifest, ds0.manifest)
+        if problems:
+            raise ConfigError(f"{dataset_dir} does not render as the run's dataset: {problems[:3]}")
+        own, other = read_split_file(cfg.split_file), read_split_file(split_file)
+        same = {s: own["poses"][s] == other["poses"][s] for s in splits}
     conf = ds0.manifest["config"]
     if conf.get("pose_source") != "procedural":
         raise ConfigError(
@@ -291,17 +320,17 @@ def run_pose_errors(
         out = make_run_dir(run_root, run_name, started)
     except ValueError as e:
         raise ConfigError(f"run_name: {e}") from e
-    write_yaml(
-        out / "config.yaml",
-        {
-            "run_dir": str(run_dir),
-            "splits": list(splits),
-            "run_root": str(run_root),
-            "run_name": run_name,
-            "checkpoint": "checkpoint.pt",
-            "batch_size": cfg.batch_size,
-        },
-    )
+    config = {
+        "run_dir": str(run_dir),
+        "splits": list(splits),
+        "run_root": str(run_root),
+        "run_name": run_name,
+        "checkpoint": "checkpoint.pt",
+        "batch_size": cfg.batch_size,
+    }
+    if cross:
+        config |= {"dataset_dir": str(dataset_dir), "split_file": str(split_file)}
+    write_yaml(out / "config.yaml", config)
     info = {
         "started_utc": started.isoformat(),
         "argv": list(sys.argv if argv is None else argv),
@@ -329,7 +358,9 @@ def run_pose_errors(
         cam = torch.tensor([names.index(parse_sample_id(i)[1]) for i in datasets[s].sample_ids])
         r = breakdown(p, t, cam, names, yaw, rot)
         r["poses"] = int(a["pose_index"].unique().numel())
-        rec = recorded_mm(metrics, s)
+        rec = recorded_mm(metrics, s) if not cross or same[s] else None
+        if cross:
+            r["same_poses_as_run"] = same[s]
         r |= {
             "recorded_mm": rec,
             "a0_reproduced": rec is not None and abs(r["plain_mm"] - rec) <= A0_TOL_MM,
@@ -345,7 +376,7 @@ def run_pose_errors(
         "dataset": {
             "name": ds0.manifest["dataset_name"],
             "manifest_sha256": ds0.manifest_sha256,
-            "split_file_sha256": sha256_file(Path(cfg.split_file)),
+            "split_file_sha256": sha256_file(Path(split_file if cross else cfg.split_file)),
         },
         "definitions": {
             "target": POSE_TARGET,
@@ -361,6 +392,13 @@ def run_pose_errors(
         "splits": records,
         "verdicts": verdicts(records),
     }
+    if cross:
+        record["cross"] = {
+            "run_dataset": run_ds.manifest["dataset_name"],
+            "run_manifest_sha256": run_ds.manifest_sha256,
+            "run_split_file_sha256": sha256_file(Path(cfg.split_file)),
+            "same_poses": same,
+        }
     tmp = out / "pose_errors.json.tmp"
     tmp.write_text(dumps_exact(record))
     os.replace(tmp, out / "pose_errors.json")

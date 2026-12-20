@@ -287,7 +287,8 @@ reverse.
     # Spec 029 more poses (specs/029-more-poses/): generate smpl_proc_v4 (v3's generator, 14400 poses,
     # seed 0: poses 0-7999 are v3's), write the superset split (v3's val and test kept, every new pose
     # to train: 12800 train poses), check that v3's samples inside v4 are byte-identical (rule C0), score
-    # S30's checkpoint on v4 (rule X0), train arm P24 (arm D recipe, seed 0, 15 epochs = 24000 steps =
+    # S30's checkpoint on v4 (rule X0) and again on v3 (lead ruling 9 regression check: test 65.6568,
+    # train 43.8194), train arm P24 (arm D recipe, seed 0, 15 epochs = 24000 steps =
     # S30's step budget, train fit scored) and run the pose-error analyses of P24 on v4 and on v3.
     # About 3.7-4.3 h: three (at most four) tracked tasks.
     # Run as ONE tracked background task (timeout 2 h); keep the session active; run nothing else meanwhile.
@@ -313,6 +314,7 @@ reverse.
     P=ae-l128-direct-p24-smpl_proc_v4
     S=ae-l128-direct-e30-smpl_proc_v3
     PES=pose-errors-e30-on-v4
+    PER=pose-errors-e30-regress029
     PEP=pose-errors-p24
     PEX=pose-errors-p24-on-v3
     S_REC=docs/results/028-schedule-ambiguity/ae-l128-direct-e30-smpl_proc_v3-20261220T112428Z
@@ -430,7 +432,7 @@ reverse.
     $U strike-a-pose-data extend-split --help >/dev/null 2>&1 && $U strike-a-pose-data check-superset --help >/dev/null 2>&1 || { log "QUEUE_INCOMPLETE: extend-split or check-superset subcommand missing (block B first)"; exit 1; }
     done_one() { d=$(latest $1); [ -n "$d" ] && { [ -f "$d/aborted.json" ] || [ -f "$d/metrics.json" ]; }; }
     done_pe() { t=$(latest $1); { [ -z "$t" ] || [ ! -f "$t/metrics.json" ] || [ ! -f "$t/checkpoint.pt" ]; } && return 0; e=$(latest $2); [ -n "$e" ] && [ -f "$e/pose_errors.json" ]; }
-    pending() { done_pe $S $PES || return 0; done_one $P || return 0; done_pe $P $PEP || return 0; done_pe $P $PEX || return 0; return 1; }
+    pending() { done_pe $S $PES || return 0; done_pe $S $PER || return 0; done_one $P || return 0; done_pe $P $PEP || return 0; done_pe $P $PEX || return 0; return 1; }
     pass=0
     while [ $pass -lt 2 ]; do
     pass=$((pass+1)); log "pass $pass"
@@ -439,6 +441,7 @@ reverse.
     pin4
     c0
     errors $S $PES --dataset-dir $V4 --split-file $SP4 --splits test val
+    errors $S $PER
     train $c4/ae_l128_direct_p24.yaml $P
     d=$(latest $P); [ -n "$d" ] && [ -f "$d/run_info.json" ] && peak "$d"
     errors $P $PEP
@@ -469,6 +472,7 @@ images; 028 analyses 139–191 s for test + train (51,200).
 | extend-split, with validation of 115,200 samples | ≈ 5–10 min |
 | check-superset (38,400 files of 12,800 val and test samples hashed in each dataset, JSON compare of 51,200 train entries) | ≈ 2 min |
 | S30 on v4 (test + val) | ≈ 1 min |
+| S30 on v3, regression check (test + train 51,200; lead ruling 9) | ≈ 3 min |
 | P24: load ≈ 4 min, 15 × ≈ 610–730 s, train fit (102,400) + scoring + baselines ≈ 10 min | ≈ 166–197 min |
 | P24 own analysis (test + train 102,400) | ≈ 5 min |
 | P24 on v3 (test + val + train 51,200) | ≈ 4 min |

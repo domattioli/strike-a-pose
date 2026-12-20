@@ -29,6 +29,23 @@ def main(argv: list[str] | None = None) -> int:
         "--fractions", nargs=3, type=float, default=None, metavar=("TRAIN", "VAL", "TEST")
     )
     sp.add_argument("--overwrite", action="store_true")
+    es = sub.add_parser(
+        "extend-split",
+        help="write a superset split: base val/test kept, new poses to train (spec 029)",
+    )
+    es.add_argument("dataset_dir")
+    es.add_argument("--base-split", required=True, help="split file of the base dataset")
+    es.add_argument("--out", required=True, help="split file to write (commit under splits/)")
+    es.add_argument("--overwrite", action="store_true")
+    cs = sub.add_parser(
+        "check-superset", help="check a superset dataset against its base (spec 029 rule C0)"
+    )
+    cs.add_argument("--base-dir", required=True)
+    cs.add_argument("--base-split", required=True)
+    cs.add_argument("--dir", required=True)
+    cs.add_argument("--split", required=True)
+    cs.add_argument("--out", required=True, help="JSON report to write")
+    cs.add_argument("--overwrite", action="store_true")
     cb = sub.add_parser(
         "make-capsule-body",
         help="write the interim license-free capsule body (spec 013; not SMPL)",
@@ -42,6 +59,10 @@ def main(argv: list[str] | None = None) -> int:
 
     if a.cmd == "split":
         return _split(a)
+    if a.cmd == "extend-split":
+        return _extend_split(a)
+    if a.cmd == "check-superset":
+        return _check_superset(a)
     if a.cmd == "make-capsule-body":
         return _make_capsule_body(a)
 
@@ -97,6 +118,59 @@ def _split(a: argparse.Namespace) -> int:
     c = split["counts"]
     counts = ", ".join(f"{k} {c[k]['poses']}/{c[k]['samples']}" for k in SPLITS)
     print(f"wrote {out} (poses/samples: {counts})")
+    return 0
+
+
+def _extend_split(a: argparse.Namespace) -> int:
+    """Spec 029 Q3: superset split (base val and test kept, new poses to train)."""
+    from strike_a_pose.data.split import SPLITS, SplitError, load_split, write_split
+    from strike_a_pose.data.superset import extend_split
+
+    errs = validate_dataset(a.dataset_dir)
+    if errs:
+        for e in errs:
+            print(e, file=sys.stderr)
+        print(f"invalid dataset: {len(errs)} problem(s)", file=sys.stderr)
+        return 1
+    try:
+        split = extend_split(load_split(a.base_split), load_manifest(a.dataset_dir))
+        out = write_split(split, a.out, overwrite=a.overwrite)
+    except SplitError as e:
+        print(f"split error: {e}", file=sys.stderr)
+        return EXIT_CONFIG
+    except FileExistsError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return EXIT_EXISTS
+    c = split["counts"]
+    counts = ", ".join(f"{k} {c[k]['poses']}/{c[k]['samples']}" for k in SPLITS)
+    print(f"wrote {out} (poses/samples: {counts}) (algorithm superset-v1, base {a.base_split})")
+    return 0
+
+
+def _check_superset(a: argparse.Namespace) -> int:
+    """Spec 029 rule C0: write the superset report; exit 0 whatever the verdict."""
+    from pathlib import Path
+
+    from strike_a_pose.data.split import SPLITS
+    from strike_a_pose.data.superset import superset_report
+
+    from .io import write_json
+
+    out = Path(a.out)
+    if out.exists() and not a.overwrite:
+        print(f"error: {out} exists; pass --overwrite", file=sys.stderr)
+        return EXIT_EXISTS
+    try:
+        report = superset_report(a.base_dir, a.base_split, a.dir, a.split)
+    except (ValueError, OSError) as e:  # SplitError is a ValueError
+        print(f"error: {e}", file=sys.stderr)
+        return 1
+    out.parent.mkdir(parents=True, exist_ok=True)
+    write_json(out, report)
+    print(f"C0 {report['c0']}; superset {report['superset']}")
+    for k in SPLITS:
+        c = report["samples"][k]
+        print(f"  {k}: " + ", ".join(f"{n} {v}" for n, v in c.items()))
     return 0
 
 

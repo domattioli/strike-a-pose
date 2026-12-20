@@ -54,6 +54,10 @@ def main(argv: list[str] | None = None) -> int:
     e.add_argument("--splits", nargs="+", default=["test", "train"], help="splits to analyse")
     e.add_argument("--run-root", default="runs", help="where the analysis run dir goes")
     e.add_argument("--run-name", default="pose-errors", help="analysis run name prefix")
+    e.add_argument(
+        "--dataset-dir", default=None, help="score on this dataset (with --split-file; spec 029)"
+    )
+    e.add_argument("--split-file", default=None, help="split file of --dataset-dir (spec 029)")
     a = p.parse_args(argv)
     full_argv = ["strike-a-pose-eval", *(sys.argv[1:] if argv is None else argv)]
     if a.cmd == "probe":
@@ -242,6 +246,7 @@ def _pose_errors(a: argparse.Namespace, argv: list[str]) -> int:
         run_dir = run_pose_errors(
             a.run_dir, splits=a.splits, run_root=a.run_root, run_name=a.run_name,
             argv=argv, log=lambda m: print(m, flush=True),
+            dataset_dir=a.dataset_dir, split_file=a.split_file,
         )  # fmt: skip
     except ConfigError as e:
         print(f"config error: {e}", file=sys.stderr)
@@ -259,6 +264,11 @@ def _pose_errors(a: argparse.Namespace, argv: list[str]) -> int:
         print(f"  {name} ({s['samples']}): plain {s['plain_mm']} mm, recorded {s['recorded_mm']}, "
               f"mirror gain {s['mirror_gain_mm']}, spread {s['view_spread_mm']}, "
               f"depth excess {s['depth_excess_mm']}")  # fmt: skip
+    if "cross" in report:
+        print(
+            f"  cross: run dataset {report['cross']['run_dataset']}, "
+            f"same poses {report['cross']['same_poses']}"
+        )
     print(f"  A0 {v['A0']}; A1 {v['A1']}; A2 {v['A2']}; A3 {v['A3']}")
     return 0
 

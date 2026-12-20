@@ -40,7 +40,7 @@ Abbreviations: `V3 = configs/smpl_proc_v3/`; `V4 = configs/smpl_proc_v4/`;
 Files: `src/strike_a_pose/data/superset.py` (new), `src/strike_a_pose/datagen/cli.py`,
 `tests/test_superset.py` (new).
 
-- [ ] T010 Tests first: `tests/test_superset.py`. Module docstring
+- [x] T010 Tests first: `tests/test_superset.py`. Module docstring
   `"""Superset split and check: prefix property, extend_split, C0 report, CLI (spec 029 FR-001, FR-002)."""`.
   Helper `_gen(tmp_path, npz, name, n, seed=0, focal=80.0)` = `generate_dataset(config_from_dict({
   "dataset_name": name, "pose_source": "procedural", "output_root": str(tmp_path / "gen"),
@@ -87,7 +87,7 @@ Files: `src/strike_a_pose/data/superset.py` (new), `src/strike_a_pose/datagen/cl
     strike_a_pose.data, strike_a_pose.train.trainer; sys.exit('strike_a_pose.data.superset' in
     sys.modules)"` returncode 0.
   Run `uv run --locked pytest -q tests/test_superset.py` → red (note the count).
-- [ ] T011 Code per plan.md "Code" (`data/superset.py`, `datagen/cli.py`). Then
+- [x] T011 Code per plan.md "Code" (`data/superset.py`, `datagen/cli.py`). Then
   `uv run --locked pytest -q tests/test_superset.py tests/test_cli.py tests/test_data_split.py
   tests/test_generate.py` green.
 
@@ -96,7 +96,7 @@ Files: `src/strike_a_pose/data/superset.py` (new), `src/strike_a_pose/datagen/cl
 Files: `src/strike_a_pose/eval/pose_errors.py`, `src/strike_a_pose/eval/cli.py`,
 `tests/test_pose_errors_cross.py` (new). Needs B1 (`manifests_compatible`).
 
-- [ ] T012 Tests first: `tests/test_pose_errors_cross.py`. Module docstring
+- [x] T012 Tests first: `tests/test_pose_errors_cross.py`. Module docstring
   `"""Cross-dataset pose-errors: identical copy, other poses, refusals, CLI (spec 029 FR-003)."""`.
   Constants, the autouse `_cwd`, the `varied` fixture and the `_run` helper copied from
   `tests/test_pose_errors.py` (same names, same patching of both `trainer.load_split` and
@@ -132,10 +132,10 @@ Files: `src/strike_a_pose/eval/pose_errors.py`, `src/strike_a_pose/eval/cli.py`,
     src/strike_a_pose/data/dataset.py src/strike_a_pose/data/__init__.py` (skip if `9c9ece1` is
     not available).
   Run `uv run --locked pytest -q tests/test_pose_errors_cross.py` → red (note the count).
-- [ ] T013 Code per plan.md "Code" (`pose_errors.py`, `eval/cli.py`). Then `uv run --locked
+- [x] T013 Code per plan.md "Code" (`pose_errors.py`, `eval/cli.py`). Then `uv run --locked
   pytest -q tests/test_pose_errors_cross.py tests/test_pose_errors.py tests/test_eval_cli.py
   tests/test_fitted_prior.py` green (the 028 tests unchanged and green).
-- [ ] T014 Green: the three commands at the top. Hand back: red counts, final pass count, any
+- [x] T014 Green: the three commands at the top. Hand back: red counts, final pass count, any
   line of plan.md not followed exactly and why.
 
 ## Block B3: configs, file tests, queue (implementer; FR-005, FR-006)
@@ -144,7 +144,7 @@ Files (all new): `tests/test_poses029_files.py`, `V4/generate.yaml`,
 `V4/ae_l128_direct_p24.yaml`, `docs/campaign-scripts/poses029_queue.sh`. Needs B1 and B2 (the
 queue preflight calls the subcommands).
 
-- [ ] T020 Tests first: `tests/test_poses029_files.py`, modelled on
+- [x] T020 Tests first: `tests/test_poses029_files.py`, modelled on
   `tests/test_sched028_files.py` (same imports plus `from strike_a_pose.datagen.config import
   load_config as load_gen`; `ROOT`, autouse `_cwd`, helper `_key_lines`). Module docstring
   `"""Files of slice 029: v4 generator config, P24 config and queue (spec 029 FR-005, FR-006)."""`.
@@ -216,10 +216,10 @@ queue preflight calls the subcommands).
     `memcheck` < `check-superset` < `'"common_test": true'` < `superset029.override` < `exit 1`;
     inside `gen()`, `"complete": true` < `memcheck` < `--overwrite`.
   Run `uv run --locked pytest -q tests/test_poses029_files.py` → red (note the count).
-- [ ] T021 The two configs per plan.md "Configs".
-- [ ] T022 Queue per plan.md "Queue" (copy the full text; heredoc lines at column 0). Check by
+- [x] T021 The two configs per plan.md "Configs".
+- [x] T022 Queue per plan.md "Queue" (copy the full text; heredoc lines at column 0). Check by
   hand: `sh -n docs/campaign-scripts/poses029_queue.sh`. Do not run it.
-- [ ] T023 Green: the three commands at the top. Hand back as T014.
+- [x] T023 Green: the three commands at the top. Hand back as T014.
 
 ## Block C: campaign and write-up (lead's run agent, one owner)
 

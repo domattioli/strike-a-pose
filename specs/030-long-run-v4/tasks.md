@@ -37,7 +37,7 @@ Abbreviations: `V4 = configs/smpl_proc_v4/`; `P24 = V4/ae_l128_direct_p24.yaml`;
 Files (all new): `tests/test_longrun030_files.py`, `P48`,
 `docs/campaign-scripts/longrun030_queue.sh`.
 
-- [ ] T010 Tests first: `tests/test_longrun030_files.py`, modelled on
+- [x] T010 Tests first: `tests/test_longrun030_files.py`, modelled on
   `tests/test_poses029_files.py` (same imports minus `load_gen`; `ROOT`, autouse `_cwd`, helpers
   `_key_lines` and `_body`). Module docstring
   `"""Files of slice 030: P48 config and queue (spec 030 FR-001, FR-002, FR-003)."""`. Constants:
@@ -111,10 +111,10 @@ Files (all new): `tests/test_longrun030_files.py`, `P48`,
     available) `git diff --quiet d16a744 -- src/strike_a_pose/train uv.lock pyproject.toml`
     returncode 0.
   Run `uv run --locked pytest -q tests/test_longrun030_files.py` → red (note the count).
-- [ ] T011 `P48` per plan.md "Config".
-- [ ] T012 Queue per plan.md "Queue" (copy the full text; heredoc lines at column 0). Check by
+- [x] T011 `P48` per plan.md "Config".
+- [x] T012 Queue per plan.md "Queue" (copy the full text; heredoc lines at column 0). Check by
   hand: `sh -n docs/campaign-scripts/longrun030_queue.sh`. Do not run it.
-- [ ] T013 Green: the three commands at the top. Hand back: red count, final pass count, any line
+- [x] T013 Green: the three commands at the top. Hand back: red count, final pass count, any line
   of plan.md not followed exactly and why.
 
 ## Block C: campaign and write-up (lead's run agent, one owner)

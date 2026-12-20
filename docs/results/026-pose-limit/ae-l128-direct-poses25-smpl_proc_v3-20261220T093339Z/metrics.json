@@ -1,0 +1,217 @@
+{
+  "context": {
+    "fit_split": "train",
+    "pca_k": null,
+    "pca_k_effective": null
+  },
+  "dataset": {
+    "manifest_sha256": "07abf0f1c8cd450d16439afbf3c37026c76a29033d31191f6971989697197c5a",
+    "name": "smpl_proc_v3",
+    "split_file_sha256": "1b3cae2652881d4d0cc89c9774058569e2f316b7674b4f8b6b35d20662344a80"
+  },
+  "metrics_version": 1,
+  "model": {
+    "channels": [
+      16,
+      32,
+      64,
+      128,
+      256,
+      256
+    ],
+    "image_size": [
+      256,
+      192
+    ],
+    "latent_dim": 128,
+    "name": "ConvAutoencoder",
+    "parameters": 3520177,
+    "variational": false
+  },
+  "pose_head": {
+    "active_coordinates": 60,
+    "hidden": [
+      256,
+      256
+    ],
+    "parameters": 117320,
+    "pose_input": "mu",
+    "pose_weight": 10000.0,
+    "target": "joints_world"
+  },
+  "regions": {
+    "feet": {
+      "half_size_px": 8,
+      "joints": [
+        "left_ankle",
+        "right_ankle",
+        "left_foot",
+        "right_foot"
+      ]
+    },
+    "hands": {
+      "half_size_px": 10,
+      "joints": [
+        "left_hand",
+        "right_hand"
+      ]
+    },
+    "head": {
+      "half_size_px": 14,
+      "joints": [
+        "head"
+      ]
+    }
+  },
+  "selection": {
+    "checkpoint": "checkpoint.pt",
+    "epoch": 40,
+    "select_weights": "final",
+    "selected_by": "config",
+    "val_loss": 0.00567122,
+    "weights": "final"
+  },
+  "splits": {
+    "test": {
+      "image": {
+        "ae": {
+          "boundary_f1": 0.563242,
+          "image_mse": 0.00565118,
+          "psnr_db": 23.064,
+          "regions": {
+            "feet": {
+              "image_mse": 0.0723025,
+              "samples": 6400
+            },
+            "hands": {
+              "image_mse": 0.0558241,
+              "samples": 6400
+            },
+            "head": {
+              "image_mse": 0.0379889,
+              "samples": 6400
+            }
+          },
+          "silhouette_iou": 0.730893
+        },
+        "mean_image": {
+          "boundary_f1": 0.130352,
+          "image_mse": 0.0140385,
+          "psnr_db": 18.6622,
+          "regions": {
+            "feet": {
+              "image_mse": 0.114226,
+              "samples": 6400
+            },
+            "hands": {
+              "image_mse": 0.0810291,
+              "samples": 6400
+            },
+            "head": {
+              "image_mse": 0.11605,
+              "samples": 6400
+            }
+          },
+          "silhouette_iou": 0.414139
+        }
+      },
+      "pose_head": {
+        "mpjpe_mm": 127.752,
+        "target": "joints_world"
+      },
+      "poses": 800,
+      "samples": 6400
+    },
+    "val": {
+      "image": {
+        "ae": {
+          "boundary_f1": 0.560433,
+          "image_mse": 0.00567122,
+          "psnr_db": 23.0334,
+          "regions": {
+            "feet": {
+              "image_mse": 0.072121,
+              "samples": 6400
+            },
+            "hands": {
+              "image_mse": 0.0563476,
+              "samples": 6400
+            },
+            "head": {
+              "image_mse": 0.03877,
+              "samples": 6400
+            }
+          },
+          "silhouette_iou": 0.730117
+        },
+        "mean_image": {
+          "boundary_f1": 0.129819,
+          "image_mse": 0.0140657,
+          "psnr_db": 18.653,
+          "regions": {
+            "feet": {
+              "image_mse": 0.113892,
+              "samples": 6400
+            },
+            "hands": {
+              "image_mse": 0.0816371,
+              "samples": 6400
+            },
+            "head": {
+              "image_mse": 0.117287,
+              "samples": 6400
+            }
+          },
+          "silhouette_iou": 0.413028
+        }
+      },
+      "pose_head": {
+        "mpjpe_mm": 132.376,
+        "target": "joints_world"
+      },
+      "poses": 800,
+      "samples": 6400
+    }
+  },
+  "train_fit": {
+    "pose_head": {
+      "mpjpe_mm": 42.1148,
+      "target": "joints_world"
+    },
+    "poses": 1600,
+    "samples": 12800
+  },
+  "train_version": 2,
+  "training": {
+    "best_val_epoch": 25,
+    "best_val_loss": 0.00539848,
+    "epochs": 40,
+    "final_train_loss": 313.626,
+    "final_val_loss": 0.00567122,
+    "first_train_loss": 7375.38,
+    "first_val_loss": 0.0122635,
+    "objective": {
+      "beta": 0.0,
+      "dropout": 0.0,
+      "gradient_weight": 0.0,
+      "mask_weight": 0.0,
+      "pose_input": "mu",
+      "pose_weight": 10000.0,
+      "shift_px": 0,
+      "weight_decay": 0.0
+    },
+    "steps": 8000,
+    "train_pose_fraction": 0.25,
+    "train_poses": 1600,
+    "train_samples": 12800,
+    "val_samples": 6400
+  },
+  "units": {
+    "boundary_f1": "F1 of the 1-px-tolerance match between the contours of (prediction > iou_threshold) and of the true body mask, per image mean (spec 020)",
+    "image_mse": "per-pixel mean squared error, images in [0, 1] (PCA output clamped to [0, 1])",
+    "pose_head_mpjpe_mm": "mm, root-relative world-frame joint error of the jointly trained pose head (not a probe; spec 018)",
+    "psnr_db": "dB, 10*log10(1/max(MSE, 1e-10)) per image, averaged over images",
+    "regions": "per-pixel mean squared error (images in [0, 1]) over every pixel of the region, body and background, per image; mean over the images whose region is non-empty (samples); a region (top-level regions) is the union of the squares of side 2*half_size_px+1 px centred on the pixels of its visible joints, clipped to the image",
+    "silhouette_iou": "IoU of (prediction > iou_threshold) vs true body mask, per image mean"
+  }
+}

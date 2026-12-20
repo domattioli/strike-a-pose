@@ -1,0 +1,32 @@
+abort_on_divergence: true
+batch_size: 64
+beta: 0.0
+channels: [16, 32, 64, 128, 256, 256]
+context_pca_k: null
+dataset_dir: data/generated/smpl_proc_v3
+divergence_ratio: 10.0
+dropout: 0.0
+early_stop: null
+epochs: 40
+eval_splits: [val, test]
+figure_samples: 6
+figure_split: val
+gradient_weight: 0.0
+iou_threshold: 0.075
+latent_dim: 128
+lr: 0.001
+lr_schedule: cosine
+mask_weight: 0.0
+pose_head_hidden: [256, 256]
+pose_input: mu
+pose_weight: 10000.0
+run_name: ae-l128-direct-poses25-smpl_proc_v3
+run_root: runs
+score_train_pose: true
+seed: 0
+select_weights: final
+shift_px: 0
+split_file: splits/smpl_proc_v3.json
+train_pose_fraction: 0.25
+variational: false
+weight_decay: 0.0

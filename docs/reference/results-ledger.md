@@ -1,4 +1,4 @@
-# Results ledger — the numbers that matter (as of 2026-12-20, after 025)
+# Results ledger — the numbers that matter (as of 2026-12-20, after 026)
 
 Dataset `smpl_proc_v3`: 8,000 poses × 8 views = 64,000 silhouettes; split 51,200 / 6,400 / 6,400;
 content hash `d3cc3594…b88f7`. All runs: training seed 0 unless named `seed1` / `seed2`.
@@ -47,6 +47,10 @@ round-trip margin ≥ 13 pts PASS → **PARTIAL (final)**. The 0.56 bar = R2b-v3
 | D seed 1 | n/a | μ | n/a | n/a | n/a | 79.55 mm | 0.004547 (same caveat) | n/a | `025-direct-regression/` |
 | D seed 2 | n/a | μ | n/a | n/a | n/a | 78.28 mm | 0.004664 (same caveat) | n/a | `025-direct-regression/` |
 | P (plain AE, λ 0.03) | n/a | μ | n/a | n/a | n/a | 80.39 mm | 0.002042 | n/a | `025-direct-regression/` |
+| R (026 reference rerun, arm D recipe; 6,400 poses, 10 epochs, head 256 x 256) | n/a | μ | n/a | n/a | n/a | 79.06 mm (= D seed 0) | n/a | n/a | `026-pose-limit/` |
+| Q50 (026; 3,200 poses, 20 epochs, head 256 x 256) | n/a | μ | n/a | n/a | n/a | 88.83 mm | n/a | n/a | `026-pose-limit/` |
+| H (026; 6,400 poses, 10 epochs, head 1024 x 3) | n/a | μ | n/a | n/a | n/a | 88.24 mm | n/a | n/a | `026-pose-limit/` |
+| Q25 (026; 1,600 poses, 40 epochs, head 256 x 256) | n/a | μ | n/a | n/a | n/a | 127.75 mm | n/a | n/a | `026-pose-limit/` |
 
 Training-seed spread of the control (024, seeds 0 / 1 / 2): prior valid mean 22.2 %, range
 40 counts = 3.9 pts; test head range 2.1 mm; test MSE range 5.4 % of seed 0; KL range 5.6. Rule
@@ -57,6 +61,15 @@ Direct regression (025): pose-only plain AE (λ 10,000), seeds 0 / 1 / 2, test h
 control mean 80.65 mm (D − C = −1.68 mm, margin 4.2 mm) → R1 **TIE**. Arm P (plain AE, λ 0.03,
 seed 0) 80.39 mm; R2: no seed-0 gap to split. Reconstruction and KL cost no measurable pose
 accuracy at 10 epochs. Measured at 10 epochs, synthetic data, λ 10,000 (near pose-only).
+
+Pose limit (026): arm D recipe, 8,000 steps each, seed 0. R reproduces D seed 0 exactly (79.06 mm;
+ref = D mean 78.96 mm). Half the poses (Q50) 88.83 mm, delta50 +9.86 mm → S1 **POSES_MATTER**
+(measures halving; "more poses help" is an inference). Head 1024 x 3 (H) 88.24 mm, deltaH
++9.28 mm → S2 **HEAD_DOES_NOT** (it under-fits at 8,000 steps: train fit 74.90 vs 68.88 mm).
+Quarter of the poses (Q25) 127.75 mm, delta25 +48.79 mm; rho 0.253, predicted gain from doubling
+to 12,800 poses about 2.5 mm. Train fit (own training images) R 68.88, Q50 61.27, H 74.90, Q25
+42.11 mm; gap test minus train fit R 10.18, Q50 27.56, H 13.34, Q25 85.64 mm. Most of R's error
+is present on training images too. One seed per arm, one subset draw, 8,000 steps, synthetic data.
 
 Verdicts: 022 head on z **HURTS** (−10.0 pts, −6.3 sd). 023: A **HELPS** (+16.0 pts, +8.1 sd),
 B **HELPS** (+14.7 pts, +7.5 sd); MSE rail (≤ control × 1.05 = 0.002190) broken by both; head
@@ -75,6 +88,11 @@ rail (≤ 84.40 mm) held.
 - Older headline numbers (slices 003–020: AE test MSE / IoU, probes, PCA baselines) are in
   `README.md` "Results" and `docs/HANDOFF.md`.
 
+- Distinct training poses (026, pose-only arm D, 8,000 steps): S1 is **MATTERS**. Halving the poses
+  adds 9.9 mm of test head error and quartering adds 48.8 mm, while train fit improves. The curve's
+  own extrapolation predicts only about 2.5 mm from doubling to 12,800 poses, and R still misses
+  its own training images by 68.9 mm. A larger head did not help (S2 HEAD_DOES_NOT, under-fits at
+  8,000 steps).
 - Training seed (024, 10-epoch control): prior valid moves ≈ 4 pts, the failure mix much more
   (fragmented 599 / 485 / 335), test MSE ≈ 5 %. A "≤ one control × 1.05" MSE rail is inside
   seed noise; set future rails against a seed range.

@@ -199,13 +199,13 @@ Files (all new): `tests/test_limit026_files.py`, `V3/ae_l128_direct_ref026.yaml`
 
 ## Block C: campaign and write-up (lead's run agent, one owner)
 
-- [ ] C001 Preflight: `git status --short` empty on `026-pose-limit` at the block-B commit;
+- [x] C001 Preflight: `git status --short` empty on `026-pose-limit` at the block-B commit;
   `git diff --quiet c5d962c HEAD -- uv.lock pyproject.toml` exit 0; `free -m` available
   ≥ 8,192 MB; `flock -n data/smpl_queue.lock true` exit 0; no running `strike-a-pose-train`
   process. Container state per `docs/reference/cloud-runbook.md` step 1 (warm: go on; fresh:
   steps 2–5 first, the anchor included). Ask the lead whether slice 027 work is running and
   how much memory it uses.
-- [ ] C002 `cp docs/campaign-scripts/limit026_queue.sh data/`; ONE tracked background Bash
+- [x] C002 `cp docs/campaign-scripts/limit026_queue.sh data/`; ONE tracked background Bash
   command (`run_in_background: true`, `timeout: 7200000`):
   `cd /home/user/strike-a-pose && sh data/limit026_queue.sh >> data/limit026_queue.log 2>&1`.
   Wait for the task notification (no foreground sleep; one short Monitor on the log to see the
@@ -213,15 +213,15 @@ Files (all new): `tests/test_limit026_files.py`, `V3/ae_l128_direct_ref026.yaml`
   / lock / process checks and launch the same command again. At most four tasks; on
   `MEMORY_STOP` or a fourth task without `QUEUE_DONE`, stop and report to the lead. A
   `QUEUE_INCOMPLETE: MemAvailable` line: report to the lead, relaunch when memory is free.
-- [ ] C003 Copy each finished run's `config.yaml history.csv metrics.json recon_val.png
+- [x] C003 Copy each finished run's `config.yaml history.csv metrics.json recon_val.png
   run_info.json` (never `.pt`) to `docs/results/026-pose-limit/`. Run the plan.md "Results"
   script and confirmations; keep the printed output for the README. Keep R's `checkpoint.pt`
   in `runs/` (the ambiguity analysis in the decision table may need it; ephemeral).
-- [ ] C004 `docs/results/026-pose-limit/README.md` per plan.md "Results": verdict lines (R0,
+- [x] C004 `docs/results/026-pose-limit/README.md` per plan.md "Results": verdict lines (R0,
   S1, S2), main table, D1, D2, the decision-table row that fired, implications for suspects
   3–5, checks, run log (tasks, `STALE` lines, epoch_s, walls, peak RSS), limits, expectation vs
   outcome, **ELI5**.
-- [ ] C005 `specs/roadmap.md`: one dated bullet after the 025 bullet (slice, arms, R0 / S1 /
+- [x] C005 `specs/roadmap.md`: one dated bullet after the 025 bullet (slice, arms, R0 / S1 /
   S2 with numbers, next slice from the table, results path).
   `docs/reference/results-ledger.md`: rows for R, Q50, H, Q25 in the 10-epoch table (columns
   that do not apply: "n/a"; note train poses / epochs / head in the Arm cell), a "Pose limit
@@ -229,5 +229,5 @@ Files (all new): `tests/test_limit026_files.py`, `V3/ae_l128_direct_ref026.yaml`
   bullet if S1 or S2 is a MATTERS verdict. `docs/HANDOFF-2026-12-10.md`: section "6c. After 026"
   (5–8 lines: what ran, verdicts, tasks used, whether the queue fix fired, checkpoints in
   `runs/` ephemeral, tests at head).
-- [ ] C006 `git status --short` lists no `assets/`, `runs/` or `data/` path; hand back for the
+- [x] C006 `git status --short` lists no `assets/`, `runs/` or `data/` path; hand back for the
   commit (message `026: results (S1 <v>, S2 <v>; R0 <v>)`).

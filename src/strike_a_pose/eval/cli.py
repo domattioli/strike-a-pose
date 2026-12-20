@@ -49,6 +49,11 @@ def main(argv: list[str] | None = None) -> int:
     f.add_argument("--run-root", default=None, help="override config run_root")
     f.add_argument("--only", default=None, help="run one checkpoint of the config, by name")
     f.add_argument("--threads", type=int, default=None, help="override config threads")
+    e = sub.add_parser("pose-errors", help="break down a finished run's pose-head error (spec 028)")
+    e.add_argument("--run-dir", required=True, help="finished training run (select_weights final)")
+    e.add_argument("--splits", nargs="+", default=["test", "train"], help="splits to analyse")
+    e.add_argument("--run-root", default="runs", help="where the analysis run dir goes")
+    e.add_argument("--run-name", default="pose-errors", help="analysis run name prefix")
     a = p.parse_args(argv)
     full_argv = ["strike-a-pose-eval", *(sys.argv[1:] if argv is None else argv)]
     if a.cmd == "probe":
@@ -59,6 +64,8 @@ def main(argv: list[str] | None = None) -> int:
         return _round_trip(a, full_argv)
     if a.cmd == "fitted-prior":
         return _fitted_prior(a, full_argv)
+    if a.cmd == "pose-errors":
+        return _pose_errors(a, full_argv)
 
     from .baselines import run_baselines  # heavy imports only for real runs
 
@@ -225,6 +232,34 @@ def _fitted_prior(a: argparse.Namespace, argv: list[str]) -> int:
         for sname, s in c["sets"].items():
             flag = " COPYING" if s["copying"] else ""
             print(f"    {sname}: valid {s['valid']}/{s['n']} copy {s['copy_count']}{flag}")
+    return 0
+
+
+def _pose_errors(a: argparse.Namespace, argv: list[str]) -> int:
+    from .pose_errors import run_pose_errors  # heavy imports only for real runs
+
+    try:
+        run_dir = run_pose_errors(
+            a.run_dir, splits=a.splits, run_root=a.run_root, run_name=a.run_name,
+            argv=argv, log=lambda m: print(m, flush=True),
+        )  # fmt: skip
+    except ConfigError as e:
+        print(f"config error: {e}", file=sys.stderr)
+        return EXIT_CONFIG
+    except DatasetError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return EXIT_DATA
+    except FileExistsError as e:
+        print(f"error: run directory exists: {e}", file=sys.stderr)
+        return EXIT_EXISTS
+    print(f"wrote {run_dir}")
+    report = json.loads((run_dir / "pose_errors.json").read_text())
+    v = report["verdicts"]
+    for name, s in report["splits"].items():
+        print(f"  {name} ({s['samples']}): plain {s['plain_mm']} mm, recorded {s['recorded_mm']}, "
+              f"mirror gain {s['mirror_gain_mm']}, spread {s['view_spread_mm']}, "
+              f"depth excess {s['depth_excess_mm']}")  # fmt: skip
+    print(f"  A0 {v['A0']}; A1 {v['A1']}; A2 {v['A2']}; A3 {v['A3']}")
     return 0
 
 

@@ -36,7 +36,7 @@ Abbreviations: `V3 = configs/smpl_proc_v3/`; `REF = V3/ae_l128_direct_ref026.yam
 Files: `src/strike_a_pose/eval/pose_errors.py` (new), `src/strike_a_pose/eval/cli.py`,
 `tests/test_pose_errors.py` (new).
 
-- [ ] T010 Tests first: `tests/test_pose_errors.py`. Module docstring
+- [x] T010 Tests first: `tests/test_pose_errors.py`. Module docstring
   `"""Pose-error breakdown: mirror, views, axes, reproduction, CLI (spec 028 FR-001..FR-003)."""`.
   Constants as in `tests/test_train_pose_limit.py`: `ROOT`, `CFG = ROOT / "configs" /
   "ae_fixture.yaml"`, `FIXTURE`, `SPLIT = ROOT / "splits" / "smpl_fixture.json"` (train pose 1,
@@ -108,10 +108,10 @@ Files: `src/strike_a_pose/eval/pose_errors.py` (new), `src/strike_a_pose/eval/cl
     test_training_code_untouched` (skip if `d16a744` is not available), against `d16a744`, for
     `src/strike_a_pose/train`, `uv.lock`, `pyproject.toml`.
   Run `uv run --locked pytest -q tests/test_pose_errors.py` → red (note the count).
-- [ ] T011 Code per plan.md "Code" (`pose_errors.py`, `cli.py`). Then
+- [x] T011 Code per plan.md "Code" (`pose_errors.py`, `cli.py`). Then
   `uv run --locked pytest -q tests/test_pose_errors.py tests/test_eval_cli.py
   tests/test_fitted_prior.py tests/test_train_pose_limit.py` green.
-- [ ] T012 Green: the three commands at the top. Hand back: red count, final pass count, any
+- [x] T012 Green: the three commands at the top. Hand back: red count, final pass count, any
   line of plan.md not followed exactly and why.
 
 ## Block B2: config, file tests, queue (implementer; FR-004, FR-005)
@@ -119,7 +119,7 @@ Files: `src/strike_a_pose/eval/pose_errors.py` (new), `src/strike_a_pose/eval/cl
 Files (all new): `tests/test_sched028_files.py`, `V3/ae_l128_direct_e30.yaml`,
 `docs/campaign-scripts/sched028_queue.sh`. Needs B1 (the queue preflight calls the subcommand).
 
-- [ ] T020 Tests first: `tests/test_sched028_files.py`, modelled on `tests/test_limit026_files.py`
+- [x] T020 Tests first: `tests/test_sched028_files.py`, modelled on `tests/test_limit026_files.py`
   (same imports, `ROOT`, `V3`, `SHA`, autouse `_cwd`, helper `_key_lines`). Module docstring
   `"""Files of slice 028: S30 config and queue (spec 028 FR-004, FR-005)."""`. Constants:
 
@@ -170,10 +170,10 @@ Files (all new): `tests/test_sched028_files.py`, `V3/ae_l128_direct_e30.yaml`,
     inside `errors()` (same delimiting), `pose_errors.json` comes before `memcheck "$2"`, which
     comes before `strike-a-pose-eval pose-errors`.
   Run `uv run --locked pytest -q tests/test_sched028_files.py` → red (note the count).
-- [ ] T021 The config per plan.md "Config".
-- [ ] T022 Queue per plan.md "Queue" (copy the full text; heredoc lines at column 0). Check by
+- [x] T021 The config per plan.md "Config".
+- [x] T022 Queue per plan.md "Queue" (copy the full text; heredoc lines at column 0). Check by
   hand: `sh -n docs/campaign-scripts/sched028_queue.sh`. Do not run it.
-- [ ] T023 Green: the three commands at the top. Hand back as T012.
+- [x] T023 Green: the three commands at the top. Hand back as T012.
 
 ## Block C: campaign and write-up (lead's run agent, one owner)
 

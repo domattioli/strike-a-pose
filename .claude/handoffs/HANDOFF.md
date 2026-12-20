@@ -1,11 +1,11 @@
 # HANDOFF: strike-a-pose
 
 ## As of
-2026-12-20, 026-pose-limit, 026 design 89eed43, 027 design 929533a
+2026-12-20, 026-pose-limit, 026 results 817430a, 027 results 22e9947 (branch `027-fitted-prior`, worktree `/home/user/sap-fp`)
 
 ## Open
-- [ ] Slice 026 pose limit: design pushed 89eed43; next implement, run about 4 h, write up (since 2026-12-20, `2026-12-20-pose-limit-fitted-prior.md`)
-- [ ] Slice 027 fitted prior diagnostic: design pushed 929533a in worktree `/home/user/sap-fp`; next implement, run about 1 h, write up (since 2026-12-20, `2026-12-20-pose-limit-fitted-prior.md`)
+- [ ] Next slice after 026: decision table fired "more poses" (`smpl_proc_v4`, 16,000 poses), but the D1 forecast for doubling is only about 2.5 mm and train fit is 68.9 mm; waiting on operator choice (since 2026-12-20, `2026-12-20-results-026-027.md`)
+- [ ] Reconcile shared docs between `026-pose-limit` and `027-fitted-prior` (`specs/roadmap.md`, `docs/reference/results-ledger.md`, `docs/HANDOFF-2026-12-10.md` sections 6c / 6d): both branch from 025 and both appended; needs operator say on how (since 2026-12-20)
 - [ ] D1 compute fix: 60-epoch run cannot finish in cloud container (since 2026-12-10, `docs/reference/next-directions.md`)
 - [ ] Ingest `introspect-2026-12-20.md` into DomI corpus (since 2026-12-20)
 
@@ -18,6 +18,8 @@
 - [ ] Any 60-epoch experiment: blocked by container reboot on idle, 2 h task cap
 
 ## Closed
+- [x] Slice 026 pose limit: R0 REPRODUCED exact, S1 POSES_MATTER (+9.86 mm at half the poses), S2 HEAD_DOES_NOT (+9.28 mm, larger head under-fits) (closed 2026-12-20)
+- [x] Slice 027 fitted prior: R1 CONFIRMED at both betas (GMM50 523 and 499 of 1024 vs prior 211 and 375); beta 0.3 mostly scale (T 0.7 gives 634); descriptive only (closed 2026-12-20)
 - [x] Slice 025 direct regression: TIE, 78.96 mm vs 80.65 mm, margin 4.2 mm (closed 2026-12-20)
 - [x] Slice 024 seed spread: range 3.9 pts, 022 / 023 verdicts stand (closed 2026-12-10)
 - [x] 021 generative goal: PARTIAL final, 41.6 % vs 56 % bar (closed 2026-12-10)
@@ -36,7 +38,8 @@
 - No model identifier in pushed files beyond commit trailer.
 
 ## Handoff index
-Today: see `2026-12-20-pose-limit-fitted-prior.md`
+Today: see `2026-12-20-results-026-027.md`
 Older: see `../../docs/HANDOFF-2026-12-10.md`: deep reference, rules, traps, runbook pointers
 
 - 2026-12-20 [`2026-12-20-pose-limit-fitted-prior.md`](2026-12-20-pose-limit-fitted-prior.md): 024 + 025 done, 026 + 027 in design
+- 2026-12-20 [`2026-12-20-results-026-027.md`](2026-12-20-results-026-027.md): 026 + 027 implemented, run, written up

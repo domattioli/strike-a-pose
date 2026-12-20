@@ -9,6 +9,7 @@ from strike_a_pose.data import DatasetError
 from .config import ConfigError, load_config
 
 EXIT_DATA, EXIT_CONFIG, EXIT_EXISTS = 1, 2, 4
+EXIT_HARNESS, EXIT_MEMORY = 3, 5
 HEADLINE_IMAGE = ("mean_image", "pca_k64")
 
 
@@ -40,6 +41,14 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--probe-run", default=None, help="override config probe_run")
     r.add_argument("--smpl-model", default=None, help="override config smpl_model_path")
     r.add_argument("--run-root", default=None, help="override config run_root")
+    f = sub.add_parser(
+        "fitted-prior",
+        help="score decoded samples of densities fitted to a VAE's train mu (spec 027)",
+    )
+    f.add_argument("--config", required=True, help="fitted-prior config YAML")
+    f.add_argument("--run-root", default=None, help="override config run_root")
+    f.add_argument("--only", default=None, help="run one checkpoint of the config, by name")
+    f.add_argument("--threads", type=int, default=None, help="override config threads")
     a = p.parse_args(argv)
     full_argv = ["strike-a-pose-eval", *(sys.argv[1:] if argv is None else argv)]
     if a.cmd == "probe":
@@ -48,6 +57,8 @@ def main(argv: list[str] | None = None) -> int:
         return _sample(a, full_argv)
     if a.cmd == "round-trip":
         return _round_trip(a, full_argv)
+    if a.cmd == "fitted-prior":
+        return _fitted_prior(a, full_argv)
 
     from .baselines import run_baselines  # heavy imports only for real runs
 
@@ -177,6 +188,43 @@ def _round_trip(a: argparse.Namespace, argv: list[str]) -> int:
         )
     cal = report["round_trip_criteria"]["calibration"]
     print(f"  tau {cal['tau']:.4f} (p{cal['percentile']:g} of {cal['set']})")
+    return 0
+
+
+def _fitted_prior(a: argparse.Namespace, argv: list[str]) -> int:
+    from .fitted_prior import (  # heavy imports only for real runs
+        HarnessError,
+        MemoryGuardError,
+        run_fitted_prior,
+    )
+    from .fitted_prior_config import load_config as load_fp_config
+
+    try:
+        cfg = load_fp_config(a.config).with_overrides(run_root=a.run_root, threads=a.threads)
+        run_dir = run_fitted_prior(cfg, argv=argv, log=lambda m: print(m, flush=True), only=a.only)
+    except ConfigError as e:
+        print(f"config error: {e}", file=sys.stderr)
+        return EXIT_CONFIG
+    except DatasetError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return EXIT_DATA
+    except FileExistsError as e:
+        print(f"error: run directory exists: {e}", file=sys.stderr)
+        return EXIT_EXISTS
+    except HarnessError as e:
+        print(f"harness mismatch: {e}", file=sys.stderr)
+        return EXIT_HARNESS
+    except MemoryGuardError as e:
+        print(f"memory guard: {e}", file=sys.stderr)
+        return EXIT_MEMORY
+    print(f"wrote {run_dir}")
+    report = json.loads((run_dir / "fitted_prior.json").read_text())
+    for name, c in report["checkpoints"].items():
+        print(f"  {name}: harness {'PASS' if c['harness']['pass'] else 'FAIL'}; "
+              f"R1 {c['verdict']['label']}")  # fmt: skip
+        for sname, s in c["sets"].items():
+            flag = " COPYING" if s["copying"] else ""
+            print(f"    {sname}: valid {s['valid']}/{s['n']} copy {s['copy_count']}{flag}")
     return 0
 
 

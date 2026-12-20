@@ -24,6 +24,7 @@ import torch.nn.functional as F
 from torch.utils.data import DataLoader
 
 from strike_a_pose.data import DatasetError, PoseImageDataset, parse_sample_id
+from strike_a_pose.data.split import SplitError, train_pose_subset
 from strike_a_pose.datagen.assets import sha256_file
 from strike_a_pose.eval.baselines import UNITS, image_mean
 from strike_a_pose.eval.config import ConfigError
@@ -36,7 +37,7 @@ from strike_a_pose.eval.report import (
     score_images,
 )
 from strike_a_pose.models import ConvAutoencoder, PoseHead, PoseTargetStats
-from strike_a_pose.models.pose_head import POSE_HEAD_HIDDEN, POSE_TARGET, pose_loss, root_relative
+from strike_a_pose.models.pose_head import POSE_TARGET, pose_loss, root_relative
 from strike_a_pose.runlog import (
     checksums_sha256,
     environment_summary,
@@ -459,8 +460,16 @@ def _setup(cfg: TrainConfig) -> dict:
     """Seed, open the splits and build the model; no files are written."""
     seed_everything(cfg.seed)
     kw = {"split_file": cfg.split_file}
+    train_ds = PoseImageDataset(cfg.dataset_dir, split="train", **kw)
+    if cfg.train_pose_fraction < 1.0:  # spec 026 FR-001: nested pose subset, no global RNG draw
+        poses = sorted({parse_sample_id(i)[0] for i in train_ds.sample_ids})
+        try:
+            keep = train_pose_subset(poses, cfg.train_pose_fraction)
+        except SplitError as e:
+            raise ConfigError(f"train_pose_fraction: {e}") from e
+        train_ds = train_ds.restrict_poses(keep)
     s: dict = {
-        "train_ds": PoseImageDataset(cfg.dataset_dir, split="train", **kw),
+        "train_ds": train_ds,
         "val_ds": PoseImageDataset(cfg.dataset_dir, split="val", **kw),
         "eval_ds": {e: PoseImageDataset(cfg.dataset_dir, split=e, **kw) for e in cfg.eval_splits},
     }
@@ -473,8 +482,8 @@ def _setup(cfg: TrainConfig) -> dict:
     except ValueError as e:
         raise ConfigError(f"model: {e}") from e
     s["model"] = model.to(memory_format=CL)
-    # spec 018 FR-002: built after the AE, from the seeded global RNG, only when on
-    s["pose_head"] = PoseHead(cfg.latent_dim) if cfg.pose_weight > 0 else None
+    # spec 018 FR-002 / 026 FR-002: built after the AE, from the seeded global RNG, only when on
+    s["pose_head"] = PoseHead(cfg.latent_dim, cfg.pose_head_hidden) if cfg.pose_weight > 0 else None
     s["split_sha"] = sha256_file(Path(cfg.split_file))
     return s
 
@@ -750,6 +759,17 @@ def _train_and_evaluate(
         head.eval()
     del pose
 
+    train_fit = None
+    if cfg.score_train_pose:  # spec 026 FR-003: the head on the run's own train images
+        train_fit = {
+            "samples": train["n"],
+            "poses": int(train["pose_index"].unique().numel()),
+            "pose_head": pose_head_scores(
+                model, head, stats, train["image"], train["joints_world"], cfg.batch_size
+            ),
+        }
+        say(f"train fit ({train['n']}): head {train_fit['pose_head']['mpjpe_mm']:.1f} mm")
+
     # Context baselines, fit on train only (003 code path: exact PCA, clamp to [0, 1]); the mean
     # image from the uint8 rows in float64 batches, the float32 matrix only for the PCA (spec 012).
     mean_image = image_mean(train["image"].reshape(train["n"], -1))
@@ -825,6 +845,12 @@ def _train_and_evaluate(
             "steps": cfg.epochs * steps_per_epoch,
             "train_samples": len(train_ds),
             "train_poses": len({parse_sample_id(i)[0] for i in train_ds.sample_ids}),
+            # spec 026 FR-001
+            **(
+                {"train_pose_fraction": cfg.train_pose_fraction}
+                if cfg.train_pose_fraction < 1.0
+                else {}
+            ),
             "val_samples": len(val_ds),
             "first_train_loss": rows[0]["train_loss"],
             "final_train_loss": rows[-1]["train_loss"],
@@ -848,12 +874,14 @@ def _train_and_evaluate(
     if head is not None:  # spec 018 FR-005
         metrics["pose_head"] = {
             "target": POSE_TARGET,
-            "hidden": list(POSE_HEAD_HIDDEN),
+            "hidden": list(head.hidden),
             "parameters": head.parameter_count(),
             "active_coordinates": int(stats.active.sum()),
             "pose_weight": cfg.pose_weight,
             "pose_input": cfg.pose_input,
         }
+    if train_fit is not None:
+        metrics["train_fit"] = train_fit  # spec 026 FR-003
     write_json_exact(run_dir / "metrics.json", metrics)
     info |= {
         "figure": figure,

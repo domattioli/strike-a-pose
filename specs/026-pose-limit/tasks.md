@@ -33,7 +33,7 @@ Files: `src/strike_a_pose/data/split.py`, `src/strike_a_pose/data/dataset.py`,
 `src/strike_a_pose/train/config.py`, `src/strike_a_pose/train/trainer.py`,
 `tests/test_train_pose_limit.py` (new).
 
-- [ ] T010 Tests first: `tests/test_train_pose_limit.py`. Module docstring
+- [x] T010 Tests first: `tests/test_train_pose_limit.py`. Module docstring
   `"""Pose-limit keys: head width, train-pose subset, train fit (spec 026 FR-001..FR-004)."""`.
   Reuse the patterns of `tests/test_train_head_on_z.py`: constants `ROOT`, `CFG =
   ROOT / "configs" / "ae_fixture.yaml"`, `FIXTURE`, `SPLIT`, `SMALL = {"channels": [4, 4, 4,
@@ -114,10 +114,10 @@ Files: `src/strike_a_pose/data/split.py`, `src/strike_a_pose/data/dataset.py`,
     from the cut run's `config.yaml` and from `checkpoint.pt["config"]`; resume exits 0; rows
     equal to the full run.
   Run `uv run --locked pytest -q tests/test_train_pose_limit.py` → red (note the count).
-- [ ] T011 Code per plan.md "Code" (split.py, dataset.py, config.py, trainer.py). Then
+- [x] T011 Code per plan.md "Code" (split.py, dataset.py, config.py, trainer.py). Then
   `uv run --locked pytest -q tests/test_train_pose_limit.py tests/test_train_head_on_z.py
   tests/test_train_pose.py tests/test_train_config.py tests/test_direct025_files.py` green.
-- [ ] T012 Green: the three commands at the top. Hand back: red count, final pass count, any
+- [x] T012 Green: the three commands at the top. Hand back: red count, final pass count, any
   line of plan.md not followed exactly and why.
 
 ## Block B2: configs, file tests, queue (Sonnet implementer; FR-005, FR-006)
@@ -126,7 +126,7 @@ Files (all new): `tests/test_limit026_files.py`, `V3/ae_l128_direct_ref026.yaml`
 `V3/ae_l128_direct_poses50.yaml`, `V3/ae_l128_direct_head1024x3.yaml`,
 `V3/ae_l128_direct_poses25.yaml`, `docs/campaign-scripts/limit026_queue.sh`. Needs B1.
 
-- [ ] T020 Tests first: `tests/test_limit026_files.py`, modelled on
+- [x] T020 Tests first: `tests/test_limit026_files.py`, modelled on
   `tests/test_direct025_files.py` (same imports, `ROOT`, `V3`, `SHA`, autouse `_cwd`). Module
   docstring `"""Files of slice 026: pose-limit configs and queue (spec 026 FR-005, FR-006)."""`.
   Constants:
@@ -192,10 +192,10 @@ Files (all new): `tests/test_limit026_files.py`, `V3/ae_l128_direct_ref026.yaml`
     `runs/stale026` is below the index of `memcheck "$2"`, which is below the index of
     `resume_tried`.
   Run `uv run --locked pytest -q tests/test_limit026_files.py` → red (note the count).
-- [ ] T021 The four configs per plan.md "Configs".
-- [ ] T022 Queue per plan.md "Queue" (copy the full text; heredoc lines at column 0). Check by
+- [x] T021 The four configs per plan.md "Configs".
+- [x] T022 Queue per plan.md "Queue" (copy the full text; heredoc lines at column 0). Check by
   hand: `sh -n docs/campaign-scripts/limit026_queue.sh`. Do not run it.
-- [ ] T023 Green: the three commands at the top. Hand back as T012.
+- [x] T023 Green: the three commands at the top. Hand back as T012.
 
 ## Block C: campaign and write-up (lead's run agent, one owner)
 

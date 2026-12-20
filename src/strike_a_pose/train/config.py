@@ -10,6 +10,7 @@ import yaml
 from strike_a_pose.data.split import SPLITS
 from strike_a_pose.eval.config import ConfigError
 from strike_a_pose.models import DEFAULT_CHANNELS
+from strike_a_pose.models.pose_head import POSE_HEAD_HIDDEN
 from strike_a_pose.runlog import RUN_NAME_RE
 
 LR_SCHEDULES = ("constant", "cosine")
@@ -37,6 +38,10 @@ LEGACY_VALUES: dict[str, Any] = {
     "gradient_weight": 0.0,
     # spec 022 pose head input: runs before it read mu
     "pose_input": "mu",
+    # spec 026: runs before it had a 256 x 256 head, every train pose and no train fit
+    "pose_head_hidden": list(POSE_HEAD_HIDDEN),
+    "train_pose_fraction": 1.0,
+    "score_train_pose": False,
 }
 MAX_SHIFT_PX = 32  # spec 011: "small" pixel shifts
 DIVERGENCE_RATIO = 10.0  # spec 012 default; another value needs abort_on_divergence: true
@@ -90,10 +95,14 @@ class TrainConfig:
     gradient_weight: float = 0.0
     # spec 022 head input ("mu": spec 018 / 021, bit for bit; "z": the decoder's sampled z)
     pose_input: str = "mu"
+    # spec 026 pose-limit keys (the defaults are the pre-026 trainer, bit for bit)
+    pose_head_hidden: tuple[int, ...] = POSE_HEAD_HIDDEN
+    train_pose_fraction: float = 1.0
+    score_train_pose: bool = False
 
     def to_dict(self) -> dict[str, Any]:
         d = asdict(self)
-        for key in ("channels", "eval_splits"):
+        for key in ("channels", "eval_splits", "pose_head_hidden"):
             d[key] = list(d[key])
         return d
 
@@ -148,6 +157,11 @@ def config_from_dict(data: Any) -> TrainConfig:
         if not isinstance(v, list | tuple) or not v or not all(_is_int(c) and c >= 1 for c in v):
             raise ConfigError("channels: must be a non-empty list of integers >= 1")
         d["channels"] = tuple(v)
+    if "pose_head_hidden" in d:
+        v = d["pose_head_hidden"]
+        if not isinstance(v, list | tuple) or not v or not all(_is_int(c) and c >= 1 for c in v):
+            raise ConfigError("pose_head_hidden: must be a non-empty list of integers >= 1")
+        d["pose_head_hidden"] = tuple(v)
     numbers = (
         "lr",
         "iou_threshold",
@@ -157,6 +171,7 @@ def config_from_dict(data: Any) -> TrainConfig:
         "dropout",
         "pose_weight",
         "gradient_weight",
+        "train_pose_fraction",
     )
     for key in (*numbers, "divergence_ratio"):
         if key in d:
@@ -169,6 +184,8 @@ def config_from_dict(data: Any) -> TrainConfig:
         raise ConfigError("variational: must be true or false")
     if "abort_on_divergence" in d and not isinstance(d["abort_on_divergence"], bool):
         raise ConfigError("abort_on_divergence: must be true or false")
+    if "score_train_pose" in d and not isinstance(d["score_train_pose"], bool):
+        raise ConfigError("score_train_pose: must be true or false")
     if "early_stop" in d:
         d["early_stop"] = _early_stop(d["early_stop"])
     if "eval_splits" in d:
@@ -251,6 +268,12 @@ def _check(cfg: TrainConfig) -> None:
         raise ConfigError("divergence_ratio: must be > 1")
     if not cfg.abort_on_divergence and cfg.divergence_ratio != DIVERGENCE_RATIO:
         raise ConfigError("divergence_ratio: needs abort_on_divergence: true")
+    if not 0.0 < cfg.train_pose_fraction <= 1.0:
+        raise ConfigError("train_pose_fraction: must be in (0, 1]")
+    if cfg.pose_head_hidden != POSE_HEAD_HIDDEN and cfg.pose_weight == 0:
+        raise ConfigError("pose_head_hidden: needs pose_weight > 0")
+    if cfg.score_train_pose and cfg.pose_weight == 0:
+        raise ConfigError("score_train_pose: needs pose_weight > 0")
 
 
 def _read_yaml(path: str | Path) -> Any:

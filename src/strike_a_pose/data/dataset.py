@@ -3,9 +3,10 @@
 Items are dicts (see ``contracts/sample-contract.md``); labels stay in source units.
 """
 
+import copy
 import json
 import warnings
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -154,6 +155,18 @@ class PoseImageDataset(Dataset):
 
     def __len__(self) -> int:
         return len(self._entries)
+
+    def restrict_poses(self, keep: Iterable[int]) -> "PoseImageDataset":
+        """A shallow copy holding only the samples of the poses in ``keep`` (all their views; spec
+        026 FR-001). ``self`` is unchanged. Raises ``ValueError`` for a pose not in ``self``."""
+        keep = {int(p) for p in keep}
+        missing = keep - {e.pose_index for e in self._entries}
+        if missing:
+            raise ValueError(f"poses not in this dataset: {sorted(missing)[:5]}")
+        out = copy.copy(self)
+        out._entries = [e for e in self._entries if e.pose_index in keep]
+        out.sample_ids = [e.sample_id for e in out._entries]
+        return out
 
     def __getitem__(self, i: int) -> dict:
         e = self._entries[i]

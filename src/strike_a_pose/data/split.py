@@ -22,6 +22,7 @@ LEGACY_SPLIT_VERSION = 1  # read only: pins the raw manifest bytes
 ALGORITHM = "pose-permutation-v1"
 UNIT = "pose_index"
 DEFAULT_FRACTIONS = (0.8, 0.1, 0.1)
+TRAIN_SUBSET_SEED = 0  # spec 026 FR-001: fixed pose-subset draw
 _COMMON_KEYS = frozenset(
     {"split_version", "algorithm", "unit", "dataset_name", "seed", "fractions", "poses", "counts"}
 )
@@ -120,6 +121,26 @@ def make_split(manifest: dict, seed: int, fractions: Sequence[float] = DEFAULT_F
             for k, v in assigned.items()
         },
     }
+
+
+def train_pose_subset(
+    train_poses: Iterable[int], fraction: float, seed: int = TRAIN_SUBSET_SEED
+) -> list[int]:
+    """Pose subset of a train split (spec 026 FR-001): the first ``round(fraction * n)`` poses
+    of a ``numpy.random.default_rng(seed)`` permutation of the sorted poses, returned sorted.
+    Nested in ``fraction`` for a fixed ``seed``; ``fraction`` 1.0 returns every pose. Draws
+    from no global RNG. Raises ``SplitError`` for a fraction outside (0, 1] or no kept pose."""
+    poses = sorted({int(p) for p in train_poses})
+    ok = isinstance(fraction, int | float) and math.isfinite(fraction) and 0.0 < fraction <= 1.0
+    if not ok:
+        raise SplitError(f"fraction must be in (0, 1], got {fraction!r}")
+    k = round(fraction * len(poses))
+    if k < 1:
+        raise SplitError(f"fraction {fraction} of {len(poses)} pose(s) keeps no pose")
+    if k == len(poses):
+        return poses
+    perm = np.random.default_rng(seed).permutation(np.array(poses, dtype=np.int64)).tolist()
+    return sorted(int(p) for p in perm[:k])
 
 
 def write_split(split: dict, path: Path | str, overwrite: bool = False) -> Path:

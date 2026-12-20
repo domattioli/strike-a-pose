@@ -173,6 +173,27 @@ the 40-count training-seed range from 024.
   ≥ 40 → "higher β leaves less to gain"; ≤ −40 → "higher β leaves more to gain"; else
   "no clear difference".
 
+### Lead review 2026-12-20 (adversarial reading, before any code or result)
+
+Rules H1, G1, R1, R2, R3 stand as written. Rulings on the designer's four doubts:
+
+- Copy reference = val reconstructions, not real images: **accepted**. A real-image threshold
+  compares sharp images with blurred samples and would flag nothing. Known weak point, stated
+  now: `recon_train` may sit only a little closer to the train set than `recon_val` at this
+  blur level, so G1 may come out void. That case is already ruled (label "copy guard void");
+  no rule changes after the result.
+- EM init k-means++ plus 10 Lloyd steps: **accepted** (fixed seed, deterministic, tested).
+- EM tolerance 1e-3 nats per point, at most 100 iterations: **accepted**. A GMM that stops
+  unconverged at 100 iterations still counts; the README states `converged` and `n_iter`.
+- 2-thread bit-identity checked on 64 samples only: **accepted, with one fallback fixed now**.
+  H1 itself checks all 1,024 samples exactly at run time. If H1 fails at 2 threads, exactly one
+  rerun with `--threads 4` (the recorded runs' setting) is allowed; if that passes, its results
+  count and the README reports both. A second failure is final: nothing counts.
+
+Reading notes fixed now (no rule change): `copy_count` is taken over all 1,024 samples, valid
+or not; a CONFIRMED that comes with R2d "shrinking N(0, I) closes the gap" or R2b "posterior
+width hurts" is reported as "mostly scale, not shape" per the outcome lines above.
+
 ### What each outcome means (one line each)
 
 - CONFIRMED: the decoder can draw valid bodies far more often when sampled where the encoder

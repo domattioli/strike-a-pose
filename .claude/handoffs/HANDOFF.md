@@ -1,11 +1,11 @@
 # HANDOFF: strike-a-pose
 
 ## As of
-2026-12-20, 026-pose-limit, 5528474 plus design commits in flight
+2026-12-20, 026-pose-limit, 026 design 89eed43, 027 design 929533a
 
 ## Open
-- [ ] Slice 026 pose limit: design in flight, then implement, run about 4 h, write up (since 2026-12-20, `2026-12-20-pose-limit-fitted-prior.md`)
-- [ ] Slice 027 fitted prior diagnostic: design in flight in worktree `/home/user/sap-fp`, then implement, run about 1 h, write up (since 2026-12-20, `2026-12-20-pose-limit-fitted-prior.md`)
+- [ ] Slice 026 pose limit: design pushed 89eed43; next implement, run about 4 h, write up (since 2026-12-20, `2026-12-20-pose-limit-fitted-prior.md`)
+- [ ] Slice 027 fitted prior diagnostic: design pushed 929533a in worktree `/home/user/sap-fp`; next implement, run about 1 h, write up (since 2026-12-20, `2026-12-20-pose-limit-fitted-prior.md`)
 - [ ] D1 compute fix: 60-epoch run cannot finish in cloud container (since 2026-12-10, `docs/reference/next-directions.md`)
 - [ ] Ingest `introspect-2026-12-20.md` into DomI corpus (since 2026-12-20)
 

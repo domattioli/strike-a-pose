@@ -5,8 +5,8 @@ Running doc: [HANDOFF.md](HANDOFF.md)
 ## TL;DR (human)
 
 Needs you: nothing now. PR #1 stays open, as you chose.
-Status: in progress. Two Opus agents were writing the designs for slice 026 (pose limit) and slice 027 (fitted prior) when this session was cleared.
-Next: check that both design commits are pushed, then start a Sonnet implementer for each slice.
+Status: in progress. The designs for slice 026 (pose limit) and slice 027 (fitted prior) are written and pushed. Nothing is implemented or running.
+Next: review each design's pre-set rules, then start a Sonnet implementer for each slice.
 Cleaned up: none.
 
 ## What was done (human)
@@ -45,8 +45,16 @@ Phase: plan. Progress: 024 + 025 complete and pushed; 026 + 027 design in flight
 - 015 never measured pose head (frozen probe on recon-only AE: 175/150/131 mm at 1,600/3,200/6,400 poses). Suspect 1 needs the run.
 - Queue fixes 025 defect. Lead has NOT yet read rules adversarially.
 
+### 027 design (pushed `929533a`, worktree `/home/user/sap-fp`)
+- Checkpoints: beta 0.1 seed 0 (main), beta 0.3. Both `best.pt`.
+- Samplers: N(0, I) check, temperature 0.85 / 0.7, diagonal Gaussian, full Gaussian, full_agg (mu covariance plus mean sigma squared), GMM 10 / 50. References: aggregate posterior, train recon ceiling, val recon, real held-out images.
+- Run, 45 to 80 min, peak about 5.5 GB: `cd /home/user/sap-fp && mkdir -p runs && OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 PYTHONPATH=/home/user/sap-fp/src /home/user/strike-a-pose/.venv/bin/python -m strike_a_pose.eval.cli fitted-prior --config configs/smpl_proc_v3/fitted_prior_027.yaml >> runs/fitted_prior_027.log 2>&1`
+- Rules, counts of 1024: harness exact 211 and 793 (beta 0.3: 375 and 727). CONFIRMED >= 291 (beta 0.3 >= 455). NOT CONFIRMED <= 251 (<= 415). WEAK between.
+- Copy guard: >= 103 samples below val-recon 5th-percentile nn_mse; train recon must get flagged, else guard void.
+- Designer doubts for lead to judge: copy reference is val reconstructions not real images; EM init k-means++ (random init stalled 2 of 5); tolerance 1e-3; harness at 2 threads checked bit-identical on first 64 samples only.
+- Lead has NOT yet read rules adversarially. Not implemented, not run.
+
 ### Open Questions
-- [ ] Did both design agents finish and push? Check `git log --oneline -2 origin/026-pose-limit origin/027-fitted-prior` and `specs/026-pose-limit/`, `/home/user/sap-fp/specs/027-fitted-prior/`. Missing or partial: respawn Opus designer with brief below.
 - [ ] 026 designer was told to check what slice 015 measured about pose count ("8,000 poses is where more-poses gain saturates"). If 015 measured pose head, suspect 1 may be answered already.
 - [ ] 60-epoch seed spread unmeasured; 024 covers 10 epochs only.
 
@@ -76,7 +84,7 @@ Phase: plan. Progress: 024 + 025 complete and pushed; 026 + 027 design in flight
 
 ### Next Steps
 1. [ ] Runbook step 1 state check (`docs/reference/cloud-runbook.md`); `git worktree list`.
-2. [ ] Verify both design commits pushed; read each designer's spec summary; judge pre-registered rules adversarially before any run.
+2. [ ] Read both specs' pre-registered rules adversarially before any run; rule on the 027 designer doubts.
 3. [ ] 027 first (about 1 h CPU, no training): Sonnet implements block B in `/home/user/sap-fp`, lead commits, run as tracked task. Harness check: N(0, I) must reproduce 211/1024 for seed 0.
 4. [ ] 026: Sonnet implements block B in main checkout, lead commits, queue as tracked tasks of at most 2 h, about 4 h total. Start after 027 heavy step or confirm memory headroom.
 5. [ ] Results: Sonnet writes README with ELI5 from lead's reading; lead commits. Merge shared doc edits (roadmap, ledger, handoff) when second slice lands: both branch from 025.

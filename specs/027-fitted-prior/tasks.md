@@ -160,32 +160,32 @@ Every name, signature, constant and file content is in plan.md; follow it exactl
 
 ## Block C: run and write-up (lead's run agent, one owner)
 
-- [ ] C001 Preflight: worktree `git status --short` empty at the commit with block B;
+- [x] C001 Preflight: worktree `git status --short` empty at the commit with block B;
   `git diff --quiet c5d962c HEAD -- src/strike_a_pose/train uv.lock pyproject.toml` exit 0;
   import check prints a `/home/user/sap-fp/src` path; `free -m` available ≥ 7,000 MB; both
   checkpoints exist and `sha256sum` matches spec "Settled context"; note whether a
   `strike-a-pose-train` process (slice 026) is running (`ps -eo pid,lstart,rss,cmd`); never
   stop it.
-- [ ] C002 The run per plan.md "Run": ONE tracked background command, timeout 7200000. Wait for
+- [x] C002 The run per plan.md "Run": ONE tracked background command, timeout 7200000. Wait for
   the notification (no foreground sleep; one short Monitor on `runs/fitted_prior_027.log` to
   see the harness lines pass is enough). Exit 3 → stop and report the mismatches to the lead.
   Exit 5 at preflight → wait for memory, relaunch once. Cap reached after beta0.1-seed0 was
   written → one more task with `--only beta0.3`. At most two tasks.
-- [ ] C003 Copy the records per plan.md "Results" to `docs/results/027-fitted-prior/` (never
+- [x] C003 Copy the records per plan.md "Results" to `docs/results/027-fitted-prior/` (never
   `.pt`). Print every set of both checkpoints and the H1, G1, R1, R2, R3 values; keep the
   output for the README.
-- [ ] C004 `docs/results/027-fitted-prior/README.md`: first line the descriptive-only status
+- [x] C004 `docs/results/027-fitted-prior/README.md`: first line the descriptive-only status
   (the 021 goal stays PARTIAL final); verdict line (R1 per checkpoint); tables per plan.md
   "Results"; H1 / G1 / R1 / R2 / R3 applied mechanically with numbers; latent and fit
   summary; run log (wall, peak RSS, threads, whether 026 trained at the same time); limits
   (spec "Limits"); expectation vs outcome; the outcome line of spec "What each outcome
   means" for the label that fired; **ELI5**.
-- [ ] C005 `specs/roadmap.md`: one dated bullet after the last slice bullet (slice, checkpoints,
+- [x] C005 `specs/roadmap.md`: one dated bullet after the last slice bullet (slice, checkpoints,
   N0 vs best fitted count, R1 label per checkpoint, R3, results path; "descriptive only").
   `docs/reference/results-ledger.md`: a "Fitted latent prior (027)" paragraph under the
   10-epoch table (per checkpoint: N0, each fitted count, ceiling, R1 label), and a regularity
   bullet only if R1 is CONFIRMED for beta0.1-seed0. `docs/HANDOFF-2026-12-10.md`: section
   "6c. After 027" (5–8 lines: what ran, labels, wall and peak RSS next to 026, that it ran
   from the worktree with the main `.venv`).
-- [ ] C006 `git status --short` lists no `assets/`, `runs/` or `data/` path; hand back for the
+- [x] C006 `git status --short` lists no `assets/`, `runs/` or `data/` path; hand back for the
   commit (message `027: results (R1 <label> at beta 0.1 seed 0, best <set> <count>/1024 vs 211)`).

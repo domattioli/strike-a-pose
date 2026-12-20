@@ -58,6 +58,8 @@ control mean 80.65 mm (D − C = −1.68 mm, margin 4.2 mm) → R1 **TIE**. Arm 
 seed 0) 80.39 mm; R2: no seed-0 gap to split. Reconstruction and KL cost no measurable pose
 accuracy at 10 epochs. Measured at 10 epochs, synthetic data, λ 10,000 (near pose-only).
 
+Fitted latent prior (027, descriptive only; 021 stays PARTIAL final; a fitted prior is a second model): densities fitted to train mu, 1,024 draws decoded and scored like `sample` (n 1024, 10-epoch checkpoints, one seed). beta 0.1 seed 0: N0 211, diag 129, full 338, full_agg 322, gmm10 461, gmm50 523 (copy 30), T0.85 251, T0.7 188, ceiling recon_train 788, R1 CONFIRMED. beta 0.3: N0 375, diag 228, full 327, full_agg 283, gmm10 426, gmm50 499 (copy 27), T0.85 562, T0.7 634, ceiling recon_train 732, R1 CONFIRMED. At beta 0.3 shrinking N(0, I) beats every fitted density (R2d). R3: higher β leaves less to gain (gain 312 vs 124). Record `027-fitted-prior/`.
+
 Verdicts: 022 head on z **HURTS** (−10.0 pts, −6.3 sd). 023: A **HELPS** (+16.0 pts, +8.1 sd),
 B **HELPS** (+14.7 pts, +7.5 sd); MSE rail (≤ control × 1.05 = 0.002190) broken by both; head
 rail (≤ 84.40 mm) held.
@@ -78,6 +80,7 @@ rail (≤ 84.40 mm) held.
 - Training seed (024, 10-epoch control): prior valid moves ≈ 4 pts, the failure mix much more
   (fragmented 599 / 485 / 335), test MSE ≈ 5 %. A "≤ one control × 1.05" MSE rail is inside
   seed noise; set future rails against a seed range.
+- Prior holes (027, 10-epoch, beta 0.1 seed 0): sampling from a 50-component GMM fitted to train mu gives 523/1024 valid vs 211 for N(0, I), without copying; shrinking N(0, I) does not help there. At beta 0.3 shrinking does (634 at T 0.7).
 
 ## Timings (4-core CPU container)
 

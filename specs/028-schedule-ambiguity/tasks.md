@@ -177,14 +177,14 @@ Files (all new): `tests/test_sched028_files.py`, `V3/ae_l128_direct_e30.yaml`,
 
 ## Block C: campaign and write-up (lead's run agent, one owner)
 
-- [ ] C001 Preflight: `git status --short` empty on `028-schedule-ambiguity` at the block-B
+- [x] C001 Preflight: `git status --short` empty on `028-schedule-ambiguity` at the block-B
   commit; `git diff --quiet d16a744 HEAD -- src/strike_a_pose/train uv.lock pyproject.toml` exit
   0; `free -m` available ≥ 8,192 MB; `flock -n data/smpl_queue.lock true` exit 0; no running
   `strike-a-pose-train` / `strike-a-pose-eval` process. Container state per
   `docs/reference/cloud-runbook.md` step 1 (warm: go on; rebooted: go on; fresh: steps 2–5
   first, the anchor included). Note whether `runs/ae-l128-direct-ref026-smpl_proc_v3-20261220T055754Z/checkpoint.pt`
   exists (if not, the queue retrains R: + ≈ 60 min, three tasks).
-- [ ] C002 `cp docs/campaign-scripts/sched028_queue.sh data/`; ONE tracked background Bash
+- [x] C002 `cp docs/campaign-scripts/sched028_queue.sh data/`; ONE tracked background Bash
   command (`run_in_background: true`, `timeout: 7200000`):
   `cd /home/user/strike-a-pose && sh data/sched028_queue.sh >> data/sched028_queue.log 2>&1`.
   Wait for the task notification (no foreground sleep; one short Monitor on the log to see the
@@ -193,15 +193,15 @@ Files (all new): `tests/test_sched028_files.py`, `V3/ae_l128_direct_e30.yaml`,
   command again at once. At most four tasks; on `MEMORY_STOP` or a fourth task without
   `QUEUE_DONE`, stop and report to the lead. A `QUEUE_INCOMPLETE: MemAvailable` line: report to
   the lead, relaunch when memory is free.
-- [ ] C003 Copy per plan.md "Results" (never `.pt`). Run the plan.md "Results" script and the
+- [x] C003 Copy per plan.md "Results" (never `.pt`). Run the plan.md "Results" script and the
   confirmations; keep the printed output for the README. Keep S30's and R's `checkpoint.pt` in
   `runs/` (ephemeral; the next slice may reuse them).
-- [ ] C004 `docs/results/028-schedule-ambiguity/README.md` per plan.md "Results": verdict lines
+- [x] C004 `docs/results/028-schedule-ambiguity/README.md` per plan.md "Results": verdict lines
   (A0, S, A1, A2, A3), why this slice (departure from the 026 row), main table, ambiguity
   table, per-view table, per-joint line, D3, D4, the decision-table row that fired,
   implications for suspects 3–5, checks, run log (tasks, `STALE` lines, epoch_s, walls, peak
   RSS), limits, expectation vs outcome, **ELI5**.
-- [ ] C005 `specs/roadmap.md`: one dated bullet after the 027 bullet (slice, the operator's
+- [x] C005 `specs/roadmap.md`: one dated bullet after the 027 bullet (slice, the operator's
   choice over the 026 row, S30 and the analysis, verdicts with numbers, next slice from the
   table, results path). `docs/reference/results-ledger.md`: a new "30 epochs, arm D (horizon
   comparison only)" group with S30 (not in the 10-epoch table), a "Schedule and ambiguity (028)"
@@ -210,5 +210,5 @@ Files (all new): `tests/test_sched028_files.py`, `V3/ae_l128_direct_e30.yaml`,
   section "6e. After 028" (5–8 lines: what ran, verdicts, tasks used, whether R had to be
   retrained, checkpoints in `runs/` ephemeral, tests at head). `.claude/handoffs/HANDOFF.md`:
   close the "next slice after 026" item.
-- [ ] C006 `git status --short` lists no `assets/`, `runs/` or `data/` path; hand back for the
+- [x] C006 `git status --short` lists no `assets/`, `runs/` or `data/` path; hand back for the
   commit (message `028: results (S <v>; A1 <v>, A2 <v>, A3 <v>; A0 <v>)`).

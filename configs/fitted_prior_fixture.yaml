@@ -1,0 +1,27 @@
+# Fitted latent prior diagnostic (spec 027): fixture (tests). Tests replace `checkpoints`.
+run_name: fitted-prior-fixture
+run_root: runs
+dataset_dir: tests/fixtures/smpl_fixture
+split_file: splits/smpl_fixture.json
+heldout_split: test                    # the fixture split has no val poses
+sampling_seed: 0
+em_seed: 0
+n_samples: 8
+n_recon: 4
+batch_size: 4
+iou_threshold: 0.075
+temperatures: [0.85, 0.7]
+gmm_components: [2]
+em_max_iter: 20
+em_tol: 1.0e-3
+reg_covar: 1.0e-4
+copy_quantile: 0.05
+copy_factor: 2.0
+threads: 1
+mem_limit_mb: 1000000
+min_available_mb: 0
+figure_rows: 2
+checkpoints:
+  - name: vae-fixture
+    checkpoint: runs/vae-fixture/checkpoint.pt
+    expected_sample_run: runs/sample-fixture

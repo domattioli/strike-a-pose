@@ -36,7 +36,7 @@ Files: `tests/test_fitted_prior.py` (new), `src/strike_a_pose/eval/fitted_prior_
 `configs/smpl_proc_v3/fitted_prior_027.yaml` (new), `configs/fitted_prior_fixture.yaml` (new).
 Every name, signature, constant and file content is in plan.md; follow it exactly.
 
-- [ ] T010 Tests first: `tests/test_fitted_prior.py`. Docstring
+- [x] T010 Tests first: `tests/test_fitted_prior.py`. Docstring
   `"""Fitted latent prior diagnostic (spec 027 FR-001..FR-007)."""`. Header as
   `tests/test_sample.py`: `ROOT = Path(__file__).parents[1]`, autouse `_cwd` fixture
   (`monkeypatch.chdir(ROOT)`), `CH = [16, 32, 64, 128, 256, 256]`, and a `_ckpt(path,
@@ -146,13 +146,13 @@ Every name, signature, constant and file content is in plan.md; follow it exactl
       `pytest.skip` when `git rev-parse --verify c5d962c^{commit}` fails).
   Run `PYTHONPATH=/home/user/sap-fp/src /home/user/strike-a-pose/.venv/bin/python -m pytest -q
   tests/test_fitted_prior.py` → red (import errors). Note the result in the hand-back.
-- [ ] T011 `src/strike_a_pose/eval/fitted_prior_config.py` per plan.md "Config module".
-- [ ] T012 `src/strike_a_pose/eval/fitted_prior.py` per plan.md "Module" (every function,
+- [x] T011 `src/strike_a_pose/eval/fitted_prior_config.py` per plan.md "Config module".
+- [x] T012 `src/strike_a_pose/eval/fitted_prior.py` per plan.md "Module" (every function,
   constant and record key as written there; `run_fitted_prior` steps 1–10 in that order).
-- [ ] T013 `src/strike_a_pose/eval/cli.py`: the `fitted-prior` subcommand and `_fitted_prior`
+- [x] T013 `src/strike_a_pose/eval/cli.py`: the `fitted-prior` subcommand and `_fitted_prior`
   per plan.md "CLI". No other change to the file.
-- [ ] T014 The two configs, byte for byte as plan.md "Configs".
-- [ ] T015 Green: the three commands above, plus
+- [x] T014 The two configs, byte for byte as plan.md "Configs".
+- [x] T015 Green: the three commands above, plus
   `git -C /home/user/sap-fp diff --quiet c5d962c -- src/strike_a_pose/train uv.lock pyproject.toml`
   (exit 0) and the import check of plan.md "Environment". Hand back: files written, red result
   from T010, final pass count, wall time of `tests/test_fitted_prior.py`, and any line of

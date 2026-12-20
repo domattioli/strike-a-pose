@@ -161,6 +161,20 @@ Recorded D: seed 0 **79.0611**, seed 1 79.5512, seed 2 78.2811; mean D̄ = **78.
   the disagreement.
 - All rules are applied once, mechanically, on unrounded values.
 
+### Lead review 2026-12-20 (adversarial reading, before any code or result)
+
+Rules R0, S1, S2, D1, D2 and the decision table stand as written. Notes fixed now, no rule
+change:
+
+- Every new arm has one seed and is compared with a 3-seed mean. The margin M = 2 U covers
+  that; a verdict of UNCLEAR is a valid outcome and the table already rules it (add seed 1).
+- S1 measures the cost of **halving**; "more poses would help" stays an inference (D1), and
+  the README must say so beside any POSES_MATTER line.
+- At equal steps Q50 / Q25 see each pose 2x / 4x as often. If train fit improves while test
+  worsens in those arms, that is the expected signature of a data limit, not a defect.
+- Slice 027 may run at the same time (2 threads, about 5.5 GB). It slows the arms and cannot
+  change their numbers; R0's "exact" check ignores `epoch_s` for that reason.
+
 ### Decision table (fixed now; the README copies the row that fires)
 
 | S1 | S2 | Next slice |

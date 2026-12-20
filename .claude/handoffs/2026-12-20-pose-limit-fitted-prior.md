@@ -37,6 +37,14 @@ Phase: plan. Progress: 024 + 025 complete and pushed; 026 + 027 design in flight
 - `specs/025-direct-regression/`, `docs/results/025-direct-regression/`, 4 configs, `docs/campaign-scripts/direct025_queue.sh`, `tests/test_direct025_files.py`: branch `025-direct-regression` head `5528474`. 683 tests pass, ruff clean.
 - `docs/HANDOFF-2026-12-10.md`: notes after 024 and 025 added. Still deep reference with `docs/reference/*.md`.
 
+### 026 design (pushed `89eed43`)
+- Base arm: direct (pose weight 10,000, final weights, seed 0). Equal steps (8,000) per arm.
+- Arms: R reference rerun; Q50 half poses, 20 epochs; H head 1024x3; Q25 quarter poses, 40 epochs. About 60 min each, 4 to 4.5 h total.
+- Code change: three opt-in keys, default bit-identical. R must land within 1.0 mm of 79.06 mm, else verdicts provisional.
+- Decision table: halving poses costs >= 4.2 mm: next 16k poses. Bigger head gains >= 4.2 mm: next head 1024x3 in VAE. Neither: 30-epoch schedule plus ambiguity analysis.
+- 015 never measured pose head (frozen probe on recon-only AE: 175/150/131 mm at 1,600/3,200/6,400 poses). Suspect 1 needs the run.
+- Queue fixes 025 defect. Lead has NOT yet read rules adversarially.
+
 ### Open Questions
 - [ ] Did both design agents finish and push? Check `git log --oneline -2 origin/026-pose-limit origin/027-fitted-prior` and `specs/026-pose-limit/`, `/home/user/sap-fp/specs/027-fitted-prior/`. Missing or partial: respawn Opus designer with brief below.
 - [ ] 026 designer was told to check what slice 015 measured about pose count ("8,000 poses is where more-poses gain saturates"). If 015 measured pose head, suspect 1 may be answered already.

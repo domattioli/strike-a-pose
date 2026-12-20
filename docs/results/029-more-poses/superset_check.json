@@ -1,0 +1,58 @@
+{
+  "base": {
+    "dataset_dir": "data/generated/smpl_proc_v3",
+    "dataset_name": "smpl_proc_v3",
+    "manifest_content_sha256": "d3cc3594061d300552d9050f250bbd1c3bdbe5fc113033160d42d0c4a27b88f7",
+    "split_file": "splits/smpl_proc_v3.json",
+    "split_sha256": "1b3cae2652881d4d0cc89c9774058569e2f316b7674b4f8b6b35d20662344a80"
+  },
+  "c0": "COMMON",
+  "common_test": true,
+  "extended": {
+    "dataset_dir": "data/generated/smpl_proc_v4",
+    "dataset_name": "smpl_proc_v4",
+    "manifest_content_sha256": "768ff64e4eb34dda40c74a1bf32dcc3b51115835beb4022d0d57f0d6ce2d42ed",
+    "split_file": "splits/smpl_proc_v4.json",
+    "split_sha256": "f5a7ab6df140686bd408e4a289f6dc6e7840eb400f411837ba741796248d3253"
+  },
+  "manifest_problems": [],
+  "samples": {
+    "test": {
+      "compared": 6400,
+      "files_hashed": true,
+      "image_equal": 6400,
+      "labels_equal": 6400,
+      "mask_equal": 6400,
+      "present": 6400
+    },
+    "train": {
+      "compared": 51200,
+      "files_hashed": false,
+      "image_equal": 51200,
+      "labels_equal": 51200,
+      "mask_equal": 51200,
+      "present": 51200
+    },
+    "val": {
+      "compared": 6400,
+      "files_hashed": true,
+      "image_equal": 6400,
+      "labels_equal": 6400,
+      "mask_equal": 6400,
+      "present": 6400
+    }
+  },
+  "split_match": {
+    "base_poses_kept": true,
+    "new_contiguous": true,
+    "new_first": 8000,
+    "new_last": 14399,
+    "new_poses": 6400,
+    "test": true,
+    "train": true,
+    "val": true
+  },
+  "split_problems": [],
+  "superset": true,
+  "superset_report_version": 1
+}

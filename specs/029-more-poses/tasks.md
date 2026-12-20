@@ -223,7 +223,7 @@ queue preflight calls the subcommands).
 
 ## Block C: campaign and write-up (lead's run agent, one owner)
 
-- [ ] C001 Preflight: `git status --short` empty on `029-more-poses` at the block-B commit;
+- [x] C001 Preflight: `git status --short` empty on `029-more-poses` at the block-B commit;
   `git diff --quiet d16a744 HEAD -- src/strike_a_pose/train uv.lock pyproject.toml` exit 0;
   `free -m` available ≥ 10,752 MB; `df -h .` ≥ 6 GB free; `flock -n data/smpl_queue.lock true`
   exit 0; no running `strike-a-pose-*` process. Container state per
@@ -231,7 +231,7 @@ queue preflight calls the subcommands).
   first, the anchor included, in a task of their own). Note whether
   `runs/ae-l128-direct-e30-smpl_proc_v3-20261220T112428Z/checkpoint.pt` exists (if not, the S30
   cross run is skipped; C0 alone carries the common test set).
-- [ ] C002 `cp docs/campaign-scripts/poses029_queue.sh data/`; ONE tracked background Bash
+- [x] C002 `cp docs/campaign-scripts/poses029_queue.sh data/`; ONE tracked background Bash
   command (`run_in_background: true`, `timeout: 7200000`):
   `cd /home/user/strike-a-pose && sh data/poses029_queue.sh >> data/poses029_queue.log 2>&1`.
   Wait for the task notification (no foreground sleep; one short Monitor on the log to see the
@@ -241,16 +241,16 @@ queue preflight calls the subcommands).
   `data/superset029.json`; relaunch only after the lead's ruling. At most four tasks; on
   `MEMORY_STOP` or a fourth task without `QUEUE_DONE`, stop and report to the lead. A
   `QUEUE_INCOMPLETE: MemAvailable` line: report to the lead, relaunch when memory is free.
-- [ ] C003 Copy per plan.md "Results" (never `.pt`; `data/superset029.json` as
+- [x] C003 Copy per plan.md "Results" (never `.pt`; `data/superset029.json` as
   `superset_check.json`). Run the plan.md "Results" script and the confirmations; keep the
   printed output for the README. Keep P24's checkpoint in `runs/` (ephemeral). Keep
   `data/generated/smpl_proc_v4/` (never committed; about 2.5 GB).
-- [ ] C004 `docs/results/029-more-poses/README.md` per plan.md "Results": verdict lines (C0, X0,
+- [x] C004 `docs/results/029-more-poses/README.md` per plan.md "Results": verdict lines (C0, X0,
   V, G), why this slice (departure from the 028 row), what ran, main table, D1, D2, D3 table,
   D4, the decision-table row that fired, what it says, checks, run log (tasks, `STALE` lines,
   generation wall, epoch_s, walls, peak RSS against the 8.7 GB bound), limits, expectation vs
   outcome, **ELI5**.
-- [ ] C005 `specs/roadmap.md`: one dated bullet after the 028 bullet (slice, the operator's
+- [x] C005 `specs/roadmap.md`: one dated bullet after the 028 bullet (slice, the operator's
   choice over the 028 row, the equal-step design, v4 as a superset, verdicts with numbers, next
   slice from the table, results path). `docs/reference/results-ledger.md`: header line gains
   `smpl_proc_v4` (14,400 poses, superset of v3, split 102,400 / 6,400 / 6,400); the group "30
@@ -261,6 +261,6 @@ queue preflight calls the subcommands).
   After 029" (5–8 lines: what ran, verdicts, tasks used, `smpl_proc_v4` in `data/` and how to
   regenerate it, checkpoints in `runs/` ephemeral, tests at head). `.claude/handoffs/HANDOFF.md`:
   close the "next slice after 028" item.
-- [ ] C006 `git status --short` lists no `assets/`, `runs/` or `data/` path and does list
+- [x] C006 `git status --short` lists no `assets/`, `runs/` or `data/` path and does list
   `splits/smpl_proc_v4.json`; hand back for the commit (message `029: results (V <v>, G <v>; C0
   <v>, X0 <v>)`), which includes the split file.

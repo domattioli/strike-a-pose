@@ -1,7 +1,7 @@
-# Results ledger — the numbers that matter (as of 2026-12-20, after 028)
+# Results ledger — the numbers that matter (as of 2026-12-20, after 029)
 
 Dataset `smpl_proc_v3`: 8,000 poses × 8 views = 64,000 silhouettes; split 51,200 / 6,400 / 6,400;
-content hash `d3cc3594…b88f7`. All runs: training seed 0 unless named `seed1` / `seed2`.
+content hash `d3cc3594…b88f7`. Dataset `smpl_proc_v4` (029): 14,400 poses × 8 views = 115,200 silhouettes, a superset of v3 (poses 0–7999 are v3's, byte-identical for val and test); split `splits/smpl_proc_v4.json` 102,400 / 6,400 / 6,400 (12,800 / 800 / 800 poses), v3's val and test poses unchanged. All runs: training seed 0 unless named `seed1` / `seed2`.
 "Prior valid" = share of 1,024 decoded N(0, I) samples (sampling seed 0) that pass the validity
 criteria (non-empty, foreground area inside the real images' 1st–99th percentile band, one
 connected component). Two-proportion sd at these rates ≈ 2 pts, so differences under ≈ 4 pts
@@ -75,19 +75,25 @@ Fitted latent prior (027, descriptive only; 021 stays PARTIAL final; a fitted pr
 
 Schedule and ambiguity (028): arm D recipe at 30 epochs (24,000 steps, seed 0) against the 10-epoch record, plus a no-training error analysis (`pose-errors`) of R's and S30's checkpoints. A0 **REPRODUCED**, exact (R 79.0611 / 68.8784; S30 65.6568 / 43.8194). S **HORIZON_HELPS**: S30 test 65.66 mm, dS -13.31 mm vs the D mean (-13.40 mm vs R alone). Train fit 68.88 -> 43.82 mm (-25.06 mm), gap g 10.18 -> 21.84 mm (dg +11.65 mm, gap widened). R test: mirror gain 0.102 mm (A1 **MIRROR_MINOR**, flip fraction 0.61 %), view spread 8.456 mm (A2 **VIEW_DEPENDENT**; S30 test 6.906 mm UNCLEAR), depth excess 10.685 mm (A3 **DEPTH_MATERIAL**; new, uncalibrated metric) -> AMB **YES (depth metric only)**. Row fired: HELPS + AMB YES (long schedule plus an honest metric); the gap widening is the trigger of the neighbouring "more poses at the long horizon" row; the choice is the operator's. One seed, one 10-epoch checkpoint for the rules, synthetic data. Record `028-schedule-ambiguity/`.
 
+More poses (029): arm P24 = arm D recipe on `smpl_proc_v4` (12,800 train poses, twice S30's), 15 epochs = 24,000 steps, seed 0, scored on the same test images as S30. The operator's card said 30 epochs; lead ruling 1 made the arm equal-step. C0 **COMMON** (SUPERSET yes); X0 **REPRODUCED**, exact on every own and cross run (S30 on v3 regression 65.6568 / 43.8194). V **POSES_HELP**: P24 test 58.18 mm, dV -7.48 mm vs S30 (65.66 mm), better than the 026 forecast of -2.5 mm. G **GAP_NARROWS**: gap 21.84 -> 9.18 mm (dg -12.65 mm). D1: P24 on S30's 51,200 images reads 49.02 mm against S30's 43.82 mm (+5.20 mm; seen half as often); on the new poses 48.97 mm. Test hands and wrists carry the gain (about -17 to -18.5 mm); mirror gain 0.013 mm; depth excess 8.99 mm (A3: new, uncalibrated metric). Row: POSES_HELP + GAP_NARROWS, long run on more poses (P48, 48,000 steps, against P24); the choice is the operator's. One seed, one draw of new poses, synthetic data. Record `029-more-poses/`.
+
 Verdicts: 022 head on z **HURTS** (−10.0 pts, −6.3 sd). 023: A **HELPS** (+16.0 pts, +8.1 sd),
 B **HELPS** (+14.7 pts, +7.5 sd); MSE rail (≤ control × 1.05 = 0.002190) broken by both; head
 rail (≤ 84.40 mm) held.
 
-## 30 epochs, arm D (horizon comparison only; NOT in the 10-epoch table above)
+## 24,000 steps, arm D (horizon comparison with the 10-epoch table only; NOT in the 10-epoch table above)
 
 | Arm | Epochs / steps | Test head | Val head | Train fit | Gap g | Record |
 |---|---|---|---|---|---|---|
 | S30 (028; arm D recipe, 6,400 poses, head 256 x 256, seed 0) | 30 / 24,000 | 65.66 mm | 67.89 mm | 43.82 mm | 21.84 mm | `028-schedule-ambiguity/` |
+| P24 (029; same recipe, 12,800 poses on `smpl_proc_v4`, seed 0) | 15 / 24,000 | 58.18 mm | 59.97 mm | 48.99 mm | 9.18 mm | `029-more-poses/` |
 
 S30 differs from R (10 epochs, 79.06 mm) only in `epochs` (and through it the cosine horizon, the
 step count and the passes). It is a horizon comparison of one recipe and seed, not a model
-comparison; no other model is compared with it.
+comparison; no other model is compared with it. P24 differs from S30 only in the training images
+(twice the distinct poses, half the passes per pose; same steps, learning rate at every step,
+initialisation and test set). Train fit is each model on its own training images (51,200 for S30,
+102,400 for P24).
 
 ## Regularities worth remembering
 
@@ -112,10 +118,11 @@ comparison; no other model is compared with it.
   seed noise; set future rails against a seed range.
 - Prior holes (027, 10-epoch, beta 0.1 seed 0): sampling from a 50-component GMM fitted to train mu gives 523/1024 valid vs 211 for N(0, I), without copying; shrinking N(0, I) does not help there. At beta 0.3 shrinking does (634 at T 0.7).
 - Schedule (028, arm D, seed 0): S is **HORIZON_HELPS**. 30 epochs (24,000 steps) read 65.66 mm against 78.96 mm at 10 epochs (-13.31 mm), but the train fit fell more (68.88 -> 43.82 mm), so the gap widened (10.18 -> 21.84 mm). A horizon comparison, not an equal-budget one; S30 is not in the 10-epoch table. The error is not a left-right mirror confusion (mirror gain 0.10 mm on R test); its depth-axis excess (10.7 mm, new uncalibrated metric) is what makes AMB YES.
+- More poses (029, arm D, 24,000 steps, seed 0): V is **POSES_HELP**. Doubling the distinct train poses (6,400 -> 12,800) at equal steps read 58.18 mm against 65.66 mm (-7.48 mm, about three times the 026 forecast of -2.5 mm) and narrowed the gap from 21.84 to 9.18 mm, while the fit on its own images fell (43.82 -> 48.99 mm) because each pose is seen half as often. Variety is a lever at the long horizon; mirror gain stays about 0.01 mm. One seed, one draw of new poses.
 
 ## Timings (4-core CPU container)
 
 Epoch ≈ 5.3 min (fp32, batch as configured; 0.348 s/step); 10-epoch arm incl. eval ≈ 54–57 min;
 60 epochs ≈ 5.5–6.4 h; prior sampling ≈ 2–3 min; round trip ≈ 6 min; probe ≈ 35 min; baseline
-anchor ≈ 16 min; dataset generation ≈ 30 min; dataset load per start ≈ 80–120 s; peak RSS
-≈ 6.0 GB (limit 12 GB).
+anchor ≈ 16 min; dataset generation ≈ 30 min (v3, 8,000 poses; v4, 14,400 poses, 33.3 min); dataset load per start ≈ 80–120 s; peak RSS
+≈ 6.0 GB (limit 12 GB). P24 (102,400 train images, 24,000 steps): epoch ≈ 722 s mean (1,600 steps), train wall 10,833 s, peak RSS 7,436.6 MB (6,170 MB for the pose-errors analysis on its own train split).

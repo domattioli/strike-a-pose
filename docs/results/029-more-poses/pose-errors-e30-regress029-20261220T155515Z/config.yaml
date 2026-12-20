@@ -1,0 +1,6 @@
+batch_size: 64
+checkpoint: checkpoint.pt
+run_dir: runs/ae-l128-direct-e30-smpl_proc_v3-20261220T112428Z
+run_name: pose-errors-e30-regress029
+run_root: runs
+splits: [test, train]

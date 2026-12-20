@@ -113,19 +113,19 @@ Files (all new): `tests/test_direct025_files.py`,
   `QUEUE_DONE`, repeat C001's memory / lock / process checks and launch the same command again.
   At most three tasks; on `MEMORY_STOP` or a third task without `QUEUE_DONE`, stop and report to
   the lead.
-- [ ] C003 Copy each finished train run's `config.yaml history.csv metrics.json recon_val.png
+- [x] C003 Copy each finished train run's `config.yaml history.csv metrics.json recon_val.png
   run_info.json` (never `.pt`) to `docs/results/025-direct-regression/`. Run the plan.md "Results"
   script and the listed confirmations, and keep its printed output for the README.
-- [ ] C004 `docs/results/025-direct-regression/README.md` per plan.md "Results": verdict line,
+- [x] C004 `docs/results/025-direct-regression/README.md` per plan.md "Results": verdict line,
   main table, R1 / R2 with numbers, descriptive extras, checks, run log (tasks, epoch_s, wall,
   peak RSS), limits, expectation vs outcome, roadmap meaning of the verdict that fired,
   **ELI5**.
-- [ ] C005 `specs/roadmap.md`: append one dated bullet after the 024 bullet (slice, arms, D̄ vs
+- [x] C005 `specs/roadmap.md`: append one dated bullet after the 024 bullet (slice, arms, D̄ vs
   C̄, verdict, P reading, results path). `docs/reference/results-ledger.md`: add the D and P rows
   to the 10-epoch table (columns that do not apply: "n/a"), a "Direct regression (025)" line
   under the seed-spread paragraph, and a regularity bullet only if R1 is not TIE.
   `docs/HANDOFF-2026-12-10.md`: add section "6b. After 025" (5–8 lines: what ran, verdict,
   tasks used, checkpoints in `runs/` are ephemeral, tests at head).
-- [ ] C006 `git status --short` must list no `assets/`, `runs/` or `data/` path; then hand back to
+- [x] C006 `git status --short` must list no `assets/`, `runs/` or `data/` path; then hand back to
   the orchestrator or lead for the commit (results commit message:
   `025: results (<verdict>, D mean <x> mm vs control 80.65 mm)`).

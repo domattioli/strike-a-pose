@@ -1,4 +1,4 @@
-# Results ledger — the numbers that matter (as of 2026-12-10, after 024)
+# Results ledger — the numbers that matter (as of 2026-12-20, after 025)
 
 Dataset `smpl_proc_v3`: 8,000 poses × 8 views = 64,000 silhouettes; split 51,200 / 6,400 / 6,400;
 content hash `d3cc3594…b88f7`. All runs: training seed 0 unless named `seed1` / `seed2`.
@@ -43,11 +43,20 @@ round-trip margin ≥ 13 pts PASS → **PARTIAL (final)**. The 0.56 bar = R2b-v3
 | A | 0.3 | μ | 375/1024 = 36.6 % | 338 / 311 | 71.0 % | 79.77 mm | 0.002350 (+12.7 %) | 140.8 | `023-beta-up/` |
 | V1-short seed 1 | 0.1 | μ | 251/1024 = 24.5 % | 485 / 288 | 76.3 % | 81.05 mm | 0.002115 | 258.6 | `024-seed-spread/` |
 | V1-short seed 2 | 0.1 | μ | 221/1024 = 21.6 % | 335 / 468 | 72.9 % | 81.49 mm | 0.002198 | 261.2 | `024-seed-spread/` |
+| D seed 0 (plain AE, λ 10,000) | n/a | μ | n/a | n/a | n/a | 79.06 mm | 0.004647 (decoder fitted to a pose-only latent) | n/a | `025-direct-regression/` |
+| D seed 1 | n/a | μ | n/a | n/a | n/a | 79.55 mm | 0.004547 (same caveat) | n/a | `025-direct-regression/` |
+| D seed 2 | n/a | μ | n/a | n/a | n/a | 78.28 mm | 0.004664 (same caveat) | n/a | `025-direct-regression/` |
+| P (plain AE, λ 0.03) | n/a | μ | n/a | n/a | n/a | 80.39 mm | 0.002042 | n/a | `025-direct-regression/` |
 
 Training-seed spread of the control (024, seeds 0 / 1 / 2): prior valid mean 22.2 %, range
 40 counts = 3.9 pts; test head range 2.1 mm; test MSE range 5.4 % of seed 0; KL range 5.6. Rule
 R1 (range ≥ 8 pts would re-label): not met, so the 022 / 023 verdicts stand; each of their
 effects exceeds the range. Measured at β 0.1, head on μ, 10 epochs only.
+
+Direct regression (025): pose-only plain AE (λ 10,000), seeds 0 / 1 / 2, test head mean 78.96 mm vs
+control mean 80.65 mm (D − C = −1.68 mm, margin 4.2 mm) → R1 **TIE**. Arm P (plain AE, λ 0.03,
+seed 0) 80.39 mm; R2: no seed-0 gap to split. Reconstruction and KL cost no measurable pose
+accuracy at 10 epochs. Measured at 10 epochs, synthetic data, λ 10,000 (near pose-only).
 
 Verdicts: 022 head on z **HURTS** (−10.0 pts, −6.3 sd). 023: A **HELPS** (+16.0 pts, +8.1 sd),
 B **HELPS** (+14.7 pts, +7.5 sd); MSE rail (≤ control × 1.05 = 0.002190) broken by both; head

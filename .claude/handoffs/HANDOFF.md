@@ -1,10 +1,10 @@
 # HANDOFF: strike-a-pose
 
 ## As of
-2026-12-21, 032-poses-v5 (from 031-disk-loader), 032 results commit; 030 results 2a4f9c4, 031 results dd3dadd
+2026-12-21, 033-kept-model-v5 (from 032-poses-v5); 032 results 210e9af, 031 results dd3dadd, 030 results 2a4f9c4
 
 ## Open
-- [ ] Next slice after 032 (number 033): fired row POSES_HELP + GAP_NARROWS; proposal A kept-model recipe (021 V1 VAE control) on v5 at 48,000 steps, proposal B P48v5 at 96,000 steps; waiting on operator choice (since 2026-12-21)
+- [ ] Slice 033 kept model on v5: operator chose proposal A of the 032 row (2026-12-21): the kept VAE recipe (021 V1: 128-d, beta 0.1, head lambda 0.03) on `smpl_proc_v5` (25,600 train poses) at 48,000 steps, seed 0, disk loader; design in `specs/033-kept-model-v5/`
 - [ ] Long-horizon seed spread (24,000 / 48,000 steps) unmeasured; 032 V cleared its bar by only 0.16 mm on one seed (since 2026-12-21)
 - [ ] 60-epoch seed spread unmeasured; 024 covers 10 epochs only (since 2026-12-20)
 - [ ] D1 compute fix: 60-epoch run cannot finish in cloud container (since 2026-12-10, `docs/reference/next-directions.md`)

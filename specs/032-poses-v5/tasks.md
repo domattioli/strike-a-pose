@@ -32,7 +32,7 @@ Abbreviations: `V4 = configs/smpl_proc_v4/`; `V5 = configs/smpl_proc_v5/`;
   pose-count arithmetic and the generation cost; feasibility findings with file:line incl. the
   train-fit and `pose-errors` memory; design decisions; rules R0, C0, X0, V, G, D1–D7; decision
   table; expectation; limits; designer doubts; ELI5), plan.md, tasks.md.
-- [ ] T002 Lead review of the rules and the designer doubts (before any file or result).
+- [x] T002 Lead review of the rules and the designer doubts (before any file or result).
 
 ## Block B: configs, file test, queue (implementer, test-first; FR-001 to FR-004)
 
@@ -148,7 +148,7 @@ pathspec, T013).
 
 ## Block C: campaign and write-up (lead's run agent, one owner)
 
-- [ ] C001 Preflight: `git status --short` empty on `032-poses-v5` at the block-B commit; `git
+- [x] C001 Preflight: `git status --short` empty on `032-poses-v5` at the block-B commit; `git
   diff --quiet 5020624 HEAD -- src/strike_a_pose/train uv.lock pyproject.toml` exit 0; `free -m`
   available ≥ 9,728 MB; `df -h .` ≥ 17 GB free; `flock -n data/smpl_queue.lock true` exit 0; no
   running `strike-a-pose-*` process or queue. Container state per
@@ -157,7 +157,7 @@ pathspec, T013).
   `runs/ae-l128-direct-p48-smpl_proc_v4-20261220T200253Z/checkpoint.pt` and
   `data/generated/smpl_proc_v4/manifest.json` exist (checkpoint gone: R0 "not checked"; v4 gone:
   the queue regenerates it, +35 min).
-- [ ] C002 `cp docs/campaign-scripts/poses032_queue.sh data/`; ONE tracked background Bash
+- [x] C002 `cp docs/campaign-scripts/poses032_queue.sh data/`; ONE tracked background Bash
   command (`run_in_background: true`, `timeout: 7200000`):
   `cd /home/user/strike-a-pose && sh data/poses032_queue.sh >> data/poses032_queue.log 2>&1`.
   Wait for the task notification (no foreground sleep; one short Monitor on the log to see the
@@ -170,22 +170,22 @@ pathspec, T013).
   file named in the line; relaunch only after the lead's ruling. At most six tasks; on
   `MEMORY_STOP` or a sixth task without `QUEUE_DONE`, stop and report to the lead. A
   `QUEUE_INCOMPLETE: MemAvailable` line: report to the lead, relaunch when memory is free.
-- [ ] C003 Copy per plan.md "Results" (never `.pt`, never `train_images.u8`;
+- [x] C003 Copy per plan.md "Results" (never `.pt`, never `train_images.u8`;
   `data/superset032.json` as `superset_check.json`). Run the plan.md "Results" script and the
   confirmations (nothing else running); keep the printed output for the README. Keep P48v5's and
   P48's run dirs in `runs/` (ephemeral). Keep `data/generated/smpl_proc_v5/` (never committed;
   about 4.8 GB).
-- [ ] C004 `docs/results/032-poses-v5/README.md` per plan.md "Results": verdict lines (R0, C0,
+- [x] C004 `docs/results/032-poses-v5/README.md` per plan.md "Results": verdict lines (R0, C0,
   X0, V, G), what ran, main table, D1, D2, D3, D4 table, D5, D6 grid, D7 table, the
   decision-table row that fired, what it says, checks, run log, limits, expectation vs outcome,
   **ELI5**.
-- [ ] C005 `specs/roadmap.md`: one dated bullet after the 031 bullet (slice, the second half of
+- [x] C005 `specs/roadmap.md`: one dated bullet after the 031 bullet (slice, the second half of
   the operator's "Loader, then more poses" with the lead's equal-step ruling, v5 as a superset,
   verdicts with numbers, next slice from the table, results path).
   `docs/reference/results-ledger.md` per plan.md "Results". `docs/HANDOFF-2026-12-10.md`:
   section "6i. After 032" (5–8 lines: what ran, verdicts, tasks used, resumes, `smpl_proc_v5`
   in `data/` and how to regenerate it, checkpoints in `runs/` ephemeral, tests at head).
   `.claude/handoffs/HANDOFF.md`: close the "Slice 032 v5 superset" item.
-- [ ] C006 `git status --short` lists no `assets/`, `runs/` or `data/` path (and lists
+- [x] C006 `git status --short` lists no `assets/`, `runs/` or `data/` path (and lists
   `splits/smpl_proc_v5.json` only if it was not committed mid-run); hand back for the commit
   (message `032: results (V <v>, G <v>; R0 <v>, C0 <v>)`).

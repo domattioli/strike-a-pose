@@ -1,0 +1,6 @@
+batch_size: 64
+checkpoint: checkpoint.pt
+run_dir: runs/ae-l128-direct-p48v5-smpl_proc_v5-20261221T152128Z
+run_name: pose-errors-p48v5
+run_root: runs
+splits: [test, val]

@@ -1,10 +1,11 @@
 # HANDOFF: strike-a-pose
 
 ## As of
-2026-12-21, 032-poses-v5 (from 031-disk-loader), c81b04d plus handoff commit; 030 results 2a4f9c4, 031 results dd3dadd
+2026-12-21, 032-poses-v5 (from 031-disk-loader), 032 results commit; 030 results 2a4f9c4, 031 results dd3dadd
 
 ## Open
-- [ ] Slice 032 v5 superset (operator choice "loader, then more poses", 2026-12-21): P48v5, 25,600 train poses, 48,000 steps, vs P48; MID-RUN, epoch 11 of 15 at 19:45 UTC, 3 of 6 tasks used; R0 exact, C0 COMMON; relaunch + results steps in `2026-12-21-poses-v5-mid-run.md` (since 2026-12-21)
+- [ ] Next slice after 032 (number 033): fired row POSES_HELP + GAP_NARROWS; proposal A kept-model recipe (021 V1 VAE control) on v5 at 48,000 steps, proposal B P48v5 at 96,000 steps; waiting on operator choice (since 2026-12-21)
+- [ ] Long-horizon seed spread (24,000 / 48,000 steps) unmeasured; 032 V cleared its bar by only 0.16 mm on one seed (since 2026-12-21)
 - [ ] 60-epoch seed spread unmeasured; 024 covers 10 epochs only (since 2026-12-20)
 - [ ] D1 compute fix: 60-epoch run cannot finish in cloud container (since 2026-12-10, `docs/reference/next-directions.md`)
 - [ ] Ingest `introspect-2026-12-20.md` into DomI corpus (since 2026-12-20)
@@ -18,6 +19,7 @@
 - [ ] Any 60-epoch experiment: blocked by container reboot on idle, 2 h task cap. Evidence from 030: four chained 2 h tasks finished a 48,000-step run (6.05 h) with three resumes and no MEMORY_STOP, so a 60-epoch run on v3-sized data (about 7 h) is feasible as a queue of four to five tasks
 
 ## Closed
+- [x] Slice 032 v5 superset: P48v5 (25,600 poses, 48,000 steps) test 48.79 mm vs P48 53.15 mm (V POSES_HELP, dV -4.36 mm, 0.16 mm past the bar, one seed); gap 14.64 to 6.42 mm (G GAP_NARROWS, dg -8.22 mm); R0, X0 REPRODUCED exact, C0 COMMON; 4 of 6 tasks (closed 2026-12-21)
 - [x] Slice 031 disk loader: opt-in `train_images: disk` reproduces P24 exactly (E LOADER_EXACT, metrics byte-equal, weights equal); SPEED_OK (592 s vs 722 s per epoch); MEM5_FITS (peak 6,217 MB, projected v5 6,627 MB); training-code guard base now 5020624 (closed 2026-12-21)
 - [x] Slice 030 long run on more poses: P48 (48,000 steps) test 53.15 mm vs P24 58.18 mm (H HORIZON_HELPS, dH -5.03 mm); gap 9.18 to 14.64 mm (G GAP_WIDENS, dg +5.45 mm); C0 COMMON, R0 and X0 REPRODUCED exact (closed 2026-12-21)
 - [x] Next slice after 029: the row that fired (long run on more poses) ran as written; became 030 (closed 2026-12-21)
@@ -46,7 +48,7 @@
 - No model identifier in pushed files beyond commit trailer.
 
 ## Handoff index
-Today: see `2026-12-21-poses-v5-mid-run.md`
+Latest results: see `../../docs/results/032-poses-v5/README.md`
 Older: see `../../docs/HANDOFF-2026-12-10.md`: deep reference, rules, traps, runbook pointers
 
-- 2026-12-21 [`2026-12-21-poses-v5-mid-run.md`](2026-12-21-poses-v5-mid-run.md): 030 + 031 done, 032 mid-run
+- 2026-12-21 [`2026-12-21-poses-v5-mid-run.md`](2026-12-21-poses-v5-mid-run.md): 030 + 031 done, 032 mid-run (superseded: 032 finished, all next steps done but the operator's choice)

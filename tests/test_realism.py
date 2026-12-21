@@ -428,9 +428,10 @@ SERIES = {"smpl_proc_v2a": "ranges_version", "smpl_proc_v2b": "body_shape",
 
 
 def test_series_directories_are_the_independent_datasets():
-    # smpl_proc_v4 (spec 029) is a superset of v3, not an independent one-key series member.
+    # smpl_proc_v4 (spec 029) and smpl_proc_v5 (spec 032) are supersets of v3,
+    # not independent one-key series members.
     found = {p.name for p in (ROOT / "configs").glob("smpl_proc_*")}
-    assert found == set(SERIES) | {"smpl_proc_v4"}
+    assert found == set(SERIES) | {"smpl_proc_v4", "smpl_proc_v5"}
 
 
 def test_series_generation_configs_differ_from_v1_in_one_key():

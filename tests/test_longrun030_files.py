@@ -266,6 +266,7 @@ def test_no_code_change_030():
         "uv.lock",
         "pyproject.toml",
         "splits/",
+        ":(exclude)splits/smpl_proc_v5.json",  # spec 032: v5's superset split is added
     )
     if not _git_ok("cat-file", "-e", "d16a744"):
         pytest.skip("d16a744 not available")

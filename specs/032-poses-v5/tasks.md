@@ -40,7 +40,7 @@ Files: `tests/test_poses032_files.py` (new), `V5/generate.yaml` (new), `P48V5` (
 `docs/campaign-scripts/poses032_queue.sh` (new), `tests/test_longrun030_files.py` (one
 pathspec, T013).
 
-- [ ] T010 Tests first: `tests/test_poses032_files.py`, modelled on
+- [x] T010 Tests first: `tests/test_poses032_files.py`, modelled on
   `tests/test_poses029_files.py` and `tests/test_loader031_files.py` (same imports plus
   `from strike_a_pose.datagen.config import load_config as load_gen`; `ROOT`, autouse `_cwd`,
   helpers `_key_lines`, `_body`, `_git_ok`). Module docstring
@@ -136,12 +136,12 @@ pathspec, T013).
     returncode 0; and (skip if `TRAIN_BASE` is not available) `git diff --quiet 5020624 --
     src/strike_a_pose/train uv.lock pyproject.toml` returncode 0.
   Run `uv run --locked pytest -q tests/test_poses032_files.py` → red (note the count).
-- [ ] T011 `V5/generate.yaml` and `P48V5` per plan.md "Configs".
-- [ ] T012 Queue per plan.md "Queue" (copy the full text; heredoc lines at column 0). Check by
+- [x] T011 `V5/generate.yaml` and `P48V5` per plan.md "Configs".
+- [x] T012 Queue per plan.md "Queue" (copy the full text; heredoc lines at column 0). Check by
   hand: `sh -n docs/campaign-scripts/poses032_queue.sh`. Do not run it.
-- [ ] T013 `tests/test_longrun030_files.py::test_no_code_change_030`: add the pathspec of
+- [x] T013 `tests/test_longrun030_files.py::test_no_code_change_030`: add the pathspec of
   plan.md "Existing test", nothing else.
-- [ ] T014 Green: the three commands at the top. Also `git diff --quiet edccea5 -- src/ uv.lock
+- [x] T014 Green: the three commands at the top. Also `git diff --quiet edccea5 -- src/ uv.lock
   pyproject.toml` exit 0. Hand back: red count, final pass count, any line of plan.md not
   followed exactly and why. The orchestrator commits block B (`032: block B (v5 configs, queue,
   files test)`).

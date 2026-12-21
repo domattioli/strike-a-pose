@@ -1,0 +1,9 @@
+{
+  "rows": 204800,
+  "row_bytes": 49152,
+  "batch_size": 64,
+  "write_s": 3.6,
+  "cache_dropped": true,
+  "cold_read_s": 14.5,
+  "warm_read_s": 2.4
+}

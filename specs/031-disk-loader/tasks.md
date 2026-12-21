@@ -40,7 +40,7 @@ Files: `src/strike_a_pose/train/disk_images.py` (new), `src/strike_a_pose/train/
 only in `tests/test_fitted_prior.py`, `tests/test_pose_errors.py`,
 `tests/test_pose_errors_cross.py`, `tests/test_longrun030_files.py`.
 
-- [ ] T010 Tests first: `tests/test_disk_images.py`. Module docstring
+- [x] T010 Tests first: `tests/test_disk_images.py`. Module docstring
   `"""Disk loader for the train images (spec 031 FR-001 to FR-005)."""`. Autouse `_cwd` fixture
   (chdir to the repo root, as `tests/test_train.py`). Helpers: `_cfg(**kw)` =
   `config_from_dict({**load_config(FIX).to_dict(), **kw})` (so `context_pca_k=None` can be set);
@@ -92,13 +92,13 @@ only in `tests/test_fitted_prior.py`, `tests/test_pose_errors.py`,
     `git ls-tree -r --name-only d16a744 src/strike_a_pose/train` is a subset of
     `{"src/strike_a_pose/train/disk_images.py"}`.
   Run `uv run --locked pytest -q tests/test_disk_images.py` → red (note the count).
-- [ ] T011 `disk_images.py` per plan.md "Code" (copy the full text).
-- [ ] T012 `config.py` per plan.md "Code".
-- [ ] T013 `trainer.py`: the three edits of plan.md "Code", nothing else.
-- [ ] T014 Guard expressions in the four existing tests per plan.md "Guard tests" (pathspec only;
+- [x] T011 `disk_images.py` per plan.md "Code" (copy the full text).
+- [x] T012 `config.py` per plan.md "Code".
+- [x] T013 `trainer.py`: the three edits of plan.md "Code", nothing else.
+- [x] T014 Guard expressions in the four existing tests per plan.md "Guard tests" (pathspec only;
   test names unchanged). If any other existing test fails because it enumerates `TrainConfig`
   keys, change only that enumeration and report it.
-- [ ] T015 Green: the three commands at the top. Also `git diff --stat d16a744 --
+- [x] T015 Green: the three commands at the top. Also `git diff --stat d16a744 --
   src/strike_a_pose/train` lists only `config.py` and `trainer.py` (plus the untracked new
   module). Hand back: red count, final pass count, the trainer diff line count, any line of
   plan.md not followed exactly and why. The orchestrator commits B1 (`031: block B1 (disk loader
@@ -176,14 +176,14 @@ Files (new unless noted): `PD`, `docs/campaign-scripts/loader031_queue.sh`,
 
 ## Block C: campaign and write-up (lead's run agent, one owner)
 
-- [ ] C001 Preflight: `git status --short` empty on `031-disk-loader` at the B2 commit; `git
+- [x] C001 Preflight: `git status --short` empty on `031-disk-loader` at the B2 commit; `git
   diff --quiet IMPL HEAD -- src/strike_a_pose/train uv.lock pyproject.toml` exit 0; `free -m`
   available ≥ 9,728 MB; `df -h .` ≥ 12 GB free; `flock -n data/smpl_queue.lock true` exit 0; no
   running `strike-a-pose-*` process or queue. Container state per
   `docs/reference/cloud-runbook.md` step 1 (warm or rebooted: go on; fresh: steps 2–5 first, in
   a task of their own). Note whether `runs/ae-l128-direct-p24-smpl_proc_v4-20261220T155809Z/checkpoint.pt`
   exists (if not, W is "not checked").
-- [ ] C002 `cp docs/campaign-scripts/loader031_queue.sh data/`; ONE tracked background Bash
+- [x] C002 `cp docs/campaign-scripts/loader031_queue.sh data/`; ONE tracked background Bash
   command (`run_in_background: true`, `timeout: 7200000`): `cd /home/user/strike-a-pose && sh
   data/loader031_queue.sh >> data/loader031_queue.log 2>&1`. Wait for the task notification (no
   foreground sleep; one short Monitor on the log to see R1 and L1 SAME is enough). Run nothing
@@ -193,20 +193,20 @@ Files (new unless noted): `PD`, `docs/campaign-scripts/loader031_queue.sh`,
   lead's ruling. At most four tasks; on `MEMORY_STOP` or a fourth task without `QUEUE_DONE`,
   stop and report to the lead. A `QUEUE_INCOMPLETE: MemAvailable` line: report to the lead,
   relaunch when memory is free. A task killed during P1: delete `data/probe031.u8`.
-- [ ] C003 Copy per plan.md "Results" (never `.pt`, never `train_images.u8`;
+- [x] C003 Copy per plan.md "Results" (never `.pt`, never `train_images.u8`;
   `data/probe031.json` as `probe.json`). Run the plan.md "Results" script and the confirmations
   (nothing else running); keep the printed output for the README. Keep L's, R1's and P24's run
   dirs in `runs/` (ephemeral).
-- [ ] C004 `docs/results/031-disk-loader/README.md` per plan.md "Results": verdict lines (R1,
+- [x] C004 `docs/results/031-disk-loader/README.md` per plan.md "Results": verdict lines (R1,
   L1, E with W, S, M5), what ran, equivalence table, speed and memory table, P1, D1 projection
   table, the decision-table row that fired, what it says, checks, run log, limits, expectation vs
   outcome, **ELI5**.
-- [ ] C005 `specs/roadmap.md`: one dated bullet after the 030 bullet (slice, the operator's choice
+- [x] C005 `specs/roadmap.md`: one dated bullet after the 030 bullet (slice, the operator's choice
   run as designed, verdicts with numbers, next slice from the table, results path).
   `docs/reference/results-ledger.md` per plan.md "Results". `docs/HANDOFF-2026-12-10.md`:
   section "6h. After 031" (5–8 lines: what ran, verdicts, tasks used, resumes, the guard base,
   tests at head). `.claude/handoffs/HANDOFF.md`: close the "next slice after 030" item; if R1 is
   DEFAULT_SAME and E is LOADER_EXACT, record the new training-code base `IMPL` (the guard for
   032), else record that the base stays `d16a744` plus the three named files.
-- [ ] C006 `git status --short` lists no `assets/`, `runs/` or `data/` path; hand back for the
+- [x] C006 `git status --short` lists no `assets/`, `runs/` or `data/` path; hand back for the
   commit (message `031: results (E <v>, S <v>, M5 <v>; R1 <v>, L1 <v>)`).

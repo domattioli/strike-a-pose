@@ -267,7 +267,7 @@ here and in the queue alike.
     R1=ae-l128-direct-p24mem1-smpl_proc_v4
     PROBE=data/probe031.json
     Q_REC=docs/results/029-more-poses/ae-l128-direct-p24-smpl_proc_v4-20261220T155809Z
-    IMPL=IMPL_COMMIT   # spec 031: training code of this slice (block B1 commit)
+    IMPL=5020624   # spec 031: training code of this slice (block B1 commit)
     PIX=1ef459d2df83acca1e39041823c0f43b3e51a8407f6dcd364904d11cccd3ca49   # P24's dataset.checksums_sha256 (the pixels)
     latest() { ls -d runs/$1-2026* 2>/dev/null | sort | tail -1; }
     log() { echo "[$(date -u +%H:%M:%S)] $*"; }
@@ -382,6 +382,9 @@ here and in the queue alike.
         out["cache_dropped"] = False
     g = torch.Generator().manual_seed(0)
     for name in ("cold_read_s", "warm_read_s"):
+        if name == "cold_read_s" and not out["cache_dropped"]:
+            out[name] = "not measured"  # lead ruling 3: no cache drop, no cold figure; never a failure
+            continue
         perm = torch.randperm(n, generator=g)
         t = time.monotonic()
         for i in range(0, n, bs):
@@ -558,7 +561,8 @@ run_info.json`; `data/probe031.json` as `probe.json`. Numbers (run with nothing 
         pr = json.load(open(R31 + "/probe.json")) if os.path.exists(R31 + "/probe.json") else None
         print("D2 probe", pr)
         lo = 2 * e_disk
-        hi = lo + (pr["cold_read_s"] if pr else float("nan"))
+        cold = pr["cold_read_s"] if pr else None
+        hi = lo + (cold if isinstance(cold, (int, float)) else float("nan"))  # "not measured": nan
         pack5 = 2 * (sum(loads[1:]) / len(loads[1:])) if len(loads) > 1 else float("nan")
         for ep in (15, 30):
             print(f"D1 v5 {ep} epochs ({ep * 3200} steps): epochs {ep * lo / 3600:.2f}-{ep * hi / 3600:.2f} h,"

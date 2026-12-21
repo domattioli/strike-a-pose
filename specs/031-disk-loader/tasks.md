@@ -110,7 +110,7 @@ Files (new unless noted): `PD`, `docs/campaign-scripts/loader031_queue.sh`,
 `tests/test_loader031_files.py`, `specs/031-disk-loader/plan.md` (only `IMPL_COMMIT` replaced by
 `IMPL`).
 
-- [ ] T020 Tests first: `tests/test_loader031_files.py`, modelled on
+- [x] T020 Tests first: `tests/test_loader031_files.py`, modelled on
   `tests/test_longrun030_files.py` (`ROOT`, autouse `_cwd`, `_key_lines`, `_body`, `_git_ok`).
   Module docstring `"""Files of slice 031: run L config and queue (spec 031 FR-006)."""`.
   Constants: `V4`, `P24`, `PD`, `L_RUN = "ae-l128-direct-p24disk-smpl_proc_v4"`,
@@ -166,11 +166,11 @@ Files (new unless noted): `PD`, `docs/campaign-scripts/loader031_queue.sh`,
     missing) `git diff --name-only d16a744 IMPL -- src/strike_a_pose/train uv.lock
     pyproject.toml` names ⊆ the three allowed train files.
   Run `uv run --locked pytest -q tests/test_loader031_files.py` → red (note the count).
-- [ ] T021 `PD` per plan.md "Config".
-- [ ] T022 Replace `IMPL_COMMIT` in plan.md's queue text by `IMPL` (one line, the only plan.md
+- [x] T021 `PD` per plan.md "Config".
+- [x] T022 Replace `IMPL_COMMIT` in plan.md's queue text by `IMPL` (one line, the only plan.md
   edit); queue per plan.md "Queue" (copy the full text; heredoc lines at column 0). Check by
   hand: `sh -n docs/campaign-scripts/loader031_queue.sh`. Do not run it.
-- [ ] T023 Green: the three commands at the top. Hand back: red count, final pass count, any line
+- [x] T023 Green: the three commands at the top. Hand back: red count, final pass count, any line
   of plan.md not followed exactly and why. The orchestrator commits B2 (`031: block B2 (run L
   config, queue, files test)`).
 

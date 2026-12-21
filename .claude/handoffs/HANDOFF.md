@@ -4,7 +4,7 @@
 2026-12-21, 031-disk-loader (from 030-long-run-v4), 031 results commit "031: results", 029 results commit "029: results" 61946c8, 030 results commit "030: results"
 
 ## Open
-- [ ] Next slice after 031: row fired "LOADER_EXACT + SPEED_OK + MEM5_FITS": 032, v5 superset (25,600 train poses) with the disk loader; waiting on operator choice of horizon (since 2026-12-21, `2026-12-21-results-031.md`)
+- [ ] Slice 032 v5 superset: second half of the operator's choice "loader, then more poses" (2026-12-21); lead ruled equal steps as in 029: 25,600 train poses at 48,000 steps (15 epochs) against P48; design in `specs/032-poses-v5/`
 - [ ] D1 compute fix: 60-epoch run cannot finish in cloud container (since 2026-12-10, `docs/reference/next-directions.md`)
 - [ ] Ingest `introspect-2026-12-20.md` into DomI corpus (since 2026-12-20)
 

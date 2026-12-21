@@ -1,10 +1,11 @@
 # HANDOFF: strike-a-pose
 
 ## As of
-2026-12-21, 031-disk-loader (from 030-long-run-v4), 031 results commit "031: results", 029 results commit "029: results" 61946c8, 030 results commit "030: results"
+2026-12-21, 032-poses-v5 (from 031-disk-loader), c81b04d plus handoff commit; 030 results 2a4f9c4, 031 results dd3dadd
 
 ## Open
-- [ ] Slice 032 v5 superset: second half of the operator's choice "loader, then more poses" (2026-12-21); lead ruled equal steps as in 029: 25,600 train poses at 48,000 steps (15 epochs) against P48; design in `specs/032-poses-v5/`
+- [ ] Slice 032 v5 superset (operator choice "loader, then more poses", 2026-12-21): P48v5, 25,600 train poses, 48,000 steps, vs P48; MID-RUN, epoch 11 of 15 at 19:45 UTC, 3 of 6 tasks used; R0 exact, C0 COMMON; relaunch + results steps in `2026-12-21-poses-v5-mid-run.md` (since 2026-12-21)
+- [ ] 60-epoch seed spread unmeasured; 024 covers 10 epochs only (since 2026-12-20)
 - [ ] D1 compute fix: 60-epoch run cannot finish in cloud container (since 2026-12-10, `docs/reference/next-directions.md`)
 - [ ] Ingest `introspect-2026-12-20.md` into DomI corpus (since 2026-12-20)
 
@@ -45,10 +46,7 @@
 - No model identifier in pushed files beyond commit trailer.
 
 ## Handoff index
-Today: see `2026-12-21-results-031.md`
+Today: see `2026-12-21-poses-v5-mid-run.md`
 Older: see `../../docs/HANDOFF-2026-12-10.md`: deep reference, rules, traps, runbook pointers
 
-- 2026-12-20 [`2026-12-20-pose-limit-fitted-prior.md`](2026-12-20-pose-limit-fitted-prior.md): 024 + 025 done, 026 + 027 in design
-- 2026-12-20 [`2026-12-20-results-026-027.md`](2026-12-20-results-026-027.md): 026 + 027 implemented, run, written up
-- 2026-12-20 [`2026-12-20-results-028.md`](2026-12-20-results-028.md): 027 merged into 026, 028 designed, run, written up
-- 2026-12-20 [`2026-12-20-results-029.md`](2026-12-20-results-029.md): 029 designed, run, written up
+- 2026-12-21 [`2026-12-21-poses-v5-mid-run.md`](2026-12-21-poses-v5-mid-run.md): 030 + 031 done, 032 mid-run

@@ -119,7 +119,7 @@ Files (all new): `tests/test_longrun030_files.py`, `P48`,
 
 ## Block C: campaign and write-up (lead's run agent, one owner)
 
-- [ ] C001 Preflight: `git status --short` empty on `030-long-run-v4` at the block-B commit;
+- [x] C001 Preflight: `git status --short` empty on `030-long-run-v4` at the block-B commit;
   `git diff --quiet d16a744 HEAD -- src/strike_a_pose/train uv.lock pyproject.toml` exit 0;
   `free -m` available ≥ 9,728 MB; `df -h .` ≥ 4 GB free; `flock -n data/smpl_queue.lock true`
   exit 0; no running `strike-a-pose-*` process. Container state per
@@ -127,7 +127,7 @@ Files (all new): `tests/test_longrun030_files.py`, `P48`,
   task of their own). Note whether `runs/ae-l128-direct-p24-smpl_proc_v4-20261220T155809Z/checkpoint.pt`
   and `data/generated/smpl_proc_v4/manifest.json` exist (if the checkpoint is gone, R0 is "not
   checked"; if v4 is gone, the queue regenerates it).
-- [ ] C002 `cp docs/campaign-scripts/longrun030_queue.sh data/`; ONE tracked background Bash
+- [x] C002 `cp docs/campaign-scripts/longrun030_queue.sh data/`; ONE tracked background Bash
   command (`run_in_background: true`, `timeout: 7200000`):
   `cd /home/user/strike-a-pose && sh data/longrun030_queue.sh >> data/longrun030_queue.log 2>&1`.
   Wait for the task notification (no foreground sleep; one short Monitor on the log to see the
@@ -137,18 +137,18 @@ Files (all new): `tests/test_longrun030_files.py`, `P48`,
   with the file named in the line; relaunch only after the lead's ruling. At most five tasks; on
   `MEMORY_STOP` or a fifth task without `QUEUE_DONE`, stop and report to the lead. A
   `QUEUE_INCOMPLETE: MemAvailable` line: report to the lead, relaunch when memory is free.
-- [ ] C003 Copy per plan.md "Results" (never `.pt`; `data/superset030.json` as
+- [x] C003 Copy per plan.md "Results" (never `.pt`; `data/superset030.json` as
   `superset_check.json`). Run the plan.md "Results" script and the confirmations; keep the printed
   output for the README. Keep P48's and P24's checkpoints in `runs/` (ephemeral).
-- [ ] C004 `docs/results/030-long-run-v4/README.md` per plan.md "Results": verdict lines (C0, R0,
+- [x] C004 `docs/results/030-long-run-v4/README.md` per plan.md "Results": verdict lines (C0, R0,
   X0, H, G), what ran, main table, D1, D2, D3 table, D4, D5 2 × 2 table, the decision-table row
   that fired, what it says, checks, run log, limits, expectation vs outcome, **ELI5**.
-- [ ] C005 `specs/roadmap.md`: one dated bullet after the 029 bullet (slice, the fired 029 row
+- [x] C005 `specs/roadmap.md`: one dated bullet after the 029 bullet (slice, the fired 029 row
   run as written, verdicts with numbers, next slice from the table, results path).
   `docs/reference/results-ledger.md` per plan.md "Results". `docs/HANDOFF-2026-12-10.md`: section
   "6g. After 030" (5–8 lines: what ran, verdicts, tasks used, resumes, checkpoints in `runs/`
   ephemeral, tests at head). `.claude/handoffs/HANDOFF.md`: close the "next slice after 029"
   item; if four or more chained tasks worked, update the "60-epoch experiment" blocked item with
   that evidence.
-- [ ] C006 `git status --short` lists no `assets/`, `runs/` or `data/` path; hand back for the
+- [x] C006 `git status --short` lists no `assets/`, `runs/` or `data/` path; hand back for the
   commit (message `030: results (H <v>, G <v>; C0 <v>, R0 <v>)`).

@@ -1,10 +1,10 @@
 # HANDOFF: strike-a-pose
 
 ## As of
-2026-12-20, 029-more-poses (from 028-schedule-ambiguity), 029 results commit "029: results", 028 results 8a61777
+2026-12-21, 030-long-run-v4 (from 029-more-poses), 029 results commit "029: results" 61946c8, 030 results commit "030: results"
 
 ## Open
-- [ ] Next slice after 029: table row fired "POSES_HELP + GAP_NARROWS": P48, arm D on `smpl_proc_v4` at 30 epochs = 48,000 steps (about 6.5 h, four tasks); waiting on operator choice (since 2026-12-20, `2026-12-20-results-029.md`)
+- [ ] Next slice after 030: table row fired "HORIZON_HELPS + GAP_WIDENS": more poses again after a loader change (images read per batch from disk, P24's record reproduced exactly; then a v5 superset of 25,600 train poses at the long horizon); waiting on operator choice (since 2026-12-21, `docs/results/030-long-run-v4/README.md`)
 - [ ] D1 compute fix: 60-epoch run cannot finish in cloud container (since 2026-12-10, `docs/reference/next-directions.md`)
 - [ ] Ingest `introspect-2026-12-20.md` into DomI corpus (since 2026-12-20)
 
@@ -14,9 +14,11 @@
 - [ ] D4 new goal: waiting on operator direction
 
 ## Blocked
-- [ ] Any 60-epoch experiment: blocked by container reboot on idle, 2 h task cap
+- [ ] Any 60-epoch experiment: blocked by container reboot on idle, 2 h task cap. Evidence from 030: four chained 2 h tasks finished a 48,000-step run (6.05 h) with three resumes and no MEMORY_STOP, so a 60-epoch run on v3-sized data (about 7 h) is feasible as a queue of four to five tasks
 
 ## Closed
+- [x] Slice 030 long run on more poses: P48 (48,000 steps) test 53.15 mm vs P24 58.18 mm (H HORIZON_HELPS, dH -5.03 mm); gap 9.18 to 14.64 mm (G GAP_WIDENS, dg +5.45 mm); C0 COMMON, R0 and X0 REPRODUCED exact (closed 2026-12-21)
+- [x] Next slice after 029: the row that fired (long run on more poses) ran as written; became 030 (closed 2026-12-21)
 - [x] Slice 029 more poses: at equal steps (24,000) doubling train poses to 12,800 reads 58.18 mm vs 65.66 mm (V POSES_HELP, -7.48 mm); gap 21.84 to 9.18 mm (G GAP_NARROWS); C0 COMMON, X0 REPRODUCED exact (closed 2026-12-20)
 - [x] Next slice after 028: operator chose more poses at the long run over the fired row; lead ruled equal steps (15 epochs on v4); became 029 (closed 2026-12-20)
 - [x] Slice 028 schedule and ambiguity: S HORIZON_HELPS (30 epochs 65.66 mm vs 78.96 mm, -13.31 mm), train fit 43.82 mm, gap widened to 21.84 mm; A1 MIRROR_MINOR (0.10 mm), A2 VIEW_DEPENDENT (8.46 mm), A3 DEPTH_MATERIAL (10.69 mm, uncalibrated); AMB YES (depth metric only) (closed 2026-12-20)
@@ -42,7 +44,7 @@
 - No model identifier in pushed files beyond commit trailer.
 
 ## Handoff index
-Today: see `2026-12-20-results-029.md`
+Today: see `2026-12-21-results-030.md`
 Older: see `../../docs/HANDOFF-2026-12-10.md`: deep reference, rules, traps, runbook pointers
 
 - 2026-12-20 [`2026-12-20-pose-limit-fitted-prior.md`](2026-12-20-pose-limit-fitted-prior.md): 024 + 025 done, 026 + 027 in design

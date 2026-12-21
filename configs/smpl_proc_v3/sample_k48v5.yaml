@@ -1,0 +1,15 @@
+# spec 033: N(0, I) prior samples of K48v5 (n 1024, sampling seed 0: V1's z), scored against smpl_proc_v3's
+# train split on purpose: the same area band [2642, 4662] px and the same 51,200 neighbour images as V1's 41.6 %.
+# (Never point this at smpl_proc_v5: `sample` holds the whole train split in memory.) No reference_checkpoint.
+# Run: strike-a-pose-eval sample --config configs/smpl_proc_v3/sample_k48v5.yaml --checkpoint <K48v5 run>/best.pt
+run_name: sample-k48v5-on-v3
+run_root: runs                         # git-ignored
+seed: 0
+dataset_dir: data/generated/smpl_proc_v3
+split_file: splits/smpl_proc_v3.json
+checkpoint: runs/ae-l128-vae-beta0.1-pose-l0.03-k48v5-smpl_proc_v5-YYYYmmddTHHMMSSZ/best.pt   # placeholder: --checkpoint
+n_samples: 1024
+n_recon: 1024
+batch_size: 256
+iou_threshold: 0.075                   # 003 default (half the render ambient floor)
+figure_samples: 32

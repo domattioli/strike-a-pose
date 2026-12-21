@@ -293,6 +293,10 @@ REPRODUCED. Mean epoch 1,100 to 1,300 s; peak RSS 6.1 to 6.6 GB. Likely row: 1.
    V, S and Q stand without them.
 6. The 031 README gets a one-line dated correction, made by the lead in the block-B commit.
 7. The handoff's seed-spread item is made precise with finding 10 in block C.
+8. Block-B review of the queue: the script stays as planned. The lead reads the log for what it can
+   mislabel: `QUEUE_DONE` after an `ABORTED` line is INCOMPLETE; `H0 NOT_REPRODUCED` or `MEMORY_STOP`
+   may be a plain crash (read the traceback first); after a task timeout, check for orphan processes
+   before the relaunch.
 
 ## Functional requirements
 

@@ -25,7 +25,7 @@ Chat: caveman ultra; files: normal English. No model identifier in any file.
 
 ## Block B: configs, tests, queue (implementer, test-first; FR-001 to FR-004)
 
-- [ ] T010 `tests/test_kept033_files.py`, modelled on `tests/test_poses032_files.py` (`ROOT`, autouse
+- [x] T010 `tests/test_kept033_files.py`, modelled on `tests/test_poses032_files.py` (`ROOT`, autouse
   `_cwd`, `_key_lines`, `_body`, `_git_ok`) and `tests/test_disk_images.py` (`_vary`, `_hist`). Names exact:
   - `test_vae_disk_run_equals_memory_run`: the missing variational case of spec 031 (finding 3).
     `configs/ae_fixture.yaml` with a val pose (`make_split(load_manifest(FIXTURE), 0, (0.5, 0.5, 0.0))`
@@ -69,9 +69,9 @@ Chat: caveman ultra; files: normal English. No model identifier in any file.
   Run it: the two `test_vae_disk_*` tests, `test_reference_records`, `test_k48v5_steps` and
   `test_no_code_change_033` may pass at once (they test existing code and records); the rest red.
   If a `test_vae_disk_*` test fails, stop: the disk loader is wrong for this recipe.
-- [ ] T011 The five configs per plan.md "Configs" (exact text).
-- [ ] T012 The queue per plan.md "Queue" (exact text). Do not run it.
-- [ ] T013 Green: the three commands above. Hand back: red count, final count, any deviation from
+- [x] T011 The five configs per plan.md "Configs" (exact text).
+- [x] T012 The queue per plan.md "Queue" (exact text). Do not run it.
+- [x] T013 Green: the three commands above. Hand back: red count, final count, any deviation from
   plan.md and why. The orchestrator commits (`033: block B (kept-model configs, queue, tests)`).
 
 ## Block C: campaign and write-up (lead's run agent, one owner)

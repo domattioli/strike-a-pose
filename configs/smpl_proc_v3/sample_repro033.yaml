@@ -1,0 +1,14 @@
+# spec 033 rule H0: the recorded 10-epoch control's prior samples (022 V1-short, 211/1024) drawn again in this
+# environment, with its own settings (sample_l128_vae_beta0.1_pose_l0.03_e10.yaml); a harness check, not a result.
+# Run: strike-a-pose-eval sample --config configs/smpl_proc_v3/sample_repro033.yaml --checkpoint <V1-short run>/best.pt
+run_name: sample-v1short-repro033
+run_root: runs                         # git-ignored
+seed: 0
+dataset_dir: data/generated/smpl_proc_v3
+split_file: splits/smpl_proc_v3.json
+checkpoint: runs/ae-l128-vae-beta0.1-pose-l0.03-e10-smpl_proc_v3-YYYYmmddTHHMMSSZ/best.pt   # placeholder: --checkpoint
+n_samples: 1024
+n_recon: 1024
+batch_size: 256
+iou_threshold: 0.075                   # 003 default (half the render ambient floor)
+figure_samples: 32

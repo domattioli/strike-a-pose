@@ -1,0 +1,11 @@
+# spec 033: probe round trip (spec 016) of K48v5's sample run, shuffled-pose control on; V1's settings.
+# Run: strike-a-pose-eval round-trip --config configs/smpl_proc_v3/roundtrip_k48v5.yaml --sample-run SAMPLE --probe-run PROBE
+run_name: roundtrip-k48v5-on-v3
+run_root: runs                         # git-ignored
+seed: 0
+sample_run: runs/sample-k48v5-on-v3-YYYYmmddTHHMMSSZ   # placeholder: --sample-run
+probe_run: runs/probe-k48v5-on-v3-YYYYmmddTHHMMSSZ     # placeholder: --probe-run
+smpl_model_path: assets/smpl/SMPL_NEUTRAL.npz
+calibration_percentile: 5.0
+control: true
+figure_samples: 8

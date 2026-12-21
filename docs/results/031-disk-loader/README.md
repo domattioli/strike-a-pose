@@ -210,6 +210,9 @@ P1 write 1 to 4 min, cold read 1 to 10 min, warm read 5 to 30 s; v5 epoch 1,400 
 - One recipe (arm D, P24's config) and one seed; exactness is shown for it, on this machine type
   with 4 torch threads (lead ruling 9). A recipe that draws from the global RNG in training
   (shifts, dropout, the VAE) is covered by the fixture tests only.
+  Correction (2026-12-21, spec 033): the sentence above is wrong: no fixture test ran the disk
+  loader with shifts, dropout or the VAE. Spec 033 adds the VAE case (`tests/test_kept033_files.py`);
+  shifts and dropout with the disk loader remain untested.
 - The default path is shown unchanged on the fixture against `d16a744` and on real data for one
   epoch (R1), not for a full in-memory run at the new code.
 - P1 is a synthetic read pattern on a file of v5's size, not a v5 training run; the page cache

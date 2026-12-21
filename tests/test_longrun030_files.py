@@ -257,10 +257,27 @@ def test_no_code_change_030():
     if not _git_ok("cat-file", "-e", "61946c8"):
         pytest.skip("61946c8 not available")
     assert _git_ok(
-        "diff", "--quiet", "61946c8", "--", "src/", "uv.lock", "pyproject.toml", "splits/"
+        "diff",
+        "--quiet",
+        "61946c8",
+        "--",
+        "src/",
+        ":(exclude)src/strike_a_pose/train",  # spec 031: the train package may change
+        "uv.lock",
+        "pyproject.toml",
+        "splits/",
     )
     if not _git_ok("cat-file", "-e", "d16a744"):
         pytest.skip("d16a744 not available")
     assert _git_ok(
-        "diff", "--quiet", "d16a744", "--", "src/strike_a_pose/train", "uv.lock", "pyproject.toml"
+        "diff",
+        "--quiet",
+        "d16a744",
+        "--",
+        "src/strike_a_pose/train/__init__.py",  # spec 031: config.py, trainer.py, disk_images.py
+        "src/strike_a_pose/train/cli.py",  # may change
+        "src/strike_a_pose/train/guards.py",
+        "src/strike_a_pose/train/objective.py",
+        "uv.lock",
+        "pyproject.toml",
     )

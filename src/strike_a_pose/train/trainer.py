@@ -51,6 +51,7 @@ from strike_a_pose.runlog import (
 )
 
 from .config import TrainConfig, load_run_config, with_legacy_values
+from .disk_images import PACKED, DiskImages
 from .guards import (
     ABORTED,
     RunAborted,
@@ -97,16 +98,26 @@ CL = torch.channels_last
 
 
 def load_split(
-    ds: PoseImageDataset, batch_size: int, masks: bool = False, joints: bool = False
+    ds: PoseImageDataset,
+    batch_size: int,
+    masks: bool = False,
+    joints: bool = False,
+    images_to: Path | None = None,
 ) -> dict:
     """Read a dataset split into memory: uint8 images ``[n, 1, H, W]``; with ``masks`` (the
     scored splits) also bool masks ``[n, H*W]`` and the labels of the region metrics (spec
     009): 2D keypoints ``kp2d`` float32 ``[n, 24, 2]`` (px) and ``visible`` bool ``[n, 24]``.
-    With ``joints`` (spec 018 FR-003) also ``joints_world`` float32 ``[n, 24, 3]``."""
+    With ``joints`` (spec 018 FR-003) also ``joints_world`` float32 ``[n, 24, 3]``. With
+    ``images_to`` (spec 031) the images go to that file instead (:class:`DiskImages`, the same
+    loader pass and bytes), read back per batch."""
     n = len(ds)
     h, w = ds.image_size
     a: dict = {"n": n, "image_size": (h, w)}
-    a["image"] = torch.empty((n, 1, h, w), dtype=torch.uint8)
+    a["image"] = (
+        torch.empty((n, 1, h, w), dtype=torch.uint8)
+        if images_to is None
+        else DiskImages.create(images_to, (n, 1, h, w))  # spec 031
+    )
     a["pose_index"] = torch.empty(n, dtype=torch.int64)
     if masks:
         a["mask"] = torch.empty((n, h * w), dtype=torch.bool)
@@ -642,7 +653,8 @@ def _train_and_evaluate(
     model, train_ds, val_ds = s["model"], s["train_ds"], s["val_ds"]
     head = s["pose_head"]
     jt = head is not None  # spec 018: keep the world joints
-    train = load_split(train_ds, cfg.batch_size, joints=jt)
+    packed = run_dir / PACKED if cfg.train_images == "disk" else None  # spec 031
+    train = load_split(train_ds, cfg.batch_size, joints=jt, images_to=packed)
     val = load_split(val_ds, cfg.batch_size, masks="val" in cfg.eval_splits, joints=jt)
     say(f"loaded train {train['n']} / val {val['n']} images ({time.monotonic() - t0:.0f} s)")
 
@@ -779,6 +791,8 @@ def _train_and_evaluate(
         pca = fit_pca(x_train, cfg.context_pca_k)
         del x_train
     del train  # with it the joints (spec 018)
+    if packed is not None:  # spec 031: rewritten by every session; not read past this point
+        packed.unlink(missing_ok=True)
     preds = {
         "ae": lambda x: predict_rows(model, x),
         "mean_image": lambda x: mean_image.expand(x.shape[0], -1),

@@ -177,9 +177,10 @@ def test_training_code_untouched_029():
     if ok.returncode != 0:
         pytest.skip("commit d16a744 not available")
     r = subprocess.run(
-        ["git", "diff", "--quiet", "d16a744", "--", "src/strike_a_pose/train", "uv.lock",
-         "pyproject.toml"],
-    )  # fmt: skip
+        ["git", "diff", "--quiet", "d16a744", "--", "src/strike_a_pose/train/__init__.py",
+         "src/strike_a_pose/train/cli.py", "src/strike_a_pose/train/guards.py",
+         "src/strike_a_pose/train/objective.py", "uv.lock", "pyproject.toml"],
+    )  # fmt: skip  # spec 031: config.py, trainer.py, disk_images.py may change
     assert r.returncode == 0
     ok = subprocess.run(["git", "rev-parse", "--verify", "9c9ece1^{commit}"], capture_output=True)
     if ok.returncode != 0:

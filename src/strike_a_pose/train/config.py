@@ -16,6 +16,7 @@ from strike_a_pose.runlog import RUN_NAME_RE
 LR_SCHEDULES = ("constant", "cosine")
 POSE_INPUTS = ("mu", "z")  # spec 022 FR-001: what the pose head reads in training
 WEIGHT_SELECTIONS = ("best_val", "final")  # spec 008: which weights a run scores
+TRAIN_IMAGES = ("memory", "disk")  # spec 031: where the train images wait between batches
 # Config keys added after runs existed, with the value a run directory whose config lacks
 # the key was started under. Read on --resume only (new runs get the dataclass default),
 # so run directories created before a key was added keep resuming.
@@ -42,6 +43,7 @@ LEGACY_VALUES: dict[str, Any] = {
     "pose_head_hidden": list(POSE_HEAD_HIDDEN),
     "train_pose_fraction": 1.0,
     "score_train_pose": False,
+    "train_images": "memory",  # spec 031: runs before it held them in memory
 }
 MAX_SHIFT_PX = 32  # spec 011: "small" pixel shifts
 DIVERGENCE_RATIO = 10.0  # spec 012 default; another value needs abort_on_divergence: true
@@ -99,6 +101,9 @@ class TrainConfig:
     pose_head_hidden: tuple[int, ...] = POSE_HEAD_HIDDEN
     train_pose_fraction: float = 1.0
     score_train_pose: bool = False
+    # spec 031 train images: "memory" (the pre-031 trainer, bit for bit) or "disk" (a packed
+    # file in the run directory, read per batch)
+    train_images: str = "memory"
 
     def to_dict(self) -> dict[str, Any]:
         d = asdict(self)
@@ -122,6 +127,7 @@ _STRS = (
     "figure_split",
     "select_weights",
     "pose_input",
+    "train_images",
 )
 _POS_INTS = ("latent_dim", "epochs", "batch_size", "figure_samples")
 
@@ -274,6 +280,13 @@ def _check(cfg: TrainConfig) -> None:
         raise ConfigError("pose_head_hidden: needs pose_weight > 0")
     if cfg.score_train_pose and cfg.pose_weight == 0:
         raise ConfigError("score_train_pose: needs pose_weight > 0")
+    if cfg.train_images not in TRAIN_IMAGES:
+        raise ConfigError(f"train_images: one of {list(TRAIN_IMAGES)}, got {cfg.train_images!r}")
+    if cfg.train_images == "disk" and cfg.context_pca_k is not None:
+        raise ConfigError(
+            "train_images: 'disk' needs context_pca_k: null (the PCA column holds every train "
+            "image in memory)"
+        )
 
 
 def _read_yaml(path: str | Path) -> Any:

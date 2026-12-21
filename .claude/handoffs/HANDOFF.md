@@ -4,7 +4,7 @@
 2026-12-21, 030-long-run-v4 (from 029-more-poses), 029 results commit "029: results" 61946c8, 030 results commit "030: results"
 
 ## Open
-- [ ] Next slice after 030: table row fired "HORIZON_HELPS + GAP_WIDENS": more poses again after a loader change (images read per batch from disk, P24's record reproduced exactly; then a v5 superset of 25,600 train poses at the long horizon); waiting on operator choice (since 2026-12-21, `docs/results/030-long-run-v4/README.md`)
+- [ ] Slice 031 disk loader: operator chose the fired row "loader, then more poses" (2026-12-21); design in `specs/031-disk-loader/`; the v5 superset slice follows only after the loader reproduces P24 exactly
 - [ ] D1 compute fix: 60-epoch run cannot finish in cloud container (since 2026-12-10, `docs/reference/next-directions.md`)
 - [ ] Ingest `introspect-2026-12-20.md` into DomI corpus (since 2026-12-20)
 

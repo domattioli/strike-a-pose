@@ -234,6 +234,12 @@ peak RSS 6.2 to 6.7 GB. Likely row: 1 or 2.
 5. Accepted: V1's recipe is not a candidate. The operator is told that this ranks reading above inventing.
 6. Accepted: cap six; at the cap the probe and the round trip are dropped, and S, P and Q stand without them.
 
+7. **Task cap raised from six to eleven** (2026-12-22, 14:06 UTC, after epoch 2 of 15 and before any K48b2
+   result). The machine runs this training about 2.2 times slower than 033's (epochs 2,775 and 2,867 s
+   against 1,249 s; load 743 to 939 s), so one 2 h task holds two epochs. The cap protects
+   against a run that never ends, not against a slow one. No rule, cut point or config changes. The
+   probe and the round trip stay last and are dropped if the new cap is reached.
+
 ## Functional requirements
 
 - FR-001 Seven configs (plan.md "Configs").

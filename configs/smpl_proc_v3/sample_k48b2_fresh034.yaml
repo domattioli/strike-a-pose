@@ -1,0 +1,14 @@
+# spec 034 rule S: fresh prior samples of K48b2: 4 runs of n 1024 at sampling seeds 1 to 4, everything else as
+# sample_k48v5.yaml. Seed 0 is excluded on purpose: its count (341) is what led to this slice.
+# Run: strike-a-pose-eval sample --config configs/smpl_proc_v3/sample_k48b2_fresh034.yaml --checkpoint <run>/best.pt --seed 1
+run_name: sample-k48b2-fresh034
+run_root: runs                         # git-ignored
+seed: 1                                # sampling seed; the queue passes --seed 1, 2, 3, 4 (never 0)
+dataset_dir: data/generated/smpl_proc_v3
+split_file: splits/smpl_proc_v3.json
+checkpoint: runs/ae-l128-vae-beta0.2-pose-l0.03-k48b2-smpl_proc_v5-YYYYmmddTHHMMSSZ/best.pt   # placeholder: --checkpoint
+n_samples: 1024
+n_recon: 1024
+batch_size: 256
+iou_threshold: 0.075                   # 003 default (half the render ambient floor)
+figure_samples: 32

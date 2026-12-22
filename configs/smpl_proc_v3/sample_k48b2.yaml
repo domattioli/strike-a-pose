@@ -1,0 +1,14 @@
+# spec 034: seed-0 prior samples of K48b2 with the settings of V1 and K48v5 (n 1024, the same z), on smpl_proc_v3's
+# yardstick (area band [2642, 4662] px). Input of the round trip; rule S uses the fresh draws, not this one.
+# Run: strike-a-pose-eval sample --config configs/smpl_proc_v3/sample_k48b2.yaml --checkpoint <K48b2 run>/best.pt
+run_name: sample-k48b2-on-v3
+run_root: runs                         # git-ignored
+seed: 0
+dataset_dir: data/generated/smpl_proc_v3
+split_file: splits/smpl_proc_v3.json
+checkpoint: runs/ae-l128-vae-beta0.2-pose-l0.03-k48b2-smpl_proc_v5-YYYYmmddTHHMMSSZ/best.pt   # placeholder: --checkpoint
+n_samples: 1024
+n_recon: 1024
+batch_size: 256
+iou_threshold: 0.075                   # 003 default (half the render ambient floor)
+figure_samples: 32

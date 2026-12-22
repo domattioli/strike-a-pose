@@ -25,7 +25,7 @@ English. No model identifier in any file.
 
 ## Block B: configs, tests, queue (implementer, test-first; FR-001 to FR-004)
 
-- [ ] T010 `tests/test_beta034_files.py`, modelled on `tests/test_kept033_files.py` (`ROOT`, autouse `_cwd`,
+- [x] T010 `tests/test_beta034_files.py`, modelled on `tests/test_kept033_files.py` (`ROOT`, autouse `_cwd`,
   `_key_lines`, `_body`, `_git_ok`, `_queue_value`). Names exact:
   - `test_k48b2_config`: equals `dataclasses.replace(K48v5, run_name=..., beta=0.2)`; all lines from
     `run_name:` on, except the `run_name` and `beta` lines, byte-identical to K48v5's file.
@@ -60,9 +60,9 @@ English. No model identifier in any file.
     `pyproject.toml`.
 
   Run it: `test_rule_numbers` and `test_no_code_change_034` may pass at once; the rest red.
-- [ ] T011 The seven configs per plan.md "Configs" (exact text).
-- [ ] T012 The queue per plan.md "Queue" (exact text). Do not run it.
-- [ ] T013 Green: the three commands above. Hand back: red count, final count, any deviation from
+- [x] T011 The seven configs per plan.md "Configs" (exact text).
+- [x] T012 The queue per plan.md "Queue" (exact text). Do not run it.
+- [x] T013 Green: the three commands above. Hand back: red count, final count, any deviation from
   plan.md and why. The orchestrator commits (`034: block B (beta 0.2 configs, queue, tests)`).
 
 ## Block C: campaign and write-up (lead's run agent, one owner)

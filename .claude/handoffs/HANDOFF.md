@@ -37,7 +37,7 @@
 - [x] Slice 022 head on z: HURTS (closed 2026-12-02)
 
 ## Standing decisions
-- Never work on main; PRs only on request; never merge: operator rule.
+- Never work on `main` and never merge into it: `main` stays the operator's. Elsewhere the agent may merge its own pull requests once their checks pass; pull requests still only on request (operator, 2026-12-22, with `Stage: prototype` in `AGENTS.md`).
 - Never commit SMPL file, `assets/`, `data/`, `runs/`: licence.
 - Lead judges, Opus designs, Sonnet implements, Haiku scouts; lead spawns every tier: subagents cannot spawn.
 - Caveman ultra for all agent chat; persisted files normal English: operator rule 2026-12-10.

@@ -4,7 +4,7 @@
 2026-12-22, 033-kept-model-v5 (stacked on 032-poses-v5); 033 finished, 032 results 210e9af, 031 results dd3dadd
 
 ## Open
-- [ ] Next slice after 033: row 2 fired (the pose gain is paid for on the generative side). Proposal A: beta 0.2 on v5 at 48,000 steps. Proposal B: two models, one for generation and one for pose. Waiting on the operator (since 2026-12-22)
+- [ ] Slice 034 beta up on v5: operator chose proposal A of the 033 row (2026-12-22): K48v5's recipe with beta 0.2 on `smpl_proc_v5` at 48,000 steps, seed 0; design in `specs/034-beta-up-v5/`
 - [ ] Long-horizon seed spread: unmeasured for arm D and for prior validity. The closest recipe (plain AE, pose head 0.03, v3, 48,000 steps) has two seed pairs, 0.35 and 0.31 mm apart on test head, which suggests a small head spread and proves none. 032 V cleared its bar by 0.16 mm and 033 S by 3 samples, each on one seed (since 2026-12-21)
 - [ ] `Conv_AE-Human_Pose`: PR #3 and issues #4, #5 closed 2026-12-22 with a link to `docs/predecessor/README.md`; the archive switch in the repository settings is still the operator's to flip (the cloud session may not change settings)
 - [ ] 60-epoch seed spread unmeasured; 024 covers 10 epochs only (since 2026-12-20)

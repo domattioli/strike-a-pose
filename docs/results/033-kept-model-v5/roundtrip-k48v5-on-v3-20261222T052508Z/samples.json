@@ -1,0 +1,181 @@
+{
+  "checkpoint": {
+    "path": "runs/ae-l128-vae-beta0.1-pose-l0.03-k48v5-smpl_proc_v5-20261221T220833Z/best.pt",
+    "sha256": "a69f2f08b9c8ad18cc4f9c6499b697d1e17c46f30801d948166a40a662e46b95"
+  },
+  "criteria": {
+    "area_bounds_px": [
+      2642.0,
+      4662.0
+    ],
+    "area_percentiles": [
+      1.0,
+      99.0
+    ],
+    "iou_threshold": 0.075,
+    "largest_fraction": 0.95,
+    "train_images": 51200
+  },
+  "dataset": {
+    "manifest_sha256": "07abf0f1c8cd450d16439afbf3c37026c76a29033d31191f6971989697197c5a",
+    "name": "smpl_proc_v3",
+    "split_file_sha256": "1b3cae2652881d4d0cc89c9774058569e2f316b7674b4f8b6b35d20662344a80"
+  },
+  "metrics_version": 1,
+  "reference_checkpoint": null,
+  "round_trip_criteria": {
+    "calibration": {
+      "method": "lower",
+      "n": 1024,
+      "percentile": 5.0,
+      "set": "real_test",
+      "split": "test",
+      "tau": 0.464069
+    },
+    "control": {
+      "enabled": true,
+      "stream": 16,
+      "train_poses": 6400
+    },
+    "probe": {
+      "checkpoint_sha256": "a69f2f08b9c8ad18cc4f9c6499b697d1e17c46f30801d948166a40a662e46b95",
+      "metrics_sha256": "e68e3368b5d8562b1bad8352fe96a89f0aeaa45856922a14748c59ae54842b51",
+      "refit": {
+        "accuracy": 0.999531,
+        "angle_deg": 19.4949,
+        "matches": true,
+        "recorded_accuracy": 0.999531,
+        "recorded_angle_deg": 19.4949,
+        "split": "val"
+      },
+      "run": "runs/probe-k48v5-on-v3-20261222T044502Z",
+      "weight_decay": {
+        "smpl_pose": 0.001,
+        "yaw": 0.0001
+      }
+    },
+    "render": "SMPLModel.forward(predicted 72-d pose, zero betas); ring camera of the predicted yaw class",
+    "silhouette_threshold": 0.075,
+    "smpl_model": {
+      "manifest_sha256": "f09c8ecefcf130ace1de859001fa555d3e0ac0e73cd74bd85661836d7385c209",
+      "matches_manifest": true,
+      "path": "assets/smpl/SMPL_NEUTRAL.npz",
+      "sha256": "f09c8ecefcf130ace1de859001fa555d3e0ac0e73cd74bd85661836d7385c209"
+    }
+  },
+  "round_trip_version": 1,
+  "sets": {
+    "real_test": {
+      "fail_area": 16,
+      "fail_components": 0,
+      "fail_empty": 0,
+      "foreground_px_mean": 3755.38,
+      "n": 1024,
+      "nn_mse_mean": null,
+      "nn_mse_median": null,
+      "round_trip": {
+        "control_iou_median": 0.392792,
+        "control_plausible_fraction": 0.291016,
+        "empty_silhouette": 0,
+        "iou_mean": 0.671772,
+        "iou_quantiles": {
+          "p25": 0.578429,
+          "p5": 0.464195,
+          "p50": 0.671079,
+          "p75": 0.769823,
+          "p95": 0.877064
+        },
+        "n": 1024,
+        "plausible_and_valid_fraction": 0.935547,
+        "plausible_fraction": 0.950195,
+        "yaw_counts": [
+          128,
+          128,
+          128,
+          128,
+          128,
+          128,
+          128,
+          128
+        ]
+      },
+      "valid_fraction": 0.984375
+    },
+    "vae_prior": {
+      "fail_area": 216,
+      "fail_components": 467,
+      "fail_empty": 0,
+      "foreground_px_mean": 4157.57,
+      "n": 1024,
+      "nn_mse_mean": 0.00958621,
+      "nn_mse_median": 0.00947236,
+      "round_trip": {
+        "control_iou_median": 0.362023,
+        "control_plausible_fraction": 0.0947266,
+        "empty_silhouette": 0,
+        "iou_mean": 0.391242,
+        "iou_quantiles": {
+          "p25": 0.335776,
+          "p5": 0.256706,
+          "p50": 0.390776,
+          "p75": 0.447155,
+          "p95": 0.529966
+        },
+        "n": 1024,
+        "plausible_and_valid_fraction": 0.0898438,
+        "plausible_fraction": 0.186523,
+        "yaw_counts": [
+          80,
+          526,
+          31,
+          69,
+          21,
+          100,
+          47,
+          150
+        ]
+      },
+      "valid_fraction": 0.333008
+    },
+    "vae_recon_val": {
+      "fail_area": 119,
+      "fail_components": 0,
+      "fail_empty": 0,
+      "foreground_px_mean": 4098.0,
+      "n": 1024,
+      "nn_mse_mean": 0.00797469,
+      "nn_mse_median": 0.00795215,
+      "round_trip": {
+        "control_iou_median": 0.387184,
+        "control_plausible_fraction": 0.261719,
+        "empty_silhouette": 0,
+        "iou_mean": 0.600249,
+        "iou_quantiles": {
+          "p25": 0.512179,
+          "p5": 0.382522,
+          "p50": 0.594169,
+          "p75": 0.689957,
+          "p95": 0.826318
+        },
+        "n": 1024,
+        "plausible_and_valid_fraction": 0.74707,
+        "plausible_fraction": 0.847656,
+        "yaw_counts": [
+          127,
+          128,
+          127,
+          128,
+          128,
+          129,
+          127,
+          130
+        ]
+      },
+      "valid_fraction": 0.883789
+    }
+  },
+  "source_sample_run": {
+    "path": "runs/sample-k48v5-on-v3-20261222T044056Z",
+    "samples_sha256": "3d50e70536d4d73a052d869559d21408608aaec58f07aa0c95c9375afdf51e69"
+  }
+}

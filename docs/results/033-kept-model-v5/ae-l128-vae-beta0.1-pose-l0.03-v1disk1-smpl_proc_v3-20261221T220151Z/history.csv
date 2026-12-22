@@ -1,0 +1,2 @@
+epoch,train_loss,val_loss,lr,epoch_s,train_recon,train_kl,train_pose,train_grad
+1,0.032752814,0.0051612305,0.000999316,319.2,0.013501182,237.78282,0.62559537,

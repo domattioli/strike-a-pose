@@ -1,11 +1,12 @@
 # HANDOFF: strike-a-pose
 
 ## As of
-2026-12-21, 033-kept-model-v5 (from 032-poses-v5); 032 results 210e9af, 031 results dd3dadd, 030 results 2a4f9c4
+2026-12-22, 033-kept-model-v5 (stacked on 032-poses-v5); 033 finished, 032 results 210e9af, 031 results dd3dadd
 
 ## Open
-- [ ] Slice 033 kept model on v5: operator chose proposal A of the 032 row (2026-12-21): the kept VAE recipe (021 V1: 128-d, beta 0.1, head lambda 0.03) on `smpl_proc_v5` (25,600 train poses) at 48,000 steps, seed 0, disk loader; design in `specs/033-kept-model-v5/`
-- [ ] Long-horizon seed spread (24,000 / 48,000 steps) unmeasured; 032 V cleared its bar by only 0.16 mm on one seed (since 2026-12-21)
+- [ ] Next slice after 033: row 2 fired (the pose gain is paid for on the generative side). Proposal A: beta 0.2 on v5 at 48,000 steps. Proposal B: two models, one for generation and one for pose. Waiting on the operator (since 2026-12-22)
+- [ ] Long-horizon seed spread: unmeasured for arm D and for prior validity. The closest recipe (plain AE, pose head 0.03, v3, 48,000 steps) has two seed pairs, 0.35 and 0.31 mm apart on test head, which suggests a small head spread and proves none. 032 V cleared its bar by 0.16 mm and 033 S by 3 samples, each on one seed (since 2026-12-21)
+- [ ] `Conv_AE-Human_Pose`: PR #3 and issues #4, #5 closed 2026-12-22 with a link to `docs/predecessor/README.md`; the archive switch in the repository settings is still the operator's to flip (the cloud session may not change settings)
 - [ ] 60-epoch seed spread unmeasured; 024 covers 10 epochs only (since 2026-12-20)
 - [ ] D1 compute fix: 60-epoch run cannot finish in cloud container (since 2026-12-10, `docs/reference/next-directions.md`)
 - [ ] Ingest `introspect-2026-12-20.md` into DomI corpus (since 2026-12-20)
@@ -19,6 +20,7 @@
 - [ ] Any 60-epoch experiment: blocked by container reboot on idle, 2 h task cap. Evidence from 030: four chained 2 h tasks finished a 48,000-step run (6.05 h) with three resumes and no MEMORY_STOP, so a 60-epoch run on v3-sized data (about 7 h) is feasible as a queue of four to five tasks
 
 ## Closed
+- [x] Slice 033 kept model on v5: K48v5 test head 51.89 mm vs V1 64.80 mm (V GAIN_CARRIES, dV -12.91 mm); prior valid 341 vs 426 of 1,024 (S VALID_DOWN MARGINAL, 3 counts past the bar, one seed); test MSE ratio 0.87 (Q RAIL_HELD); H0 REPRODUCED before and after a container restart, B0 EXACT; 5 of 6 tasks (closed 2026-12-22)
 - [x] Slice 032 v5 superset: P48v5 (25,600 poses, 48,000 steps) test 48.79 mm vs P48 53.15 mm (V POSES_HELP, dV -4.36 mm, 0.16 mm past the bar, one seed); gap 14.64 to 6.42 mm (G GAP_NARROWS, dg -8.22 mm); R0, X0 REPRODUCED exact, C0 COMMON; 4 of 6 tasks (closed 2026-12-21)
 - [x] Slice 031 disk loader: opt-in `train_images: disk` reproduces P24 exactly (E LOADER_EXACT, metrics byte-equal, weights equal); SPEED_OK (592 s vs 722 s per epoch); MEM5_FITS (peak 6,217 MB, projected v5 6,627 MB); training-code guard base now 5020624 (closed 2026-12-21)
 - [x] Slice 030 long run on more poses: P48 (48,000 steps) test 53.15 mm vs P24 58.18 mm (H HORIZON_HELPS, dH -5.03 mm); gap 9.18 to 14.64 mm (G GAP_WIDENS, dg +5.45 mm); C0 COMMON, R0 and X0 REPRODUCED exact (closed 2026-12-21)
@@ -48,7 +50,7 @@
 - No model identifier in pushed files beyond commit trailer.
 
 ## Handoff index
-Latest results: see `../../docs/results/032-poses-v5/README.md`
+Latest results: see `../../docs/results/033-kept-model-v5/README.md`
 Older: see `../../docs/HANDOFF-2026-12-10.md`: deep reference, rules, traps, runbook pointers
 
 - 2026-12-21 [`2026-12-21-poses-v5-mid-run.md`](2026-12-21-poses-v5-mid-run.md): 030 + 031 done, 032 mid-run (superseded: 032 finished, all next steps done but the operator's choice)

@@ -2,7 +2,7 @@
 
 <p align="center"><strong>One small neural network that turns a picture of a human body into 128 numbers, reads the 3D pose from them, and redraws the body.</strong></p>
 
-<p align="center"><img src="docs/assets/hero.png" width="860" alt="Labelled grid. Rows: input, redrawn body, joints read from the code, invented bodies. Columns: five bodies."></p>
+<p align="center"><img src="docs/assets/hero.png" width="860" alt="Labelled grid. Rows: input, redrawn body, joints read from the code, bodies invented from plain and from learned random numbers. Columns: four bodies."></p>
 
 <p align="center">
   <a href="https://github.com/domattioli/strike-a-pose/actions/workflows/ci.yml"><img src="https://github.com/domattioli/strike-a-pose/actions/workflows/ci.yml/badge.svg" alt="CI"></a>

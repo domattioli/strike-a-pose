@@ -67,17 +67,17 @@ English. No model identifier in any file.
 
 ## Block C: campaign and write-up (lead's run agent, one owner)
 
-- [ ] C001 Preflight: branch clean at the block-B commit; training-code guard exit 0; memory, disk, lock
+- [x] C001 Preflight: branch clean at the block-B commit; training-code guard exit 0; memory, disk, lock
   and process checks of plan.md "Run"; container state per `docs/reference/cloud-runbook.md` step 1. Confirm
   that V1-short's and K48v5's `best.pt` exist in `runs/`.
-- [ ] C002 Run the queue per plan.md "Run": tracked 2 h tasks, relaunched at once, at most six. After
+- [x] C002 Run the queue per plan.md "Run": tracked 2 h tasks, relaunched at once, at most six. After
   task 1 report the C0 and H0 lines and K48v5's four fresh counts (reading R) to the lead, and go on
   unless told to stop.
-- [ ] C003 Copy the records and `beta034_steps.tsv`, run the results script and the confirmations of
+- [x] C003 Copy the records and `beta034_steps.tsv`, run the results script and the confirmations of
   plan.md "Results"; keep the output.
-- [ ] C004 `docs/results/034-beta-up-v5/README.md` per plan.md, with the **ELI5**. A MARGINAL verdict is
+- [x] C004 `docs/results/034-beta-up-v5/README.md` per plan.md, with the **ELI5**. A MARGINAL verdict is
   described as marginal wherever it is mentioned, the ledger and the roadmap included.
-- [ ] C005 `specs/roadmap.md` (one dated bullet), `docs/reference/results-ledger.md`, the handoff note after
+- [x] C005 `specs/roadmap.md` (one dated bullet), `docs/reference/results-ledger.md`, the handoff note after
   033's, `.claude/handoffs/HANDOFF.md` (close the slice item; the lead or its run agent only).
-- [ ] C006 `git status --short` lists no `assets/`, `runs/` or `data/` path; hand back for the commit
+- [x] C006 `git status --short` lists no `assets/`, `runs/` or `data/` path; hand back for the commit
   (`034: results (S <s>, P <p>, Q <q>)`).

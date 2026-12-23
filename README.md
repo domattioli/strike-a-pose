@@ -23,7 +23,7 @@
 ## Status & Roadmap
 
 The training is finished, after 35 research slices.
-Two of the three goals are met. The third, inventing new bodies, is not.
+Two of the three goals are met as written. The third, inventing new bodies, needs a small second part.
 
 The goal was one code of at most 128 numbers that does all three jobs. The project replaces a
 2023 autoencoder whose result could not be reproduced. Its [history and
@@ -38,7 +38,12 @@ The first two rows are measured on poses the model never saw.
 |---|---|---|---|---|
 | Read the pose | Mean 3D joint error (test) | at most 80 mm | **51.9 mm** | yes |
 | Redraw the image | Mean squared error (test) | at most 0.00164 | **0.00147** | yes |
-| Invent a body | Valid outlines among random draws | at least 56 % | **33.4 %** | no |
+| Invent a body | Valid outlines, plain random codes | at least 56 % | **33.4 %** | no |
+| Invent a body, with a second part | Valid outlines, learned random codes | at least 56 % | **66.4 %** | not the original goal |
+
+A plain random code often lands where no real body sits, a known weakness of this kind of model. The second part
+is a mixture of 50 Gaussians fitted to the codes of the training images. It passed a mark fixed in advance
+([slice 035](docs/results/035-fitted-prior-v5/README.md)). Stray limbs still occur.
 
 What moved the numbers:
 
@@ -94,6 +99,7 @@ nothing. Full datasets need the SMPL body model, which you must
 - **Unusual poses.** Joint angles are random, so ordinary standing poses are rare in the data.
 - **"Valid" is a weak test.** It checks that an outline has a plausible size and is in one piece.
   It does not check that the body looks human.
+- **The second part is an experiment.** The evaluation tool fits it but does not save it as a ready sampler.
 - **One training run.** How much a second run of the final model would differ is not known.
 
 The trained weights are not published, because the licence position of weights trained on SMPL

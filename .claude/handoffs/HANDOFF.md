@@ -1,11 +1,10 @@
 # HANDOFF: strike-a-pose
 
 ## As of
-2026-12-23, 034-beta-up-v5 (stacked on 033-kept-model-v5); 034 finished, 033 results 3d52b79, 032 results 210e9af
+2026-12-23, 036-wrap-up (contains 021 to 035 and `main`); 035 finished; training of this model line is over
 
 ## Open
-- [ ] Next step after 034: row 4 fired, kept model stays K48v5. Proposal A: a fitted prior on K48v5 (no training; needs its checkpoint). Proposal B: seed 1 of K48b2. A read-only review of all options is running; waiting on the operator after it (since 2026-12-23)
-- [ ] The K48v5 and K48b2 checkpoints exist only in the container's `runs/` (since 2026-12-23)
+- [ ] Land 036-wrap-up (slices 021 to 036) on `main`: operator's decision, asked 2026-12-23
 - [ ] Long-horizon seed spread: unmeasured for arm D and for prior validity. The closest recipe (plain AE, pose head 0.03, v3, 48,000 steps) has two seed pairs, 0.35 and 0.31 mm apart on test head, which suggests a small head spread and proves none. 032 V cleared its bar by 0.16 mm and 033 S by 3 samples, each on one seed (since 2026-12-21)
 - [ ] `Conv_AE-Human_Pose`: PR #3 and issues #4, #5 closed 2026-12-22 with a link to `docs/predecessor/README.md`; the archive switch in the repository settings is still the operator's to flip (the cloud session may not change settings)
 - [ ] 60-epoch seed spread unmeasured; 024 covers 10 epochs only (since 2026-12-20)
@@ -13,14 +12,16 @@
 - [ ] Ingest `introspect-2026-12-20.md` into DomI corpus (since 2026-12-20)
 
 ## Pending
-- [ ] PR #1 merge with merge commit: waiting on operator
-- [ ] Stacked PRs for 021 to 025: waiting on operator request, after PR #1
-- [ ] D4 new goal: waiting on operator direction
+- [ ] Optional sequel, not planned: latent diffusion on K48v5's 128 numbers, or saving the 035 mixture as a usable sampler
 
 ## Blocked
 - [ ] Any 60-epoch experiment: blocked by container reboot on idle, 2 h task cap. Evidence from 030: four chained 2 h tasks finished a 48,000-step run (6.05 h) with three resumes and no MEMORY_STOP, so a 60-epoch run on v3-sized data (about 7 h) is feasible as a queue of four to five tasks
 
 ## Closed
+- [x] Slice 035 fitted prior on K48v5: 680 of 1,024 valid vs 341 from N(0, I), pass mark 606 (F PASS), copy count 26; 874 vs 405 at threshold 0.15. No training (closed 2026-12-23)
+- [x] Checkpoints K48v5, K48b2, P48v5 stored in the private `smpl-assets` repository, branch `strike-a-pose-models`, with SHA-256 (closed 2026-12-23)
+- [x] PR #1 (slices 001 to 020) merged into `main` as d24e825, with the operator's one-time approval (closed 2026-12-23)
+- [x] D4 purpose: the operator calls it a portfolio piece, finished research that will not be published as a paper (closed 2026-12-23)
 - [x] Slice 034 beta 0.2 on v5: K48b2 valid 41.33 % vs K48v5 33.45 % of 4,096 fresh samples (S UNCLEAR, +7.89 points, bar +9.0); test head 50.82 mm (P POSE_HELD); test MSE 1.095 of K48v5's (Q SHARP_PAID); H0 REPRODUCED on both machines; 9 of 11 tasks (closed 2026-12-23)
 - [x] Slice 033 kept model on v5: K48v5 test head 51.89 mm vs V1 64.80 mm (V GAIN_CARRIES, dV -12.91 mm); prior valid 341 vs 426 of 1,024 (S VALID_DOWN MARGINAL, 3 counts past the bar, one seed); test MSE ratio 0.87 (Q RAIL_HELD); H0 REPRODUCED before and after a container restart, B0 EXACT; 5 of 6 tasks (closed 2026-12-22)
 - [x] Slice 032 v5 superset: P48v5 (25,600 poses, 48,000 steps) test 48.79 mm vs P48 53.15 mm (V POSES_HELP, dV -4.36 mm, 0.16 mm past the bar, one seed); gap 14.64 to 6.42 mm (G GAP_NARROWS, dg -8.22 mm); R0, X0 REPRODUCED exact, C0 COMMON; 4 of 6 tasks (closed 2026-12-21)
@@ -52,7 +53,7 @@
 - No model identifier in pushed files beyond commit trailer.
 
 ## Handoff index
-Latest results: see `../../docs/results/034-beta-up-v5/README.md`
+Latest results: see `../../docs/results/035-fitted-prior-v5/README.md`
 Older: see `../../docs/HANDOFF-2026-12-10.md`: deep reference, rules, traps, runbook pointers
 
 - 2026-12-21 [`2026-12-21-poses-v5-mid-run.md`](2026-12-21-poses-v5-mid-run.md): 030 + 031 done, 032 mid-run (superseded: 032 finished, all next steps done but the operator's choice)

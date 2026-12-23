@@ -72,3 +72,6 @@ another machine.
    the unchanged `sample` command and their recorded configs. If their counts equal the committed
    ones, they serve as the expected records for one last run. If any count differs, nothing counts.
 3. The judged number, its bars and its meaning do not change.
+4. The 4-thread rerun was lost when the container was replaced, before it reported anything. `smpl_proc_v3`
+   is generated again from its config, its content hash checked against the committed split, and the
+   checkpoints restored from the private copies with matching SHA-256. The rerun then starts afresh.

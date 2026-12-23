@@ -1,0 +1,27 @@
+batch_size: 256
+checkpoints:
+- {checkpoint: runs/ae-l128-vae-beta0.1-pose-l0.03-k48v5-smpl_proc_v5-20261221T220833Z/best.pt,
+  expected_sample_run: runs/sample-k48v5-t015-on-v3-20261223T221554Z, name: K48v5}
+- {checkpoint: runs/ae-l128-vae-beta0.2-pose-l0.03-k48b2-smpl_proc_v5-20261222T113047Z/best.pt,
+  expected_sample_run: runs/sample-k48b2-t015-on-v3-20261223T221755Z, name: K48b2}
+copy_factor: 2.0
+copy_quantile: 0.05
+dataset_dir: data/generated/smpl_proc_v3
+em_max_iter: 100
+em_seed: 0
+em_tol: 0.001
+figure_rows: 4
+gmm_components: [10, 50]
+heldout_split: val
+iou_threshold: 0.15
+mem_limit_mb: 8000.0
+min_available_mb: 7000.0
+n_recon: 1024
+n_samples: 1024
+reg_covar: 0.0001
+run_name: fitted-prior-035-t015-on-v3
+run_root: runs
+sampling_seed: 0
+split_file: splits/smpl_proc_v3.json
+temperatures: [0.85, 0.7]
+threads: 4

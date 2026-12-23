@@ -1,0 +1,48 @@
+{
+  "argv": [
+    "strike-a-pose-eval",
+    "fitted-prior",
+    "--config",
+    "runs/t015/fitted_prior_035_t015.yaml",
+    "--threads",
+    "4"
+  ],
+  "checkpoints": {
+    "K48b2": {
+      "path": "runs/ae-l128-vae-beta0.2-pose-l0.03-k48b2-smpl_proc_v5-20261222T113047Z/best.pt",
+      "sha256": "b573ebee91f03dc1aef1f34b6a0362cf45a6088f456690f3149f0295d7d1857d"
+    },
+    "K48v5": {
+      "path": "runs/ae-l128-vae-beta0.1-pose-l0.03-k48v5-smpl_proc_v5-20261221T220833Z/best.pt",
+      "sha256": "a69f2f08b9c8ad18cc4f9c6499b697d1e17c46f30801d948166a40a662e46b95"
+    }
+  },
+  "cwd": "/home/user/strike-a-pose",
+  "dataset": {
+    "checksums_sha256": "df56a6425851fae85ce593d54fd053521dcf746d884fcd30037d6eabd8e2d59e",
+    "dir": "data/generated/smpl_proc_v3",
+    "manifest_sha256": "7639ca08c7da7f783133d6742e0037c5031c5b2101e65a62fbc6b3038a74976a",
+    "name": "smpl_proc_v3",
+    "split_file_sha256": "1b3cae2652881d4d0cc89c9774058569e2f316b7674b4f8b6b35d20662344a80"
+  },
+  "env": {
+    "cpu_count": 4,
+    "cpu_model": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "numpy": "2.5.4",
+    "pillow": "13.0.0",
+    "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+    "python": "3.13.18 (main, Nov 20 2026, 18:21:35) [Clang 23.1.3 ]",
+    "torch": "2.14.1+cu130",
+    "torch_threads": 4
+  },
+  "finished_utc": "2026-12-23T22:51:57.908643+00:00",
+  "git": {
+    "commit": "d8f038f3abc58a31a1cc1b94f5b6aafb2172f75b",
+    "dirty": false
+  },
+  "peak_rss_mb": 5362.7,
+  "started_utc": "2026-12-23T22:20:13.460854+00:00",
+  "status": "complete",
+  "threads": 4,
+  "wall_s": 1908.0
+}

@@ -91,7 +91,8 @@ Nothing is specified. Candidates the roadmap already points at:
   campaigns. Roadmap open question #15 still says the winners' dataset is "pending (default
   v2a)" — re-read `specs/roadmap.md` #15 and `docs/results/smpl-campaign-015/README.md` before
   proposing anything; the lead did not re-verify this in the closing session.
-- **Real photos.** Using the pose reader on real silhouettes (segmentation masks from photos).
+- **Real photos.** Using the pose reader on real photos. The model was trained on
+  shaded grey renders, never on flat masks, so masks would be a second change of input.
   Needs a data source, a licence check and a domain-gap baseline; big enough to deserve a
   roadmap discussion with the operator first.
 - **Revisit capacity with the pose head** (red-team suggestion): 64-d VAE + head. The β agent

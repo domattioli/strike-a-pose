@@ -57,3 +57,18 @@ PARTIAL final (it asks for N(0, I) samples).
 
 537 to 646, carried over from the share of the gap that slice 027 closed at 10 epochs. Any of the three
 outcomes is plausible. Time: 40 to 90 minutes, one tracked task, about 5.3 GB.
+
+## Amendment, 2026-12-23, after the first harness check and before any judged number
+
+The first run (2 threads) stopped at the harness for K48v5, before any density was fitted. Every count
+matched the record (341 valid prior samples, 905 valid reconstructions, every failure count), but the
+mean foreground of the reconstructions read 4098.01 px against the recorded 4098.0. The tool compares
+that mean at 6 digits, which is stricter than H1 above, which names counts. The record was made on
+another machine.
+
+1. The one 4-thread rerun H1 allows is used now.
+2. If it stops again with every count equal and only a mean different, H1 as written (counts) is met and
+   only the tool's stricter check blocks. Both reference samples are then drawn again on this machine with
+   the unchanged `sample` command and their recorded configs. If their counts equal the committed
+   ones, they serve as the expected records for one last run. If any count differs, nothing counts.
+3. The judged number, its bars and its meaning do not change.

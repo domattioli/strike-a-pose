@@ -14,6 +14,4 @@ ex.x.forEach((x, i) => {
 const m = Float32Array.from(ex.mu[0]); let t = performance.now(); for (let i = 0; i < 20; i++) net.decode(m);
 const d = (performance.now() - t) / 20; t = performance.now(); for (let i = 0; i < 20; i++) net.encode(Float32Array.from(ex.x[0]));
 console.log('decode ms', d.toFixed(1), 'encode ms', ((performance.now() - t) / 20).toFixed(1));
-let a = 0, c = 0; for (let i = 0; i < 100; i++) { a += net.valid(net.decode(net.plain())); c += net.valid(net.decode(net.learned())); }
-console.log('valid of 100: plain', a, 'learned', c);
 process.exit(bad);

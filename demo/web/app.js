@@ -54,7 +54,7 @@ const drawPose = () => {
   const { h, w } = net.info, [px, py] = o.map([-f.x / f.s, f.y / f.s]); go.imageSmoothingQuality = 'high'; go.drawImage(picture(img), px, py, w / f.s * o.k, h / f.s * o.k);
   bones(go, read.map(o.map), LIME, co.width * .006); bars(z);
   const miss = read.reduce((s, r, i) => s + Math.hypot(r[0] - body[i][0], r[1] - body[i][1]), 0) / 21 * 170; worst = Math.max(worst, miss);
-  $('say').textContent = `Drag the coral dots. Average miss: ${miss.toFixed(1)} cm on a 170 cm person. Can you fool it? Your worst so far: ${worst.toFixed(1)} cm.`; };
+  $('say').textContent = `Drag the dots. Can you fool it? Off by ${miss.toFixed(1)} cm, worst ${worst.toFixed(1)} cm.`; };
 const spin = (ids, c, a) => { const co = Math.cos(a), si = Math.sin(a); for (const i of ids) { const x = body[i][0] - c[0], y = body[i][1] - c[1]; body[i] = [c[0] + x * co - y * si, c[1] + x * si + y * co]; } };
 const ang = (a, b) => Math.atan2(b[1] - a[1], b[0] - a[0]);
 let lens = null; // set while the visitor's own rebuilt body is moved
@@ -108,24 +108,24 @@ const movable = () => { const pts = shot.read.map(([x, y]) => [(x - shot.f.x) / 
 const seen = () => (shot.now) || { z: shot.z, img: shot.img, read: shot.read, f: shot.f };
 const wasMoved = () => { $('over').setAttribute('aria-pressed', 'false'); $('check').setAttribute('aria-pressed', 'false'); $('back').disabled = false; };
 const movePhotoBody = (h, to) => { const m = shot.me ||= movable(); as(m, () => { pull(h, to); const { x, f } = outline(body), z = net.encode(x); // outline() frames in body units, y up
-    shot.now = { z, img: net.decode(z), read: readJoints(z), f: { s: f.s / m.L, x: f.x - f.s * m.px / m.L, y: f.y - f.s * m.py / m.L } }; }); wasMoved(); $('say').textContent = 'You are moving the rebuilt body. The photo on the left stays put, so this is no copy: every frame is redrawn from 128 new numbers.'; drawPhoto(); };
-const editNumbers = (i, v) => { const o = seen(), z = Float32Array.from(o.z); z[i] = v; shot.now = { z, img: net.decode(z), read: readJoints(z), f: o.f }; shot.me = null; wasMoved(); $('say').textContent = 'You changed the numbers by hand. The body changes with them, because it is drawn from nothing else.'; drawPhoto(); };
+    shot.now = { z, img: net.decode(z), read: readJoints(z), f: { s: f.s / m.L, x: f.x - f.s * m.px / m.L, y: f.y - f.s * m.py / m.L } }; }); wasMoved(); $('say').textContent = 'Not a copy: redrawn from new numbers.'; drawPhoto(); };
+const editNumbers = (i, v) => { const o = seen(), z = Float32Array.from(o.z); z[i] = v; shot.now = { z, img: net.decode(z), read: readJoints(z), f: o.f }; shot.me = null; wasMoved(); $('say').textContent = 'New numbers, new body.'; drawPhoto(); };
 const usePhoto = async file => { const say = t => { $('say').textContent = t; }; $('over').disabled = $('check').disabled = true;
   try { const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }), k = Math.min(1, 640 / Math.max(bmp.width, bmp.height)), W = Math.round(bmp.width * k), H = Math.round(bmp.height * k), pic = document.createElement('canvas'); pic.width = W; pic.height = H; pic.getContext('2d').drawImage(bmp, 0, 0, W, H);
-    shot = { W, H, pic }; $('back').disabled = true; $('over').setAttribute('aria-pressed', 'true'); step(1); drawPhoto(1); say(reader ? 'Finding the person…' : 'Loading the cut-out tool, about 15 MB the first time…'); await wait(60);
+    shot = { W, H, pic }; $('back').disabled = true; $('over').setAttribute('aria-pressed', 'true'); step(1); drawPhoto(1); say(reader ? 'Finding the person…' : 'Loading, about 15 MB the first time…'); await wait(60);
     const r = (await loadReader()).detect(pic), lm = r.landmarks[0]; if (!lm || !r.segmentationMasks?.[0]) { say('No person found. Try a photo with the whole body in view.'); return; }
     const sm = r.segmentationMasks[0], raw = sm.getAsFloat32Array(), mw = sm.width, mh = sm.height, m = new Uint8Array(W * H); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) m[y * W + x] = raw[Math.floor(y * mh / H) * mw + Math.floor(x * mw / W)] > .5 ? 1 : 0; sm.close?.();
     const big = biggest(m, W, H); if (big.n < 400) { say('The person is too small in this photo. Try a closer one.'); return; }
-    shot.mask = big.m; step(2); drawPhoto(2); say('The person is cut out of the background.'); await wait(1100);
+    shot.mask = big.m; step(2); drawPhoto(2); say('Cut out.'); await wait(1100);
     let x0 = W, y0 = H, x1 = 0, y1 = 0; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (big.m[y * W + x]) { x0 = Math.min(x0, x); x1 = Math.max(x1, x + 1); y0 = Math.min(y0, y); y1 = Math.max(y1, y + 1); }
-    shot.f = frameOf(x0, y0, x1, y1); step(3); drawPhoto(3); say('Face, clothes and background are gone. This is all the network gets.'); await wait(1300);
+    shot.f = frameOf(x0, y0, x1, y1); step(3); drawPhoto(3); say('This is all the network gets.'); await wait(1300);
     const { h, w } = net.info, x = new Float32Array(h * w); for (let i = 0; i < h; i++) for (let j = 0; j < w; j++) { let s = 0, n = 0; for (let a = 0; a < 4; a++) for (let b = 0; b < 4; b++) { const u = Math.floor((j + (a + .5) / 4 - shot.f.x) / shot.f.s), v = Math.floor((i + (b + .5) / 4 - shot.f.y) / shot.f.s); n++; if (u >= 0 && v >= 0 && u < W && v < H) s += big.m[v * W + u]; } x[i * w + j] = s * 2 >= n ? 1 : 0; }
-    shot.z = net.encode(x); shot.img = net.decode(shot.z); shot.read = readJoints(shot.z); step(4); drawPhoto(4); say('The outline is now 128 numbers.'); await wait(1100);
+    shot.z = net.encode(x); shot.img = net.decode(shot.z); shot.read = readJoints(shot.z); step(4); drawPhoto(4); say('Now it is 128 numbers.'); await wait(1100);
     shot.google = Array(21).fill(null); for (const [a, b] of Object.entries(G)) shot.google[a] = [lm[b].x * W, lm[b].y * H];
     let s = 0; for (const a of Object.keys(G)) { const q = shot.read[a], g = shot.google[a]; s += Math.hypot((q[0] - shot.f.x) / shot.f.s - g[0], (q[1] - shot.f.y) / shot.f.s - g[1]); }
     const tall = 114 / shot.f.s, off = s / 12 / Math.max(tall, y1 - y0) * 100, feet = Math.min(lm[27].visibility, lm[28].visibility) < .4 || lm[27].y > 1 || lm[28].y > 1;
     shot.off = off; step(5); drawPhoto(5); $('over').disabled = $('check').disabled = false;
-    say((feet ? 'Your feet seem to be out of view, so the legs are a guess. ' : '') + `Your body, rebuilt from 128 numbers. Its joints sit ${off.toFixed(0)} % of the body’s height away from Google’s reader on average. Now drag its coral dots.`); $('out').style.touchAction = $('bars').style.touchAction = 'none';
+    say((feet ? 'Feet out of view, so the legs are a guess. ' : '') + 'Rebuilt. Now drag its dots, or the 128 numbers.'); $('out').style.touchAction = $('bars').style.touchAction = 'none';
   } catch (err) { console.error(err); say('That photo could not be processed here. Try another one, or another browser.'); } };
 $('file').addEventListener('change', e => { if (e.target.files[0] && net) usePhoto(e.target.files[0]); e.target.value = ''; });
 for (const id of ['over', 'check']) $(id).addEventListener('click', () => { $(id).setAttribute('aria-pressed', $(id).getAttribute('aria-pressed') !== 'true'); drawPhoto(); });
@@ -137,36 +137,17 @@ $('out').addEventListener('pointermove', e => { if (grab < 0 || !ready()) return
 const setBar = e => { const c = $('bars'), [x, y] = spot(c, e), tall = c.height > c.width, i = Math.floor(tall ? y / c.height * 128 : x / c.width * 128), mid = (tall ? c.width : c.height) / 2, v = ((tall ? x : y) - mid) / mid / .92 * 3; if (i >= 0 && i < 128) later(() => editNumbers(i, Math.max(-3, Math.min(3, v)))); };
 $('bars').addEventListener('pointerdown', e => { if (ready()) { paint = true; $('bars').setPointerCapture(e.pointerId); setBar(e); } }); $('bars').addEventListener('pointermove', e => { if (paint && ready()) setBar(e); });
 for (const n of ['pointerup', 'pointercancel']) { $('out').addEventListener(n, () => { grab = -1; }); $('bars').addEventListener(n, () => { paint = false; }); }
-$('back').onclick = () => { shot.now = shot.me = null; $('back').disabled = true; $('over').setAttribute('aria-pressed', 'true'); $('say').textContent = 'Back to the pose in your photo.'; drawPhoto(); };
-
-// ---------- 3. blend
-let codes = [], A = 0, B = 1, playing = 0;
-const show = (g, c, z, x, y, w) => g.drawImage(picture(net.decode(z)), x, y, w, w * 4 / 3);
-const drawBlend = () => { const ci = $('in'), co = $('out'), gi = fit(ci), go = fit(co), t = +$('mix').value, z = codes[A].map((v, i) => v * (1 - t) + codes[B][i] * t), w = ci.width / 2;
-  [A, B].forEach((c, i) => { show(gi, ci, codes[c], i * w, (ci.height - w * 4 / 3) / 2, w); gi.fillStyle = '#E6F5F2'; gi.font = `700 ${ci.width * .06}px "Alegreya Sans",sans-serif`; gi.textAlign = 'center'; gi.fillText('AB'[i], (i + .5) * w, ci.height * .97); });
-  const W = co.height * .75; show(go, co, z, (co.width - W) / 2, 0, W); bars(z); $('say').textContent = `${Math.round((1 - t) * 100)} % A and ${Math.round(t * 100)} % B. Every body in between is drawn live from the mixed numbers.`; };
-$('mix').addEventListener('input', () => later(drawBlend));
-$('nextA').onclick = () => { do A = (A + 1) % codes.length; while (A === B); drawBlend(); }; $('nextB').onclick = () => { do B = (B + 1) % codes.length; while (A === B); drawBlend(); };
-const loop = t0 => { const tick = t => { if (!playing || tab !== 'blend') { playing = 0; $('play').setAttribute('aria-pressed', false); return; } $('mix').value = .5 - .5 * Math.cos((t - t0) / 1400); drawBlend(); requestAnimationFrame(tick); }; requestAnimationFrame(tick); };
-$('play').onclick = () => { playing = !playing; $('play').setAttribute('aria-pressed', !!playing); if (playing) loop(performance.now()); };
-
-// ---------- 4. dice
-const tally = { plain: [0, 0], learned: [0, 0] }; let rolls = null;
-const drawDice = () => { [['in', 'plain'], ['out', 'learned']].forEach(([id, k]) => { const c = $(id), g = fit(c), w = Math.min(c.width / 3, c.height * .5 * .75), h = w * 4 / 3, gap = (c.width - 3 * w) / 2;
-  rolls[k].forEach((r, i) => { const x = (i % 3) * w + gap, y = (i / 3 | 0) * h + (c.height - 2 * h) / 2; g.drawImage(picture(r.img), x, y, w, h); g.strokeStyle = r.ok ? LIME : '#5E8F99'; g.lineWidth = r.ok ? 4 : 1; g.strokeRect(x + 3, y + 3, w - 6, h - 6); }); });
-  bars(rolls.learned[0].z); const pc = k => `${tally[k][0]} of ${tally[k][1]}`; $('say').textContent = `Bodies that pass the outline check, framed in green: plain random ${pc('plain')}, learned random ${pc('learned')}.`; };
-const roll = () => { rolls = {}; for (const k of ['plain', 'learned']) rolls[k] = Array.from({ length: 6 }, () => { const z = net[k](), img = net.decode(z), ok = net.valid(img); tally[k][0] += ok; tally[k][1]++; return { z, img, ok }; }); drawDice(); };
-$('roll').onclick = roll;
+$('back').onclick = () => { shot.now = shot.me = null; $('back').disabled = true; $('over').setAttribute('aria-pressed', 'true'); $('say').textContent = 'Back to your pose.'; drawPhoto(); };
 
 // ---------- tabs and start
-const CAP = { pose: ['You pose it', 'The network redraws it'], photo: ['Your photo', 'Rebuilt from 128 numbers'], blend: ['Two bodies', 'The body in between'], dice: ['Plain random numbers', 'Learned random numbers'] };
-const redraw = () => net && ({ pose: drawPose, photo: () => drawPhoto(), blend: drawBlend, dice: () => rolls ? drawDice() : roll() })[tab]();
+const CAP = { pose: ['You pose it', 'The network redraws it'], photo: ['Your photo', 'Rebuilt from 128 numbers'] };
+const redraw = () => net && ({ pose: drawPose, photo: () => drawPhoto() })[tab]();
 const go = t => { tab = CAP[t] ? t : 'pose'; for (const k of Object.keys(CAP)) { $('t-' + k).setAttribute('aria-selected', k === tab); $('p-' + k).hidden = k !== tab; } [$('c-in').textContent, $('c-out').textContent] = CAP[tab]; $('in').style.cursor = tab === 'pose' ? 'grab' : ''; $('in').style.touchAction = tab === 'pose' ? 'none' : 'auto'; $('out').style.touchAction = $('bars').style.touchAction = tab === 'photo' && shot?.google ? 'none' : 'auto';
-  if (tab === 'photo') $('say').textContent = shot ? 'Your last photo.' : 'Take a photo or choose one. Then watch each step.'; redraw(); };
+  if (tab === 'photo') $('say').textContent = shot ? 'Your last photo.' : 'Take or choose a photo.'; redraw(); };
 for (const k of Object.keys(CAP)) $('t-' + k).onclick = () => { history.replaceState(null, '', '#' + k); go(k); };
 addEventListener('hashchange', () => go(location.hash.slice(1)));
 (async () => { try { const [i, b] = await Promise.all([fetch('net.json').then(r => r.json()), bytes('weights.json')]); net = new PoseNet(i, b.buffer); }
   catch (err) { console.error(err); $('say').textContent = 'The network could not be loaded. Please reload the page.'; return; }
-  body = make(POSES.Disco); codes = Object.values(POSES).map(p => net.encode(outline(make(p)).x)); go(location.hash.slice(1) || 'pose'); const ro = new ResizeObserver(() => later(redraw)); ro.observe($('stage')); })();
+  body = make(POSES.Disco); go(location.hash.slice(1) || 'pose'); const ro = new ResizeObserver(() => later(redraw)); ro.observe($('stage')); })();
 window.demo = { usePhoto, get net() { return net; }, get shot() { return shot; }, get body() { return body; } };
 }

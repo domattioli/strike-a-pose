@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Strike a pose</title>
-<meta name="claude:search" content="Interactive neural network demo about human pose. Drag a figure or choose a photo; a small network squeezes the outline into 128 numbers, redraws the body and reads its joints. Also blends two bodies and invents new ones. Dark sea and coral look, four tabs, runs in the browser.">
+<meta name="claude:search" content="Interactive neural network demo about human pose. Drag a figure or choose a photo; a small network squeezes the outline into 128 numbers, redraws the body and reads its joints. The rebuilt body can be moved. Dark sea and coral look, two tabs, runs in the browser.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&family=Alegreya:wght@700&display=swap">
 <style>
 :root{color-scheme:light;--bg:#F1FAF8;--panel:#fff;--ink:#08283A;--soft:#3A6170;--rule:#CFE4E1;--edge:#5E8590;--hot:#C2321C;--on:#fff}
@@ -15,13 +15,13 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
 main{max-width:1200px;margin:auto;padding:14px 16px 40px}
 h1{font:700 clamp(30px,5vw,44px)/1.05 Alegreya,Georgia,serif;margin:0 0 4px}
-h2{font:700 24px/1.2 Alegreya,Georgia,serif;margin:28px 0 6px}
+summary{min-height:44px;padding:10px 0;cursor:pointer;font-weight:700}
 p{margin:0 0 10px;max-width:68ch}
 button,.file{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--edge);border-radius:8px;min-height:44px;padding:6px 14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 .main{background:var(--hot);border-color:var(--hot);color:var(--on);font-weight:700}
 button[aria-pressed=true],button[aria-selected=true]{border-color:var(--hot);box-shadow:inset 0 0 0 2px var(--hot);font-weight:700}
 :focus-visible,.file:focus-within{outline:3px solid var(--hot);outline-offset:2px}
-#tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+#tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}
 #stage{display:grid;gap:10px;grid-template-columns:minmax(0,1fr) 190px minmax(0,1fr)}
 figure{margin:0;background:#041B25;color:#E6F5F2;border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
 figcaption{padding:8px 12px;font-size:16px;font-weight:700}
@@ -31,7 +31,7 @@ canvas{display:block;width:100%}
 #mid{justify-content:space-between}
 #bars{flex:1;min-height:0;height:0}
 #mid p{padding:8px 12px;margin:0;font-size:15px;color:#9CC4C1}
-#say{min-height:3em;margin:10px 0;font-size:19px}
+#say{min-height:1.5em;margin:10px 0;font-size:19px}
 .row{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:0 0 12px}
 .row label{display:flex;gap:8px;align-items:center}
 input[type=range]{min-height:44px;accent-color:var(--hot);width:min(320px,50vw)}
@@ -41,7 +41,6 @@ input[type=range]{min-height:44px;accent-color:var(--hot);width:min(320px,50vw)}
 #steps li.on{border-color:var(--hot);color:var(--ink)}
 .note{color:var(--soft)}
 @media(max-width:760px){
- #tabs{grid-template-columns:1fr 1fr}
  #stage{grid-template-columns:1fr 1fr}#mid{grid-column:1/-1;grid-row:2}#bars{height:90px;flex:none}
  #steps{grid-template-columns:1fr}#steps li{border-top:0;border-left:4px solid var(--rule);padding:2px 10px}
  figcaption{font-size:14px;padding:6px 8px}
@@ -51,16 +50,14 @@ input[type=range]{min-height:44px;accent-color:var(--hot);width:min(320px,50vw)}
 <body>
 <main>
 <h1>Strike a pose</h1>
-<p>A small neural network sees an outline, keeps only 128 numbers, and rebuilds the body from them.</p>
+<p>A neural network rebuilds a body from 128 numbers.</p>
 <div id="tabs" role="tablist" aria-label="Ways to play">
  <button role="tab" id="t-pose">Pose a figure</button>
  <button role="tab" id="t-photo">Use your photo</button>
- <button role="tab" id="t-blend">Blend two bodies</button>
- <button role="tab" id="t-dice">Roll the dice</button>
 </div>
 <div id="stage">
  <figure><figcaption id="c-in">You pose it</figcaption><canvas id="in" role="img" aria-label="Input"></canvas></figure>
- <figure id="mid"><figcaption>128 numbers</figcaption><canvas id="bars" role="img" aria-label="The 128 numbers as bars"></canvas><p id="squeeze">12,288 pixels in. Only these get through.</p></figure>
+ <figure id="mid"><figcaption>128 numbers</figcaption><canvas id="bars" role="img" aria-label="The 128 numbers as bars"></canvas><p id="squeeze">All that gets through.</p></figure>
  <figure><figcaption id="c-out">The network redraws it</figcaption><canvas id="out" role="img" aria-label="Redrawn body"></canvas></figure>
 </div>
 <p id="say" role="status">Loading the network…</p>
@@ -72,28 +69,19 @@ input[type=range]{min-height:44px;accent-color:var(--hot);width:min(320px,50vw)}
 </section>
 
 <section id="p-photo" hidden>
- <ol id="steps"><li>Your photo</li><li>Cut out the person</li><li>Keep the outline only</li><li>Squeeze to 128 numbers</li><li>Rebuild body and joints</li></ol>
+ <ol id="steps"><li>Photo</li><li>Cut out</li><li>Outline</li><li>128 numbers</li><li>Rebuilt body</li></ol>
  <div class="row"><label class="file main"><input id="file" type="file" accept="image/*">Take or choose a photo</label>
- <button id="over" aria-pressed="true" disabled>Put it on the photo</button>
- <button id="back" disabled>Undo my changes</button>
- <button id="check" aria-pressed="false" disabled>Compare with Google’s reader</button></div>
- <p class="note">Best result: whole body in view, facing the camera, arms away from the body, one person. The photo stays on your device. It is never uploaded.</p>
- <p class="note">Then drag the rebuilt body’s coral dots, or drag across the 128 numbers.</p>
+ <button id="over" aria-pressed="true" disabled>Show photo</button>
+ <button id="back" disabled>Undo</button>
+ <button id="check" aria-pressed="false" disabled>Compare with Google</button></div>
+ <p class="note">Whole body, arms out. Your photo never leaves your device.</p>
 </section>
 
-<section id="p-blend" hidden>
- <div class="row"><button id="nextA">Change A</button><label for="mix">A <input id="mix" type="range" min="0" max="1" step="0.005" value="0.5"> B</label><button id="nextB">Change B</button><button id="play" aria-pressed="false">Play</button></div>
-</section>
-
-<section id="p-dice" hidden>
- <div class="row"><button id="roll" class="main">Roll new bodies</button></div>
- <p class="note">Plain random picks each number blindly. Learned random picks from the regions where training bodies sit. “Passes” means a plausible size and in one piece, nothing more.</p>
-</section>
-
-<h2>What is real here</h2>
-<p>The network runs live in your browser, about 3 million weights in plain JavaScript. It learned from 160,000 computer-made figures and has never seen a photo.</p>
-<p>For photos, Google’s MediaPipe cuts the person out of the background. The network then gets the bare outline and works out the pose by itself.</p>
-<p>This is a small sibling of the research model, trained on a simple licence-free figure. The research model’s scores do not apply to it.</p>
+<details><summary>How it works</summary>
+<p>Google’s MediaPipe cuts you out. The network sees only the outline.</p>
+<p>It learned from 160,000 computer-made figures, never a photo. It runs in your browser.</p>
+<p>It is a small sibling of my research model, not the model itself.</p>
+</details>
 </main>
 <script src="net.js"></script>
 <script src="app.js"></script>

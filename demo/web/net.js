@@ -75,32 +75,5 @@ class PoseNet {
     const y = this.linear('h2', relu(this.linear('h1', relu(this.linear('h0', z)))));
     return y.map((v, i) => v * this.t.sd.d[i] + this.t.mean.d[i]);
   }
-  gauss(rnd = Math.random) { return Math.sqrt(-2 * Math.log(1 - rnd())) * Math.cos(2 * Math.PI * rnd()); }
-  plain() { return Float32Array.from({ length: 128 }, () => this.gauss()); }
-  learned() {
-    const w = this.t.gw.d; let u = Math.random(), k = 0;
-    while (k < w.length - 1 && (u -= w[k]) > 0) k++;
-    const e = this.plain(), y = new Float32Array(128), L = this.t.gl.d, m = this.t.gm.d;
-    for (let i = 0; i < 128; i++) { let s = m[k * 128 + i]; for (let j = 0; j <= i; j++) s += L[(k * 128 + i) * 128 + j] * e[j]; y[i] = s; }
-    return y;
-  }
-  // the outline check: a plausible size, in one piece (95 % of the body in the largest part)
-  valid(img, cut = 0.15) {
-    const { h, w, area } = this.info, seen = new Uint8Array(h * w); let total = 0, best = 0;
-    for (let i = 0; i < h * w; i++) {
-      if (img[i] <= cut) continue;
-      total++; if (seen[i]) continue;
-      const st = [i]; seen[i] = 1; let n = 0;
-      while (st.length) {
-        const p = st.pop(), r = (p / w) | 0, c = p % w; n++;
-        for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) {
-          const y = r + a, x = c + b, q = y * w + x;
-          if (y >= 0 && y < h && x >= 0 && x < w && !seen[q] && img[q] > cut) { seen[q] = 1; st.push(q); }
-        }
-      }
-      best = Math.max(best, n);
-    }
-    return total >= area[0] && total <= area[1] && best >= 0.95 * total;
-  }
 }
 if (typeof module !== 'undefined') module.exports = { PoseNet };

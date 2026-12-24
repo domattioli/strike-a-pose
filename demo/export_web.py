@@ -1,8 +1,7 @@
 # ruff: noqa: E501
-"""Write the demo network for the browser: ``web/net.bin`` (float16, packed as text by pack_web.py) and ``web/net.json``.
+"""Write the demo network for the browser: ``build/net.bin`` (float16, packed as text by pack_web.py) and ``web/net.json``.
 
-Batch norm is folded into the convolutions. Also stored: the mixture fitted to the training codes ("learned random")
-and the size limits of the outline check. Usage: uv run python demo/export_web.py RUN_DIR/demo.pt
+Batch norm is folded into the convolutions. Usage: uv run python demo/export_web.py RUN_DIR/demo.pt
 """
 
 import json
@@ -13,12 +12,10 @@ import figure
 import numpy as np
 import torch
 from torch import nn
-from train_demo import Net, dataset, outline
-
-from strike_a_pose.eval.fitted_prior import fit_gmm
+from train_demo import Net, outline
 
 OUT = Path(__file__).parent / "web"
-MIX = 12
+BUILD = Path(__file__).parent / "build"
 
 
 def fold(seq: nn.Sequential) -> list[tuple[torch.Tensor, torch.Tensor]]:
@@ -55,14 +52,8 @@ def main(path: str) -> None:
     ):
         t[k + "w"], t[k + "b"] = m.weight.detach(), m.bias.detach()
     t["mean"], t["sd"] = ck["mean"], ck["sd"]
-    im, _ = dataset(6000, 5_000_000)
-    with torch.no_grad():
-        mu = torch.cat(
-            [net.encode(outline(im[i : i + 500], False))[0] for i in range(0, len(im), 500)]
-        )
-    area = (im > 0).flatten(1).sum(1).float()
-    g = fit_gmm(mu.double(), MIX, 0, 1e-4, 60, 1e-3)
-    t["gm"], t["gl"], t["gw"] = g.means.float(), g.chols.float(), g.weights.float()
+    BUILD.mkdir(exist_ok=True)
+    im = figure.make(3, 5_000_000)[0]
     meta, off, buf = {}, 0, []
     for k, v in t.items():
         a = v.contiguous().numpy().astype(np.float16)
@@ -70,8 +61,7 @@ def main(path: str) -> None:
         meta[k] = [list(a.shape), off]
         off += a.size
         buf.append(a.reshape(-1))
-    np.concatenate(buf).tofile(OUT / "net.bin")
-    q = torch.quantile(area, torch.tensor([0.01, 0.99]))
+    np.concatenate(buf).tofile(BUILD / "net.bin")
     info = {
         "h": figure.H,
         "w": figure.W,
@@ -79,7 +69,6 @@ def main(path: str) -> None:
         "joints": figure.JOINTS,
         "parts": figure.PARTS,
         "tensors": meta,
-        "area": [q[0].item(), q[1].item()],
         "test": ck["test"],
         "steps": ck["step"],
     }
@@ -95,7 +84,7 @@ def main(path: str) -> None:
             "y": (net.head(m) * ck["sd"] + ck["mean"]).tolist(),
         }
     Path(path).with_name("example.json").write_text(json.dumps(ex))
-    print("floats", off, "bytes", (OUT / "net.bin").stat().st_size)
+    print("floats", off, "bytes", (BUILD / "net.bin").stat().st_size)
 
 
 if __name__ == "__main__":

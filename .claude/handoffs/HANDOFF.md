@@ -1,10 +1,11 @@
 # HANDOFF: strike-a-pose
 
 ## As of
-2026-12-23, 036-wrap-up (contains 021 to 035 and `main`); 035 finished; training of this model line is over
+2026-12-24, `development` (all of slices 001 to 036 and `main`); training of this model line is over
 
 ## Open
-- [ ] Land 036-wrap-up (slices 021 to 036) on `main`: operator's decision, asked 2026-12-23
+- [ ] `main` still shows the old front page: the operator chose one `development` branch and no pull request to `main` for now (2026-12-24)
+- [ ] `001-kill-test-mvp` (October 2026, 64 commits) is a separate first implementation under the same package name. It is not in `development`: merging it would clash with the current code. Kept as its own branch
 - [ ] Long-horizon seed spread: unmeasured for arm D and for prior validity. The closest recipe (plain AE, pose head 0.03, v3, 48,000 steps) has two seed pairs, 0.35 and 0.31 mm apart on test head, which suggests a small head spread and proves none. 032 V cleared its bar by 0.16 mm and 033 S by 3 samples, each on one seed (since 2026-12-21)
 - [ ] `Conv_AE-Human_Pose`: PR #3 and issues #4, #5 closed 2026-12-22 with a link to `docs/predecessor/README.md`; the archive switch in the repository settings is still the operator's to flip (the cloud session may not change settings)
 - [ ] 60-epoch seed spread unmeasured; 024 covers 10 epochs only (since 2026-12-20)
@@ -42,6 +43,7 @@
 - [x] Slice 022 head on z: HURTS (closed 2026-12-02)
 
 ## Standing decisions
+- `development` is the one working branch; new work starts there, not on a new stack of slice branches (operator, 2026-12-24).
 - Never work on `main` and never merge into it: `main` stays the operator's. Elsewhere the agent may merge its own pull requests once their checks pass; pull requests still only on request (operator, 2026-12-22, with `Stage: prototype` in `AGENTS.md`).
 - Never commit SMPL file, `assets/`, `data/`, `runs/`: licence.
 - Lead judges, Opus designs, Sonnet implements, Haiku scouts; lead spawns every tier: subagents cannot spawn.

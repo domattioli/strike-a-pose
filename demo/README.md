@@ -28,3 +28,7 @@ The opening example is an original drawing, `art/santa.svg`. `node demo/make_sam
 
 - MediaPipe's mask reader crashes when the picture width is not a multiple of 4, and hangs on the next call. `app.js` rounds the width, and `reader.js` runs it in a worker with a time limit.
 - Some page hosts refuse `.bin` and `.task` files, so both are shipped as text.
+
+## On the site
+
+`domattioli.github.io`, branch `feat/strike-a-pose`, holds a copy in `public/projects/strike-a-pose/play/`, framed by `src/pages/projects/strike-a-pose.astro` with `?embed`. That copy's `index.html` differs from this one in three ways: the site's own fonts, a link back to the project page, and the site's saved light or dark theme. The other files are identical. `web/dancer.js` is the dancing DomI, built in another session from DomI's own dance files.

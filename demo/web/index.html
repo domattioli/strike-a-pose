@@ -42,18 +42,26 @@ input[type=range]{min-height:44px;accent-color:var(--hot);width:min(320px,50vw)}
 #steps li.on{border-color:var(--hot);color:var(--ink)}
 .note{color:var(--soft)}
 #say.bad{color:var(--hot);font-weight:700}
+#how{display:grid;grid-template-columns:minmax(0,68ch) auto;justify-content:start;column-gap:16px;align-items:end}
+#how .line{display:flex;align-items:flex-end;gap:12px;margin:0}
+#how .line svg{flex:0 0 40px;height:12px;margin:0 0 .4em auto;fill:none;stroke:var(--hot);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+#domi{padding:4px;border:0;background:none;line-height:0}
+#domi:disabled{cursor:default}
+#domi svg{display:block;width:4.6em;height:auto;pointer-events:none}
 #in.drop{outline:4px dashed #C8F542;outline-offset:-10px}
 @media(max-width:760px){
  #stage{grid-template-columns:1fr 1fr}#mid{grid-column:1/-1;grid-row:2}#bars{height:90px;flex:none}
  #steps{grid-template-columns:1fr}#steps li{border-top:0;border-left:4px solid var(--rule);padding:2px 10px}
  figcaption{font-size:14px;padding:6px 8px}
 }
+.embed main{padding:0;max-width:none}.embed h1,.embed #tag{display:none}.embed #tabs{margin-top:0}
 </style>
+<script>if (new URLSearchParams(location.search).has("embed")) document.documentElement.classList.add("embed"); // framed by its page on the site, which has its own title</script>
 </head>
 <body>
 <main>
 <h1>Strike a pose</h1>
-<p>A neural network rebuilds a body from 128 numbers.</p>
+<p id="tag">A neural network rebuilds a body from 128 numbers.</p>
 <div id="tabs" role="tablist" aria-label="Ways to play">
  <button role="tab" id="t-photo">Use your photo</button>
  <button role="tab" id="t-pose">Pose a figure</button>
@@ -80,14 +88,17 @@ input[type=range]{min-height:44px;accent-color:var(--hot);width:min(320px,50vw)}
 </section>
 
 <details><summary>How it works</summary>
+<div id="how"><div>
 <p>Google’s MediaPipe cuts you out. The network sees only the outline. Santa is a drawing, so his outline came ready-made.</p>
 <p>It learned from 160,000 computer-made figures, never a photo. It runs in your browser.</p>
 <p>It is a small sibling of my research model, not the model itself.</p>
-<p>Reading body pose and shape from images was my <a href="https://domattioli.com/resume/" target="_blank" rel="noopener">postdoc research focus at the University of Virginia</a>.</p>
-<p>This project was used for DomI’s dances, made from Rick and Morty GIFs.</p>
+<p>Reading body pose and shape from images was my <a href="https://domattioli.com/resume/#postdoc-uva" target="_blank" rel="noopener">postdoc research focus at the University of Virginia</a>.</p>
+<p class="line"><span>This project was used for DomI’s dances, made from Rick and Morty GIFs.</span><svg viewBox="0 0 64 18" aria-hidden="true" focusable="false"><path d="M2 9h59M52 2l9 7-9 7"/></svg></p>
+</div><button type="button" id="domi" aria-label="Show DomI’s next dance move"></button></div>
 </details>
 </main>
 <script src="net.js"></script>
 <script src="app.js"></script>
+<script src="dancer.js"></script>
 </body>
 </html>

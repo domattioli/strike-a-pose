@@ -31,4 +31,4 @@ The opening example is an original drawing, `art/santa.svg`. `node demo/make_sam
 
 ## On the site
 
-`domattioli.github.io`, branch `feat/strike-a-pose`, holds a copy in `public/projects/strike-a-pose/play/`, framed by `src/pages/projects/strike-a-pose.astro` with `?embed`. That copy's `index.html` differs from this one in three ways: the site's own fonts, a link back to the project page, and the site's saved light or dark theme. The other files are identical. `web/dancer.js` is the dancing DomI, built in another session from DomI's own dance files.
+Live at https://domattioli.com/projects/strike-a-pose/. The repo `domattioli.github.io` holds a copy in `public/projects/strike-a-pose/play/`, framed by `src/pages/projects/strike-a-pose.astro` with `?embed`. That copy's `index.html` differs from this one in three ways: the site's own fonts, a link back to the project page, and the site's saved light or dark theme. The other files are identical. `web/dancer.js` is the dancing DomI, built in another session from DomI's own dance files.

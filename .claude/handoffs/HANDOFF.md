@@ -62,8 +62,9 @@ Older: see `../../docs/HANDOFF-2026-12-10.md`: deep reference, rules, traps, run
 
 ## Browser demo (2026-12-24)
 
-- Code in `demo/`; build steps, results and traps in `demo/README.md`. Prototype lives on a private preview page, not on the website.
+- Code in `demo/`; build steps, results and traps in `demo/README.md`. Live since 2026-12-24 at https://domattioli.com/projects/strike-a-pose/ (site pull request 119, approved by the operator).
 - Decided by the operator: opens on the Santa example; slims to a standard body; the outline follows the drag; little text; the dice toy is out.
-- Its home on the site, chosen by the operator: its own project page, opened by the `postdoc-uva` card. Work is on branch `feat/strike-a-pose` of `domattioli.github.io`; nothing goes live without the operator's yes.
-- Before it goes public: link the UVA entry back to it; confirm the line that says this project was used for the DomI dances (the site repo credits other pose readers).
-- Still open: 17 merged branches could not be deleted from here (HTTP 403).
+- The site's Strike a pose card opens it; the resume's UVA entry links to that card. The 3D Neural Rendering card stays locked and links across.
+- The dances line has softer wording, the operator's choice: the DomI code credits other pose readers.
+- Not tested: Safari, Firefox, a real phone.
+- Still open: 17 merged branches here, and `feat/strike-a-pose` on the site repo, could not be deleted from the cloud session (HTTP 403).

@@ -165,7 +165,7 @@ const movePhotoBody = (h, to) => { const m = shot.me; as(m, () => pull(h, to)); 
 const editNumbers = (i, v) => { const o = seen(), z = Float32Array.from(o.z); z[i] = v; shot.now = { z, img: net.decode(z), read: readJoints(z), f: shot.f }; press('over', false); press('check', false); $('back').disabled = false; $('say').textContent = 'New numbers, new body.'; drawPhoto(); };
 const fail = (lines, t) => { shot = null; oops = lines; step(0); $('back').disabled = $('over').disabled = $('check').disabled = true; $('c-in').textContent = 'Your photo'; $('say').textContent = t; $('say').classList.add('bad'); $('in').style.cursor = 'pointer'; drawPhoto(); };
 let turn = 0, busy = false;
-const usePhoto = async (file, made) => { // made: a cut-out prepared earlier with the same tool
+const usePhoto = async (file, made) => { // made: an example that comes with its own outline
   if (busy) { stopReader(); busy = false; } const mine = ++turn, say = t => { if (tab === 'photo') $('say').textContent = t; }; oops = null; $('say').classList.remove('bad'); $('in').style.cursor = ''; if (!made) $('stage').scrollIntoView({ block: 'nearest' });
   let bmp; try { bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }); } catch { return fail(['This file type', 'does not open here'], /hei[cf]/i.test(file.name + file.type) ? 'This browser cannot open iPhone HEIC photos. Use a JPG, or a screenshot of the photo.' : 'This browser cannot open that file. Use a JPG or PNG.'); } $('over').disabled = $('check').disabled = true;
   try { // MediaPipe's mask reader crashes unless the width is a multiple of 4
@@ -182,10 +182,10 @@ const usePhoto = async (file, made) => { // made: a cut-out prepared earlier wit
     shot.f = frameOf(x0, y0, x1, y1); shot.box = [x0, y0, x1, y1]; step(3); drawPhoto(3); say('This is all the network gets.'); await wait(1300); if (mine !== turn || !shot) return;
     const { h, w } = net.info, x = new Float32Array(h * w); for (let i = 0; i < h; i++) for (let j = 0; j < w; j++) { let s = 0, n = 0; for (let a = 0; a < 4; a++) for (let b = 0; b < 4; b++) { const u = Math.floor((j + (a + .5) / 4 - shot.f.x) / shot.f.s), v = Math.floor((i + (b + .5) / 4 - shot.f.y) / shot.f.s); n++; if (u >= 0 && v >= 0 && u < W && v < H) s += big.m[v * W + u]; } x[i * w + j] = s * 2 >= n ? 1 : 0; }
     shot.z = net.encode(x); shot.img = net.decode(shot.z); shot.read = readJoints(shot.z); step(4); drawPhoto(4); say('Now it is 128 numbers.'); await wait(1100); if (mine !== turn || !shot) return;
-    shot.google = made ? made.google : Array(21).fill(null); if (lm) for (const [a, b] of Object.entries(G)) shot.google[a] = [lm[b].x * W, lm[b].y * H];
+    shot.google = Array(21).fill(null); if (lm) for (const [a, b] of Object.entries(G)) shot.google[a] = [lm[b].x * W, lm[b].y * H];
     const feet = lm && (Math.min(lm[27].visibility, lm[28].visibility) < .4 || lm[27].y > 1 || lm[28].y > 1);
     step(5); drawPhoto(5); say('Rebuilt, in your shape.'.replace('your', made ? 'Santa’s' : 'your')); await wait(1500); if (mine !== turn || !shot) return;
-    const me = movable(); me.t = 0; shot.me = me; press('over', false); say('Same pose, standard body.'); if (!await slim(mine)) return; step(6); $('over').disabled = $('check').disabled = false;
+    const me = movable(); me.t = 0; shot.me = me; press('over', false); say('Same pose, standard body.'); if (!await slim(mine)) return; step(6); $('over').disabled = false; $('check').disabled = !lm;
     say((feet ? 'Feet out of view, so the legs are a guess. ' : '') + (made ? 'Now drag the dots, and watch Santa’s outline.' : 'Now drag the dots, and watch your outline.')); $('out').style.touchAction = $('bars').style.touchAction = 'none';
   } catch (err) { console.error(err); if (mine === turn) busy = false, fail(['Something broke'], 'That did not work here: ' + String(err?.message || err).slice(0, 120)); } };
 $('file').addEventListener('change', e => { if (e.target.files[0] && net) usePhoto(e.target.files[0]); e.target.value = ''; });

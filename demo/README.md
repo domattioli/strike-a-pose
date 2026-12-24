@@ -20,9 +20,9 @@ A small network trained on a licence-free capsule figure. It reads an outline, k
 
 ## Not in git
 
-- Weights, MediaPipe files and the opening example (`web/sample.*`). The private preview page holds the current copies.
-- The opening example is a Santa drawing of unknown origin. Replace it before the page goes public. Its joints and body parts for bending the outline were marked by hand (`bend` and `parts` in `sample.json`).
-- Without `sample.*` the page opens on an empty panel and still works.
+- Weights and MediaPipe files. The private preview page holds the current copies.
+
+The opening example is an original drawing, `art/santa.svg`. `node demo/make_sample.cjs` turns it into `web/sample.*`; its joints and body parts for bending the outline are marked by hand there. Long legs matter: the network misread a stubbier first version.
 
 ## Traps
 

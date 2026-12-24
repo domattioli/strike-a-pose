@@ -64,5 +64,6 @@ Older: see `../../docs/HANDOFF-2026-12-10.md`: deep reference, rules, traps, run
 
 - Code in `demo/`; build steps, results and traps in `demo/README.md`. Prototype lives on a private preview page, not on the website.
 - Decided by the operator: opens on the Santa example; slims to a standard body; the outline follows the drag; little text; the dice toy is out.
-- Before it goes public: replace the Santa drawing; pick its address on the site; link the UVA entry back to it; confirm the line that says this project was used for the DomI dances (the site repo credits other pose readers).
+- Its home on the site, chosen by the operator: its own project page, opened by the `postdoc-uva` card. Work is on branch `feat/strike-a-pose` of `domattioli.github.io`; nothing goes live without the operator's yes.
+- Before it goes public: link the UVA entry back to it; confirm the line that says this project was used for the DomI dances (the site repo credits other pose readers).
 - Still open: 17 merged branches could not be deleted from here (HTTP 403).

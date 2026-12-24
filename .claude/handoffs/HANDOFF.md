@@ -59,3 +59,10 @@ Latest results: see `../../docs/results/035-fitted-prior-v5/README.md`
 Older: see `../../docs/HANDOFF-2026-12-10.md`: deep reference, rules, traps, runbook pointers
 
 - 2026-12-21 [`2026-12-21-poses-v5-mid-run.md`](2026-12-21-poses-v5-mid-run.md): 030 + 031 done, 032 mid-run (superseded: 032 finished, all next steps done but the operator's choice)
+
+## Browser demo (2026-12-24)
+
+- Code in `demo/`; build steps, results and traps in `demo/README.md`. Prototype lives on a private preview page, not on the website.
+- Decided by the operator: opens on the Santa example; slims to a standard body; the outline follows the drag; little text; the dice toy is out.
+- Before it goes public: replace the Santa drawing; pick its address on the site; link the UVA entry back to it; confirm the line that says this project was used for the DomI dances (the site repo credits other pose readers).
+- Still open: 17 merged branches could not be deleted from here (HTTP 403).

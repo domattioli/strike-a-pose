@@ -30,7 +30,7 @@ const make = o => { // angles from straight down, outwards positive; the second 
   } return p; };
 const POSES = { Star: { la: [115, 125], ra: [115, 125], ll: [28, 28], rl: [28, 28] }, Flex: { la: [92, 185], ra: [92, 185], ll: [12, 8], rl: [12, 8] }, Wave: { la: [18, 10], ra: [120, 170], ll: [6, 4], rl: [6, 4] },
   Tree: { la: [155, 200], ra: [155, 200], ll: [2, 2], rl: [62, -62] }, Lunge: { la: [90, 90], ra: [90, 90], ll: [70, 5], rl: [42, 42] }, Disco: { lean: -8, la: [150, 148], ra: [40, -60], ll: [22, 14], rl: [10, 4] }, Teapot: { lean: 12, la: [48, -62], ra: [100, 135], ll: [5, 3], rl: [5, 3] } };
-const rad = part => part.slice(2, 4).map(r => r * (part[4] === 0 ? shape.limb : part[4] === 1 ? shape.torso : 1));
+const rad = part => part.slice(2, 4).map(r => r * (part[4] === 0 ? shape.limb : part[4] === 1 ? shape.torso : shape.head || 1));
 const frameOf = (x0, y0, x1, y1) => { const { h, w, fit: [fh, fw] } = net.info, s = Math.min(fw / (x1 - x0), fh / (y1 - y0)); return { s, x: w / 2 - s * (x0 + x1) / 2, y: h / 2 - s * (y0 + y1) / 2 }; };
 const capsule = (g, a, b, ra, rb) => { const an = Math.atan2(b[1] - a[1], b[0] - a[0]) + Math.PI / 2, c = Math.cos(an), s = Math.sin(an); g.beginPath(); g.moveTo(a[0] + c * ra, a[1] + s * ra); g.lineTo(b[0] + c * rb, b[1] + s * rb); g.lineTo(b[0] - c * rb, b[1] - s * rb); g.lineTo(a[0] - c * ra, a[1] - s * ra); g.fill(); for (const [p, r] of [[a, ra], [b, rb]]) { g.beginPath(); g.arc(p[0], p[1], r, 0, 7); g.fill(); } };
 const drawBody = (g, p, map, k, color) => { g.fillStyle = color; for (const part of net.info.parts) { const [ra, rb] = rad(part); capsule(g, map(p[ORDER.indexOf(part[0])]), map(p[ORDER.indexOf(part[1])]), ra * k, rb * k); } };
@@ -57,14 +57,16 @@ const drawPose = () => {
   $('say').textContent = `Drag the coral dots. Average miss: ${miss.toFixed(1)} cm on a 170 cm person. Can you fool it? Your worst so far: ${worst.toFixed(1)} cm.`; };
 const spin = (ids, c, a) => { const co = Math.cos(a), si = Math.sin(a); for (const i of ids) { const x = body[i][0] - c[0], y = body[i][1] - c[1]; body[i] = [c[0] + x * co - y * si, c[1] + x * si + y * co]; } };
 const ang = (a, b) => Math.atan2(b[1] - a[1], b[0] - a[0]);
+let lens = null; // set while the visitor's own rebuilt body is moved
 const pull = (h, to) => {
   if (h === 4) { let a = ang([0, 0], to) - ang([0, 0], body[4]); const now = ang([0, 0], body[4]) + a - Math.PI / 2; if (Math.abs(Math.atan2(Math.sin(now), Math.cos(now))) < .9) spin([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], [0, 0], a); return; }
   const top = h < 9 ? 5 : h < 13 ? 9 : h < 17 ? 13 : 17, A = body[top], arm = top < 13;
   if (h === top + 1) return spin([top + 1, top + 2, top + 3], A, ang(A, to) - ang(A, body[h]));
-  const [l1, l2] = arm ? [REST.upper, REST.fore] : [REST.thigh, REST.shin], el = body[top + 1], en = body[top + 2], was = Math.sign((el[0] - A[0]) * (en[1] - A[1]) - (el[1] - A[1]) * (en[0] - A[0])) || 1;
+  const [l1, l2] = lens ? lens[top] : arm ? [REST.upper, REST.fore] : [REST.thigh, REST.shin], el = body[top + 1], en = body[top + 2], was = Math.sign((el[0] - A[0]) * (en[1] - A[1]) - (el[1] - A[1]) * (en[0] - A[0])) || 1;
   const d = Math.max(Math.abs(l1 - l2) + .03, Math.min(l1 + l2 - 1e-4, Math.hypot(to[0] - A[0], to[1] - A[1]))), t = ang(A, to), q = Math.acos((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d));
   const a1 = t - was * q, E = [A[0] + l1 * Math.cos(a1), A[1] + l1 * Math.sin(a1)], N = [A[0] + d * Math.cos(t), A[1] + d * Math.sin(t)]; body[top + 1] = E; body[top + 2] = N;
   const s = top === 5 || top === 13 ? 1 : -1, a2 = ang(E, N); body[top + 3] = arm ? [N[0] + REST.hand * Math.cos(a2), N[1] + REST.hand * Math.sin(a2)] : [N[0] + s * .046, N[1] - .0386]; };
+const as = (who, f) => { const old = [body, shape, lens]; [body, shape, lens] = [who.body, who.shape, who.lens]; try { return f(); } finally { [body, shape, lens] = old; } };
 let queued = false; const later = f => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; f(); }); } };
 const at = e => { const c = $('in'), r = c.getBoundingClientRect(); return view(c).back((e.clientX - r.left) * c.width / r.width, (e.clientY - r.top) * c.height / r.height); };
 $('in').addEventListener('pointerdown', e => { if (tab !== 'pose' || !net) return; const p = at(e); let b = .13; held = -1; for (const h of HANDLES) { const d = Math.hypot(p[0] - body[h][0], p[1] - body[h][1]); if (d < b) { b = d; held = h; } } if (held >= 0) { $('in').setPointerCapture(e.pointerId); later(drawPose); } });
@@ -84,19 +86,33 @@ const place = (c, W, H) => { const k = Math.min(c.width / W, c.height / H); retu
 const tint = (m, W, H, rgb, a) => { const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'), d = g.createImageData(W, H); for (let i = 0; i < W * H; i++) if (m[i]) d.data.set([...rgb, a], 4 * i); g.putImageData(d, 0, 0); return c; };
 const drawPhoto = (stage = 5) => { const ci = $('in'), co = $('out'), gi = fit(ci), go = fit(co);
   if (!shot) { gi.fillStyle = '#9CC4C1'; gi.textAlign = 'center'; gi.font = `${ci.width * .05}px "Alegreya Sans",sans-serif`; gi.fillText('Your photo goes here', ci.width / 2, ci.height / 2); fit($('bars')); return; }
+  $('c-in').textContent = stage >= 3 && shot.mask ? 'All the network sees' : 'Your photo';
   const { W, H } = shot, p = place(ci, W, H); if (stage < 3 || !shot.mask) gi.drawImage(shot.pic, p.x, p.y, W * p.k, H * p.k);
   if (stage === 2 && shot.mask) { gi.fillStyle = 'rgba(4,27,37,.72)'; gi.fillRect(0, 0, ci.width, ci.height); const c = tint(shot.mask, W, H, [255, 255, 255], 255), g = c.getContext('2d'); g.globalCompositeOperation = 'source-in'; g.drawImage(shot.pic, 0, 0); gi.drawImage(c, p.x, p.y, W * p.k, H * p.k); }
   if (stage >= 3 && shot.mask) gi.drawImage(tint(shot.mask, W, H, [156, 196, 193], 255), p.x, p.y, W * p.k, H * p.k);
-  if (stage >= 4 && shot.z) bars(shot.z); else fit($('bars'));
-  if (stage >= 5 && shot.z) { const o = place(co, W, H), f = shot.f, on = $('over').getAttribute('aria-pressed') === 'true', map = ([x, y]) => [o.x + (x - f.x) / f.s * o.k, o.y + (y - f.y) / f.s * o.k];
+  if (stage >= 4 && shot.z) bars(seen().z); else fit($('bars'));
+  if (stage >= 5 && shot.z) { const o = place(co, W, H), now = seen(), f = now.f, on = $('over').getAttribute('aria-pressed') === 'true', map = ([x, y]) => [o.x + (x - f.x) / f.s * o.k, o.y + (y - f.y) / f.s * o.k];
     if (on) { go.drawImage(shot.pic, o.x, o.y, W * o.k, H * o.k); go.fillStyle = 'rgba(4,27,37,.45)'; go.fillRect(0, 0, co.width, co.height); }
-    const [px, py] = map([0, 0]); go.globalAlpha = on ? .85 : 1; go.imageSmoothingQuality = 'high'; go.drawImage(picture(shot.img), px, py, net.info.w / f.s * o.k, net.info.h / f.s * o.k); go.globalAlpha = 1;
+    const [px, py] = map([0, 0]); go.globalAlpha = on ? .85 : 1; go.imageSmoothingQuality = 'high'; go.drawImage(picture(now.img), px, py, net.info.w / f.s * o.k, net.info.h / f.s * o.k); go.globalAlpha = 1;
     if ($('check').getAttribute('aria-pressed') === 'true') bones(go, shot.google.map(q => q && [o.x + q[0] * o.k, o.y + q[1] * o.k]), BLUE, co.width * .005);
-    bones(go, shot.read.map(map), LIME, co.width * .006); } };
+    bones(go, now.read.map(map), LIME, co.width * .006);
+    for (const [x, y] of dots()) { go.beginPath(); go.arc(x, y, co.width * .017, 0, 7); go.fillStyle = '#FF7A63'; go.fill(); go.lineWidth = 2; go.strokeStyle = STAGE; go.stroke(); } } };
+const dots = () => { const c = $('out'), o = place(c, shot.W, shot.H), m = shot.me; return HANDLES.map(h => { const [x, y] = m ? [m.px + m.body[h][0] * m.L, m.py - m.body[h][1] * m.L] : [(seen().read[h][0] - seen().f.x) / seen().f.s, (seen().read[h][1] - seen().f.y) / seen().f.s]; return [o.x + x * o.k, o.y + y * o.k]; }); };
 const G = { 5: 11, 6: 13, 7: 15, 9: 12, 10: 14, 11: 16, 13: 23, 14: 25, 15: 27, 17: 24, 18: 26, 19: 28 };
+const LINK = { 5: ['upper', 'fore'], 9: ['upper', 'fore'], 13: ['thigh', 'shin'], 17: ['thigh', 'shin'] };
+const movable = () => { const pts = shot.read.map(([x, y]) => [(x - shot.f.x) / shot.f.s, (y - shot.f.y) / shot.f.s]), d = (a, b) => Math.hypot(pts[a][0] - pts[b][0], pts[a][1] - pts[b][1]);
+  // photo pixels per body height: from the limbs that look longest, so a limb pointing at the camera does not shrink the figure
+  const r = [d(0, 3) / .295]; for (const [t, [a, b]] of Object.entries(LINK)) r.push(d(+t, +t + 1) / REST[a], d(+t + 1, +t + 2) / REST[b]); r.sort((a, b) => a - b); const L = r[Math.floor(r.length * .7)], [px, py] = pts[0];
+  const b = pts.map(([x, y]) => [(x - px) / L, (py - y) / L]), sh = net.shape(shot.z), ln = {}; for (const [t, [m, n]] of Object.entries(LINK)) ln[t] = [Math.max(d(+t, +t + 1) / L, .7 * REST[m]), Math.max(d(+t + 1, +t + 2) / L, .7 * REST[n])];
+  return { body: b, shape: { limb: sh[0], torso: sh[1], head: sh[2] }, lens: ln, L, px, py }; };
+const seen = () => (shot.now) || { z: shot.z, img: shot.img, read: shot.read, f: shot.f };
+const wasMoved = () => { $('over').setAttribute('aria-pressed', 'false'); $('check').setAttribute('aria-pressed', 'false'); $('back').disabled = false; };
+const movePhotoBody = (h, to) => { const m = shot.me ||= movable(); as(m, () => { pull(h, to); const { x, f } = outline(body), z = net.encode(x); // outline() frames in body units, y up
+    shot.now = { z, img: net.decode(z), read: readJoints(z), f: { s: f.s / m.L, x: f.x - f.s * m.px / m.L, y: f.y - f.s * m.py / m.L } }; }); wasMoved(); $('say').textContent = 'You are moving the rebuilt body. The photo on the left stays put, so this is no copy: every frame is redrawn from 128 new numbers.'; drawPhoto(); };
+const editNumbers = (i, v) => { const o = seen(), z = Float32Array.from(o.z); z[i] = v; shot.now = { z, img: net.decode(z), read: readJoints(z), f: o.f }; shot.me = null; wasMoved(); $('say').textContent = 'You changed the numbers by hand. The body changes with them, because it is drawn from nothing else.'; drawPhoto(); };
 const usePhoto = async file => { const say = t => { $('say').textContent = t; }; $('over').disabled = $('check').disabled = true;
   try { const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }), k = Math.min(1, 640 / Math.max(bmp.width, bmp.height)), W = Math.round(bmp.width * k), H = Math.round(bmp.height * k), pic = document.createElement('canvas'); pic.width = W; pic.height = H; pic.getContext('2d').drawImage(bmp, 0, 0, W, H);
-    shot = { W, H, pic }; step(1); drawPhoto(1); say(reader ? 'Finding the person…' : 'Loading the cut-out tool, about 15 MB the first time…'); await wait(60);
+    shot = { W, H, pic }; $('back').disabled = true; $('over').setAttribute('aria-pressed', 'true'); step(1); drawPhoto(1); say(reader ? 'Finding the person…' : 'Loading the cut-out tool, about 15 MB the first time…'); await wait(60);
     const r = (await loadReader()).detect(pic), lm = r.landmarks[0]; if (!lm || !r.segmentationMasks?.[0]) { say('No person found. Try a photo with the whole body in view.'); return; }
     const sm = r.segmentationMasks[0], raw = sm.getAsFloat32Array(), mw = sm.width, mh = sm.height, m = new Uint8Array(W * H); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) m[y * W + x] = raw[Math.floor(y * mh / H) * mw + Math.floor(x * mw / W)] > .5 ? 1 : 0; sm.close?.();
     const big = biggest(m, W, H); if (big.n < 400) { say('The person is too small in this photo. Try a closer one.'); return; }
@@ -109,10 +125,19 @@ const usePhoto = async file => { const say = t => { $('say').textContent = t; };
     let s = 0; for (const a of Object.keys(G)) { const q = shot.read[a], g = shot.google[a]; s += Math.hypot((q[0] - shot.f.x) / shot.f.s - g[0], (q[1] - shot.f.y) / shot.f.s - g[1]); }
     const tall = 114 / shot.f.s, off = s / 12 / Math.max(tall, y1 - y0) * 100, feet = Math.min(lm[27].visibility, lm[28].visibility) < .4 || lm[27].y > 1 || lm[28].y > 1;
     shot.off = off; step(5); drawPhoto(5); $('over').disabled = $('check').disabled = false;
-    say((feet ? 'Your feet seem to be out of view, so the legs are a guess. ' : '') + `Your body, rebuilt from 128 numbers. Its joints sit ${off.toFixed(0)} % of the body’s height away from Google’s reader on average.`);
+    say((feet ? 'Your feet seem to be out of view, so the legs are a guess. ' : '') + `Your body, rebuilt from 128 numbers. Its joints sit ${off.toFixed(0)} % of the body’s height away from Google’s reader on average. Now drag its coral dots.`); $('out').style.touchAction = $('bars').style.touchAction = 'none';
   } catch (err) { console.error(err); say('That photo could not be processed here. Try another one, or another browser.'); } };
 $('file').addEventListener('change', e => { if (e.target.files[0] && net) usePhoto(e.target.files[0]); e.target.value = ''; });
 for (const id of ['over', 'check']) $(id).addEventListener('click', () => { $(id).setAttribute('aria-pressed', $(id).getAttribute('aria-pressed') !== 'true'); drawPhoto(); });
+
+let grab = -1, paint = false; const spot = (c, e) => { const r = c.getBoundingClientRect(); return [(e.clientX - r.left) * c.width / r.width, (e.clientY - r.top) * c.height / r.height]; };
+const ready = () => tab === 'photo' && shot && shot.google;
+$('out').addEventListener('pointerdown', e => { if (!ready()) return; const [x, y] = spot($('out'), e); let b = $('out').width * .09; grab = -1; dots().forEach(([u, v], i) => { const d = Math.hypot(x - u, y - v); if (d < b) { b = d; grab = HANDLES[i]; } }); if (grab >= 0) $('out').setPointerCapture(e.pointerId); });
+$('out').addEventListener('pointermove', e => { if (grab < 0 || !ready()) return; const [x, y] = spot($('out'), e), o = place($('out'), shot.W, shot.H); later(() => { const m = shot.me ||= movable(); if (grab >= 0) movePhotoBody(grab, [((x - o.x) / o.k - m.px) / m.L, (m.py - (y - o.y) / o.k) / m.L]); }); });
+const setBar = e => { const c = $('bars'), [x, y] = spot(c, e), tall = c.height > c.width, i = Math.floor(tall ? y / c.height * 128 : x / c.width * 128), mid = (tall ? c.width : c.height) / 2, v = ((tall ? x : y) - mid) / mid / .92 * 3; if (i >= 0 && i < 128) later(() => editNumbers(i, Math.max(-3, Math.min(3, v)))); };
+$('bars').addEventListener('pointerdown', e => { if (ready()) { paint = true; $('bars').setPointerCapture(e.pointerId); setBar(e); } }); $('bars').addEventListener('pointermove', e => { if (paint && ready()) setBar(e); });
+for (const n of ['pointerup', 'pointercancel']) { $('out').addEventListener(n, () => { grab = -1; }); $('bars').addEventListener(n, () => { paint = false; }); }
+$('back').onclick = () => { shot.now = shot.me = null; $('back').disabled = true; $('over').setAttribute('aria-pressed', 'true'); $('say').textContent = 'Back to the pose in your photo.'; drawPhoto(); };
 
 // ---------- 3. blend
 let codes = [], A = 0, B = 1, playing = 0;
@@ -136,7 +161,7 @@ $('roll').onclick = roll;
 // ---------- tabs and start
 const CAP = { pose: ['You pose it', 'The network redraws it'], photo: ['Your photo', 'Rebuilt from 128 numbers'], blend: ['Two bodies', 'The body in between'], dice: ['Plain random numbers', 'Learned random numbers'] };
 const redraw = () => net && ({ pose: drawPose, photo: () => drawPhoto(), blend: drawBlend, dice: () => rolls ? drawDice() : roll() })[tab]();
-const go = t => { tab = CAP[t] ? t : 'pose'; for (const k of Object.keys(CAP)) { $('t-' + k).setAttribute('aria-selected', k === tab); $('p-' + k).hidden = k !== tab; } [$('c-in').textContent, $('c-out').textContent] = CAP[tab]; $('in').style.cursor = tab === 'pose' ? 'grab' : ''; $('in').style.touchAction = tab === 'pose' ? 'none' : 'auto';
+const go = t => { tab = CAP[t] ? t : 'pose'; for (const k of Object.keys(CAP)) { $('t-' + k).setAttribute('aria-selected', k === tab); $('p-' + k).hidden = k !== tab; } [$('c-in').textContent, $('c-out').textContent] = CAP[tab]; $('in').style.cursor = tab === 'pose' ? 'grab' : ''; $('in').style.touchAction = tab === 'pose' ? 'none' : 'auto'; $('out').style.touchAction = $('bars').style.touchAction = tab === 'photo' && shot?.google ? 'none' : 'auto';
   if (tab === 'photo') $('say').textContent = shot ? 'Your last photo.' : 'Take a photo or choose one. Then watch each step.'; redraw(); };
 for (const k of Object.keys(CAP)) $('t-' + k).onclick = () => { history.replaceState(null, '', '#' + k); go(k); };
 addEventListener('hashchange', () => go(location.hash.slice(1)));

@@ -67,10 +67,13 @@ class PoseNet {
     return x;
   }
   // joints in picture pixels: 21 rows of x, y, depth
-  joints(z) {
+  joints(z) { return this.read(z).subarray(0, 63); }
+  // limb, torso, head thickness and hip width, 1 is average
+  shape(z) { return this.read(z).subarray(63, 67); }
+  read(z) {
     const relu = a => a.map(v => Math.max(0, v));
     const y = this.linear('h2', relu(this.linear('h1', relu(this.linear('h0', z)))));
-    return y.map((v, i) => v * this.t.sd.d[i] + this.t.mean.d[i]).subarray(0, 63);
+    return y.map((v, i) => v * this.t.sd.d[i] + this.t.mean.d[i]);
   }
   gauss(rnd = Math.random) { return Math.sqrt(-2 * Math.log(1 - rnd())) * Math.cos(2 * Math.PI * rnd()); }
   plain() { return Float32Array.from({ length: 128 }, () => this.gauss()); }

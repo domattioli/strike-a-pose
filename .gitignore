@@ -224,3 +224,6 @@ __marimo__/
 /assets/
 # eval / train run directories (spec 003); numbers are recorded in docs
 /runs/
+demo/web/mp/
+demo/web/net.bin
+demo/web/net.json

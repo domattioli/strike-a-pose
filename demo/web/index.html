@@ -37,7 +37,7 @@ canvas{display:block;width:100%}
 .row label{display:flex;gap:8px;align-items:center}
 input[type=range]{min-height:44px;accent-color:var(--hot);width:min(320px,50vw)}
 .file input{position:absolute;opacity:0;width:1px;height:1px}
-#steps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;list-style:none;margin:0 0 12px;padding:0}
+#steps{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;list-style:none;margin:0 0 12px;padding:0}
 #steps li{border-top:4px solid var(--rule);padding:6px 4px;color:var(--soft);font-size:15px;line-height:1.3}
 #steps li.on{border-color:var(--hot);color:var(--ink)}
 .note{color:var(--soft)}
@@ -73,7 +73,7 @@ input[type=range]{min-height:44px;accent-color:var(--hot);width:min(320px,50vw)}
 </section>
 
 <section id="p-photo" hidden>
- <ol id="steps"><li>Photo</li><li>Cut out</li><li>Outline</li><li>128 numbers</li><li>Rebuilt body</li></ol>
+ <ol id="steps"><li>Photo</li><li>Cut out</li><li>Outline</li><li>128 numbers</li><li>Rebuilt body</li><li>Standard body</li></ol>
  <div class="row"><button id="over" aria-pressed="true" disabled>Show photo</button>
  <button id="back" disabled>Undo</button>
  <button id="check" aria-pressed="false" disabled>Compare with Google</button></div>

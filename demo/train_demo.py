@@ -1,3 +1,4 @@
+# ruff: noqa: E501
 """Train the browser demo's network: outline in, 128 numbers, shaded figure and joints out.
 
 A prototype beside the research models. It shares their design (convolutional VAE, pose head on the mean code) but
@@ -12,11 +13,10 @@ from concurrent.futures import ProcessPoolExecutor
 from multiprocessing import get_context
 from pathlib import Path
 
+import figure
 import torch
 from torch import nn
 from torch.nn import functional as fn
-
-import figure
 
 CH = (24, 48, 96, 192, 256)
 LATENT = 128

@@ -1,3 +1,4 @@
+# ruff: noqa: E501
 """Licence-free posable figure for the browser demo: random people as tapered capsules.
 
 Units: body height = 1, y up, z towards the camera, the person's left at +x. The skeleton and all sizes are

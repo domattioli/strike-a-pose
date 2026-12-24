@@ -1,7 +1,7 @@
 # HANDOFF: strike-a-pose
 
 ## As of
-2026-12-24, `development` (all of slices 001 to 036 and `main`); training of this model line is over
+2026-12-24, `development` (all of slices 001 to 036 and `main`); training of this model line is over; browser demo live
 
 ## Open
 - [ ] `main` still shows the old front page: the operator chose one `development` branch and no pull request to `main` for now (2026-12-24)
@@ -10,7 +10,9 @@
 - [ ] `Conv_AE-Human_Pose`: PR #3 and issues #4, #5 closed 2026-12-22 with a link to `docs/predecessor/README.md`; the archive switch in the repository settings is still the operator's to flip (the cloud session may not change settings)
 - [ ] 60-epoch seed spread unmeasured; 024 covers 10 epochs only (since 2026-12-20)
 - [ ] D1 compute fix: 60-epoch run cannot finish in cloud container (since 2026-12-10, `docs/reference/next-directions.md`)
-- [ ] Ingest `introspect-2026-12-20.md` into DomI corpus (since 2026-12-20)
+- [ ] Ingest `introspect-2026-12-20.md` and `introspect-2026-12-24.md` into DomI corpus (since 2026-12-20)
+- [ ] Demo untested in Safari, Firefox and on a real phone (since 2026-12-24)
+- [ ] 17 merged branches here and `feat/strike-a-pose` on the site repo: operator deletes them, the cloud session gets HTTP 403 (since 2026-12-24)
 
 ## Pending
 - [ ] Optional sequel, not planned: latent diffusion on K48v5's 128 numbers, or saving the 035 mixture as a usable sampler
@@ -58,6 +60,7 @@
 Latest results: see `../../docs/results/035-fitted-prior-v5/README.md`
 Older: see `../../docs/HANDOFF-2026-12-10.md`: deep reference, rules, traps, runbook pointers
 
+- 2026-12-24 [`2026-12-24-demo-live.md`](2026-12-24-demo-live.md): demo live, session closed
 - 2026-12-21 [`2026-12-21-poses-v5-mid-run.md`](2026-12-21-poses-v5-mid-run.md): 030 + 031 done, 032 mid-run (superseded: 032 finished, all next steps done but the operator's choice)
 
 ## Browser demo (2026-12-24)

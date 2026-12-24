@@ -1,5 +1,5 @@
 # ruff: noqa: E501
-"""Write the demo network for the browser: ``web/net.bin`` (float16) and ``web/net.json``.
+"""Write the demo network for the browser: ``web/net.bin`` (float16, packed as text by pack_web.py) and ``web/net.json``.
 
 Batch norm is folded into the convolutions. Also stored: the mixture fitted to the training codes ("learned random")
 and the size limits of the outline check. Usage: uv run python demo/export_web.py RUN_DIR/demo.pt

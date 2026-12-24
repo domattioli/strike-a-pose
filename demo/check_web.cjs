@@ -1,7 +1,7 @@
 // Compare the browser network with PyTorch on the exported examples: node demo/check_web.cjs RUN_DIR
 const fs = require('fs'), path = require('path'), { PoseNet } = require('./web/net.js');
-const web = path.join(__dirname, 'web'), b = fs.readFileSync(web + '/net.bin');
-const net = new PoseNet(JSON.parse(fs.readFileSync(web + '/net.json')), b.buffer.slice(b.byteOffset, b.byteOffset + b.length));
+const web = path.join(__dirname, 'web'), b = Uint8Array.from(Buffer.from(JSON.parse(fs.readFileSync(web + '/weights.json')), 'base64'));
+const net = new PoseNet(JSON.parse(fs.readFileSync(web + '/net.json')), b.buffer);
 const ex = JSON.parse(fs.readFileSync(path.join(process.argv[2], 'example.json')));
 const gap = (a, c) => Math.max(...c.map((v, i) => Math.abs(v - a[i])));
 let bad = 0;

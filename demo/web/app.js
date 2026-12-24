@@ -6,6 +6,7 @@ const REST = { // the standing figure of demo/figure.py, body height 1, feet dow
 const ORDER = 'pelvis spine chest neck head l_shoulder l_elbow l_wrist l_hand r_shoulder r_elbow r_wrist r_hand l_hip l_knee l_ankle l_toe r_hip r_knee r_ankle r_toe'.split(' ');
 const LINKS = [[0,1],[1,2],[2,3],[3,4],[2,5],[5,6],[6,7],[2,9],[9,10],[10,11],[0,13],[13,14],[14,15],[15,16],[0,17],[17,18],[18,19],[19,20]];
 const LIME = '#C8F542', BLUE = '#7FD6E8', STAGE = '#041B25';
+const bytes = async u => { const r = await fetch(u); if (!r.ok) throw new Error(u + ' ' + r.status); return Uint8Array.from(atob(await r.json()), c => c.charCodeAt(0)); };
 let net, tab = 'pose', body, shape = { limb: 1, torso: 1 }, worst = 0;
 
 // ---------- drawing helpers
@@ -77,7 +78,7 @@ $('presets').addEventListener('click', e => { const k = e.target.dataset.k; if (
 let shot = null, reader = null; const wait = ms => new Promise(r => setTimeout(r, matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : ms));
 const step = n => [...$('steps').children].forEach((li, i) => li.classList.toggle('on', i < n));
 const loadReader = async () => { if (reader) return reader; const m = await import('./mp/vision_bundle.js');
-  reader = await m.PoseLandmarker.createFromOptions({ wasmLoaderPath: new URL('mp/vision_wasm_internal.js', document.baseURI).href, wasmBinaryPath: new URL('mp/vision_wasm_internal.wasm', document.baseURI).href }, { baseOptions: { modelAssetPath: new URL('mp/pose_landmarker_lite.task', document.baseURI).href, delegate: 'CPU' }, runningMode: 'IMAGE', numPoses: 1, outputSegmentationMasks: true, minPoseDetectionConfidence: .4 }); return reader; };
+  reader = await m.PoseLandmarker.createFromOptions({ wasmLoaderPath: new URL('mp/vision_wasm_internal.js', document.baseURI).href, wasmBinaryPath: new URL('mp/vision_wasm_internal.wasm', document.baseURI).href }, { baseOptions: { modelAssetBuffer: await bytes('mp/reader.json'), delegate: 'CPU' }, runningMode: 'IMAGE', numPoses: 1, outputSegmentationMasks: true, minPoseDetectionConfidence: .4 }); return reader; };
 const biggest = (m, W, H) => { const lab = new Int32Array(W * H); let best = 0, id = 0, keep = 0; for (let i = 0; i < W * H; i++) { if (!m[i] || lab[i]) continue; id++; let n = 0; const st = [i]; lab[i] = id; while (st.length) { const p = st.pop(), x = p % W; n++; for (const q of [p - W, p + W, x ? p - 1 : -1, x < W - 1 ? p + 1 : -1]) if (q >= 0 && q < W * H && m[q] && !lab[q]) { lab[q] = id; st.push(q); } } if (n > best) { best = n; keep = id; } } return { m: lab.map(v => +(v === keep && keep > 0)), n: best }; };
 const place = (c, W, H) => { const k = Math.min(c.width / W, c.height / H); return { k, x: (c.width - W * k) / 2, y: (c.height - H * k) / 2 }; };
 const tint = (m, W, H, rgb, a) => { const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'), d = g.createImageData(W, H); for (let i = 0; i < W * H; i++) if (m[i]) d.data.set([...rgb, a], 4 * i); g.putImageData(d, 0, 0); return c; };
@@ -139,7 +140,7 @@ const go = t => { tab = CAP[t] ? t : 'pose'; for (const k of Object.keys(CAP)) {
   if (tab === 'photo') $('say').textContent = shot ? 'Your last photo.' : 'Take a photo or choose one. Then watch each step.'; redraw(); };
 for (const k of Object.keys(CAP)) $('t-' + k).onclick = () => { history.replaceState(null, '', '#' + k); go(k); };
 addEventListener('hashchange', () => go(location.hash.slice(1)));
-(async () => { try { const [i, b] = await Promise.all([fetch('net.json').then(r => r.json()), fetch('net.bin').then(r => r.arrayBuffer())]); net = new PoseNet(i, b); }
+(async () => { try { const [i, b] = await Promise.all([fetch('net.json').then(r => r.json()), bytes('weights.json')]); net = new PoseNet(i, b.buffer); }
   catch (err) { console.error(err); $('say').textContent = 'The network could not be loaded. Please reload the page.'; return; }
   body = make(POSES.Disco); codes = Object.values(POSES).map(p => net.encode(outline(make(p)).x)); go(location.hash.slice(1) || 'pose'); const ro = new ResizeObserver(() => later(redraw)); ro.observe($('stage')); })();
 window.demo = { usePhoto, get net() { return net; }, get shot() { return shot; }, get body() { return body; } };
